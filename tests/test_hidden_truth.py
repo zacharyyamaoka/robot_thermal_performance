@@ -21,11 +21,11 @@ from dataclasses import replace
 
 import pytest
 
-from robot_thermal import observer as ob
-from robot_thermal import sim
-from robot_thermal import thermal as th
-from robot_thermal.drives.jmc_60asm400_ad60_thermal import thermal as PRIOR
-from robot_thermal.fit import fit
+from robot_thermal_performance import observer as ob
+from robot_thermal_performance import sim
+from robot_thermal_performance import thermal as th
+from robot_thermal_performance.drives.jmc_60asm400_ad60_thermal import thermal as PRIOR
+from robot_thermal_performance.fit import fit
 
 TRUTH = replace(
     PRIOR,

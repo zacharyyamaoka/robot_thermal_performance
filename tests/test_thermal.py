@@ -9,10 +9,10 @@ import numpy as np
 import pytest
 import scipy.linalg
 
-from robot_thermal import _linalg as la
-from robot_thermal import thermal as th
-from robot_thermal.drives.gim4305_10_thermal import thermal as GIM
-from robot_thermal.drives.jmc_60asm400_ad60_thermal import thermal as JMC
+from robot_thermal_performance import _linalg as la
+from robot_thermal_performance import thermal as th
+from robot_thermal_performance.drives.gim4305_10_thermal import thermal as GIM
+from robot_thermal_performance.drives.jmc_60asm400_ad60_thermal import thermal as JMC
 
 
 @pytest.mark.parametrize("current", [0.0, 15.0, 28.1])

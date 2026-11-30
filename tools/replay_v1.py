@@ -10,8 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from robot_thermal.burst import BurstState, bus_regen_w, update, verdict
-from robot_thermal.drives.arm import FLUX_BRAKING, HOLD_CURRENT_A, RULES
+from robot_thermal_performance.burst import BurstState, bus_regen_w, update, verdict
+from robot_thermal_performance.drives.arm import FLUX_BRAKING, HOLD_CURRENT_A, RULES
 
 CAN = {"J1": 11, "J2": 12, "C1": 13, "W1": 14, "W2": 15, "W3": 16, "CLAW": 17}
 

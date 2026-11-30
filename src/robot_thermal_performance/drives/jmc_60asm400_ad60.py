@@ -1,6 +1,6 @@
 """JMC 60ASM400 through a Stepperonline AD60 10:1 planetary, on a moteus r4.11: the five-bar shoulder's J1, J2, C1
 (CAN 11-13). Every number cites its source (Zach's standing rule, 2026-11-20: no artificial guards; a cap is a
-datasheet value, a measured limit, or his words). Margins robot_thermal recommends on top are in
+datasheet value, a measured limit, or his words). Margins robot_thermal_performance recommends on top are in
 `proposed_margins.py`, for Zach to decide, never applied here.
 
 Sources: JMC's drawing for this model, /home/bam/robotparts/user/parts/actuators/servo/bldc/jmc-60asm400-5-1024c/
@@ -8,7 +8,7 @@ Sources: JMC's drawing for this model, /home/bam/robotparts/user/parts/actuators
 (/archive/datasets/bam_rig/rack_2026-11-19/config_backups/can12-20261119T130929Z-before.cfg).
 """
 
-from robot_thermal.burst_rule import BurstRule
+from robot_thermal_performance.burst_rule import BurstRule
 
 rule = BurstRule(
     name="jmc-60asm400+ad60-10",

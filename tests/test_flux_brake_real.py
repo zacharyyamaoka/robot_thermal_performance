@@ -12,8 +12,8 @@ import pytest
 
 np = pytest.importorskip("numpy")
 
-from robot_thermal.burst import BurstState, bus_regen_w, flux_brake_heat_w, update  # noqa: E402
-from robot_thermal.drives.arm import PHASE_RESISTANCE_OHM, RULES  # noqa: E402
+from robot_thermal_performance.burst import BurstState, bus_regen_w, flux_brake_heat_w, update  # noqa: E402
+from robot_thermal_performance.drives.arm import PHASE_RESISTANCE_OHM, RULES  # noqa: E402
 
 RUN = Path("/home/bam/.local/state/rack/submissions/1120-205047-29d5/runs/real_20261121_035113/run_035127")
 CANS = {"J1": 11, "J2": 12, "C1": 13, "W1": 14, "W2": 15, "W3": 16, "CLAW": 17}

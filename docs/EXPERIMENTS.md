@@ -3,7 +3,7 @@
 No winding temperature is measured on any BAM drive today (`servo.enable_motor_temperature` 0, no thermistor), and
 the boards' own temperature is logged at 1 °C steps. From that alone the winding branch of the thermal model is not
 identifiable: the model can carry a datasheet prior forward, but it cannot learn the winding's thermal resistance or
-mass. These experiments fix that, cheapest first. robot_thermal never touches a rig: the rig's owner runs them and
+mass. These experiments fix that, cheapest first. robot_thermal_performance never touches a rig: the rig's owner runs them and
 hands over the log.
 
 ## E1 — winding heating and cooling with resistance checks, 1-DOF rack (about 40 min, no hardware change)
@@ -74,7 +74,7 @@ their prior; a square wave near the board's ~2 min time constant separates it fr
 ≥ 90 °C (R ≥ 1.25 × R₀ from 25 °C), any fault, any motion over 2° at the output during a d-axis step.
 
 **Hand-over:** the log as one `.npy` + columns `.json` (like `jtc_ticks.npy`), or CSV, plus which drive and motor ran
-and its `servo.max_current_A`, `motor.resistance_ohm`. robot_thermal fits it with `tools/fit_rack.py` and the
+and its `servo.max_current_A`, `motor.resistance_ohm`. robot_thermal_performance fits it with `tools/fit_rack.py` and the
 observer's winding estimate becomes a measurement for that motor type.
 
 **What it cannot tell:** the five-bar's own mounting (a JMC on the arm sits on a gearbox in an arm, not on the rack's

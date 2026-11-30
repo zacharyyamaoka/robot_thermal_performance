@@ -8,7 +8,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from robot_thermal.burst import (
+from robot_thermal_performance.burst import (
     BurstRule,
     BurstState,
     burst_seconds_at,
@@ -17,7 +17,7 @@ from robot_thermal.burst import (
     update_all,
     verdict,
 )
-from robot_thermal.drives import arm, gim4305_10, jmc_60asm400_ad60
+from robot_thermal_performance.drives import arm, gim4305_10, jmc_60asm400_ad60
 
 JMC = jmc_60asm400_ad60.rule
 GIM = gim4305_10.rule
@@ -182,7 +182,7 @@ def test_update_all_tracks_every_arm_drive():
 
 
 def test_flux_braking_heat_counts_as_the_current_that_would_make_it():
-    from robot_thermal.burst import bus_regen_w, flux_brake_heat_w
+    from robot_thermal_performance.burst import bus_regen_w, flux_brake_heat_w
 
     assert bus_regen_w([10.0, -5.0, 2.0], [-1.0, 2.0, 3.0]) == pytest.approx(10.0 + 10.0)
     # EDITED 2026-11-22 (lane J; the dispatcher's regen decision, step 1b flashes servo.max_regen_power_W = 0 on J1 / C1 / W1): was

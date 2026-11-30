@@ -1,5 +1,5 @@
 """SteadyWin GIM4305-10 (10:1 planetary gimbal actuator) on a moteus c1: the wrist W1-W3 and the claw (CAN 14-17).
-Every number cites its source (Zach's standing rule, 2026-11-20). Margins robot_thermal recommends on top are in
+Every number cites its source (Zach's standing rule, 2026-11-20). Margins robot_thermal_performance recommends on top are in
 `proposed_margins.py`, for Zach to decide, never applied here.
 
 Sources: SteadyWin's product page (https://www.steadywin.cn/en/h-pd-9.html, recorded in /home/bam/robotparts/user/
@@ -8,7 +8,7 @@ datasheet check (zach_brain reports/media/audits/2026-11-20-wrist-datasheet-chec
 the one-dof rack's CAN 14, a different motor.
 """
 
-from robot_thermal.burst_rule import BurstRule
+from robot_thermal_performance.burst_rule import BurstRule
 
 rule = BurstRule(
     name="gim4305-10",

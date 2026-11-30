@@ -1,4 +1,4 @@
-"""Margins robot_thermal recommends on top of the datasheet rules: Zach's call, never applied by default.
+"""Margins robot_thermal_performance recommends on top of the datasheet rules: Zach's call, never applied by default.
 
 Zach's standing rule (2026-11-20, Settings/Memory/feedback_no_artificial_guards.md): "If you believe one is needed,
 state it to Zach with the evidence and the cost in capability, and run at the datasheet until he answers." Each entry
@@ -11,7 +11,7 @@ what would turn this evidence into a measurement.
 
 from dataclasses import replace
 
-from robot_thermal.drives import gim4305_10
+from robot_thermal_performance.drives import gim4305_10
 
 PROPOSED = {
     "gim4305-10": dict(

@@ -5,7 +5,7 @@ physics estimates with wide priors (log sd 0.5 ≈ ×/÷1.65); the board's are m
 (10.0 K/W, 12.7 J/K, docs/mpat.html). Experiment E1 (docs/EXPERIMENTS.md) replaces them with a fit.
 """
 
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance.thermal_params import ThermalParams
 
 thermal = ThermalParams(
     name="jmc-60asm400+ad60-10 / moteus r4.11",

@@ -52,7 +52,7 @@ a {{ color:var(--accent); }}
 <body>
 <main>
 <h1>Thermally limited servoing</h1>
-<p class="sub">robot_thermal @ <code>{sha}</code> · 2026-11-20 · burst budget (v1), lumped thermal model + Kalman observer
+<p class="sub">robot_thermal_performance @ <code>{sha}</code> · 2026-11-20 · burst budget (v1), lumped thermal model + Kalman observer
 (v2), and the first fit from the arm's real logs. Nothing here touched a rig.</p>
 
 <div class="verdict"><b>The v1 burst rule is in the arm's hands, and v2 tracks a hidden winding to within
@@ -220,7 +220,7 @@ built to sit above it, but that is proven in simulation, not on a motor.</li></u
 <li><b>E2</b>, a 10 kΩ NTC on J2's end turns, which moteus reads natively. That is a hardware change and Zach's call.</li></ul>
 <h3>Decided for you (each undoable)</h3>
 <ul>
-<li><b>The code lives in <code>/home/bam/robot_thermal</code>,</b> a sibling of robot_controllers. It is local git only,
+<li><b>The code lives in <code>/home/bam/robot_thermal_performance</code>,</b> a sibling of robot_controllers. It is local git only,
 with nothing pushed.</li>
 <li><b>The runtime core has zero dependencies;</b> robot_msgs is the <code>msgs</code> extra rather than a dependency,
 because the rig's loop must import the core with nothing installed. Undo: move <code>robot-msgs</code> into

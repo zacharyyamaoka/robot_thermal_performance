@@ -16,10 +16,10 @@ from dataclasses import replace
 
 import pytest
 
-from robot_thermal import thermal as th
-from robot_thermal.drives import gim4305_10, gim4305_10_thermal, jmc_60asm400_ad60, jmc_60asm400_ad60_thermal
-from robot_thermal.drives.proposed_margins import PROPOSED
-from robot_thermal.observer import DEFAULT
+from robot_thermal_performance import thermal as th
+from robot_thermal_performance.drives import gim4305_10, gim4305_10_thermal, jmc_60asm400_ad60, jmc_60asm400_ad60_thermal
+from robot_thermal_performance.drives.proposed_margins import PROPOSED
+from robot_thermal_performance.observer import DEFAULT
 
 ROOM_C = 30.0
 THERMAL = {"jmc-60asm400+ad60-10": jmc_60asm400_ad60_thermal.thermal, "gim4305-10": gim4305_10_thermal.thermal}

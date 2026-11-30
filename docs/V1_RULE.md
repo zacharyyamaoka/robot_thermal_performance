@@ -9,7 +9,7 @@ amplitude): when |I| > I_cont add (I² − I_cont²)·dt; when |I| ≤ I_cont su
 never below 0; C = (I_peak² − I_cont²) · 5 s. While the bucket is below C and the board is below 60 °C the drive may
 command up to I_peak; once the bucket reaches C, or the drive's measured board temperature reaches 60 °C (re-armed
 below 55 °C), clamp that drive to I_cont (torque I_cont·kt) until the bucket is empty again.** Every current is a
-torque over that drive's own kt, so the numbers are per drive (`robot_thermal.drives.arm.RULES`):
+torque over that drive's own kt, so the numbers are per drive (`robot_thermal_performance.drives.arm.RULES`):
 
 | drive | I_cont (A) | I_peak (A) | C (A²·s) | refill at rest (s) |
 |---|---|---|---|---|
@@ -54,9 +54,9 @@ measured limit, or his words. Nothing in the shipped rule is an agent-picked mar
 | re-arm | 55 °C | not a cap: hysteresis, so the verdict does not chatter at 60 °C |
 | refill rate | min(C/55 s, I_cont² − I²) | Zach's minute, and the physics of I²R: a winding at its rating sheds about I_cont²·R |
 
-## What robot_thermal recommends on top: Zach's call, not applied
+## What robot_thermal_performance recommends on top: Zach's call, not applied
 
-This is in `src/robot_thermal/drives/proposed_margins.py`. The evidence comes from v2's pessimistic thermal model
+This is in `src/robot_thermal_performance/drives/proposed_margins.py`. The evidence comes from v2's pessimistic thermal model
 (`tests/test_v1_v2.py`): after a long hold at I_cont in a 30 °C room, a full burst should keep the winding under its
 limit. The model's winding parameters are physics priors, because neither maker publishes thermal resistance or time
 constants. So this is evidence, not a measurement; E1 on the rack's hardstop stations is what would settle it.
@@ -84,8 +84,8 @@ The winding limits behind it:
 ```python
 import math
 
-from robot_thermal.burst import BurstState, bus_regen_w, update, verdict
-from robot_thermal.drives.arm import FLUX_BRAKING, HOLD_CURRENT_A, RULES   # J1 J2 C1 W1 W2 W3 CLAW
+from robot_thermal_performance.burst import BurstState, bus_regen_w, update, verdict
+from robot_thermal_performance.drives.arm import FLUX_BRAKING, HOLD_CURRENT_A, RULES   # J1 J2 C1 W1 W2 W3 CLAW
 
 states = {name: BurstState() for name in RULES}
 # every tick, per drive:
@@ -96,7 +96,7 @@ limit_nm = v.current_limit_a * kt          # clamp |torque command| to this
 # v.may_burst, v.reason ("ok" | "budget_spent" | "board_hot"), v.burst_s_left, v.next_full_burst_in_s
 ```
 
-`robot_thermal.burst` is standard-library only (`tests/test_boundary.py`), so it can be imported or vendored into
+`robot_thermal_performance.burst` is standard-library only (`tests/test_boundary.py`), so it can be imported or vendored into
 the rig's loop as is. Replay a logged run: `python tools/replay_v1.py <run_dir>`.
 
 ## History

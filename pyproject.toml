@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "robot-thermal"
+name = "robot-thermal-performance"
 version = "0.1.0"
 description = "Thermally limited servoing: burst budgets, lumped thermal models and observers that track winding and board temperature."
 readme = "README.md"
@@ -32,14 +32,14 @@ test = ["pytest>=8", "numpy>=1.26", "scipy>=1.11", "robot-msgs>=0.3.0"]
 report = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "pytest>=8"]
 
 [project.urls]
-Homepage = "https://github.com/zacharyyamaoka/robot_thermal"
-Repository = "https://github.com/zacharyyamaoka/robot_thermal"
+Homepage = "https://github.com/zacharyyamaoka/robot_thermal_performance"
+Repository = "https://github.com/zacharyyamaoka/robot_thermal_performance"
 
 [tool.uv.sources]
 robot-msgs = { path = "../robot_msgs", editable = true }
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/robot_thermal"]
+packages = ["src/robot_thermal_performance"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -19,10 +19,10 @@ from bisect import bisect_left
 from collections.abc import Sequence
 from dataclasses import replace
 
-from robot_thermal import _linalg as la
-from robot_thermal import thermal as th
-from robot_thermal.fit_result import FitResult
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance import _linalg as la
+from robot_thermal_performance import thermal as th
+from robot_thermal_performance.fit_result import FitResult
+from robot_thermal_performance.thermal_params import ThermalParams
 
 AMBIENT_PRIOR_SD_C = 10.0
 

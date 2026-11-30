@@ -799,7 +799,7 @@ wheels = [
 
 [[package]]
 name = "robot-msgs"
-version = "0.3.0"
+version = "0.12.0"
 source = { editable = "../robot_msgs" }
 dependencies = [
     { name = "dataclass-values" },
@@ -815,6 +815,7 @@ requires-dist = [
     { name = "matplotlib", marker = "extra == 'test'", specifier = ">=3.8" },
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=1.26" },
+    { name = "opencv-python-headless", marker = "extra == 'test'", specifier = ">=4.8" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "rerun-sdk", marker = "extra == 'rerun'", specifier = "==0.40.0" },
     { name = "rerun-sdk", marker = "extra == 'test'", specifier = "==0.40.0" },
@@ -828,7 +829,7 @@ requires-dist = [
 provides-extras = ["viz", "ros", "rerun", "viser", "test"]
 
 [[package]]
-name = "robot-thermal"
+name = "robot-thermal-performance"
 version = "0.1.0"
 source = { editable = "." }
 

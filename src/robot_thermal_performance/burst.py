@@ -23,9 +23,9 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 
-from robot_thermal.burst_rule import BurstRule
-from robot_thermal.burst_state import BurstState
-from robot_thermal.burst_verdict import BurstVerdict
+from robot_thermal_performance.burst_rule import BurstRule
+from robot_thermal_performance.burst_state import BurstState
+from robot_thermal_performance.burst_verdict import BurstVerdict
 
 __all__ = [
     "bus_regen_w",

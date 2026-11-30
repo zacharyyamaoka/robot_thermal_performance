@@ -1,11 +1,11 @@
-# robot_thermal — working notes for agents
+# robot_thermal_performance — working notes for agents
 
 Thermally limited servoing: burst budgets, lumped thermal models and observers for servo drives. Vault hub:
 `~/zach_brain/PROJECT - Thermally Limited Servoing.md`.
 
 - **Every cap cites its source beside the constant:** a datasheet (document), a measured limit (run and file), a board
   config, or Zach's dated words (`~/zach_brain/Settings/Memory/feedback_no_artificial_guards.md`). Never add a margin to
-  a shipped rule. A margin you believe in goes in `src/robot_thermal/drives/proposed_margins.py` with its evidence
+  a shipped rule. A margin you believe in goes in `src/robot_thermal_performance/drives/proposed_margins.py` with its evidence
   and cost, for Zach to decide.
 - **The runtime core is standard-library only** (`burst`, `thermal`, `observer`, `fit`, `sim`, `drives`), so a rig's
   loop imports it with nothing installed. `tests/test_boundary.py` proves it. numpy and scipy are test oracles only.
@@ -19,9 +19,9 @@ Thermally limited servoing: burst budgets, lumped thermal models and observers f
 - Machine rules while the arm is powered: pin to `taskset -c 2-5,16,17 nice -n 19`, one worker.
 
 ```bash
-env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal --frozen --extra test pytest -q
+env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --frozen --extra test pytest -q
 ```
 
 ```bash
-env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal --frozen --extra test --extra report python docs/build_report.py
+env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --frozen --extra test --extra report python docs/build_report.py
 ```

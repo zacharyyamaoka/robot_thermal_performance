@@ -8,7 +8,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 
-CORE = ["robot_thermal.burst", "robot_thermal.drives.arm"]
+CORE = ["robot_thermal_performance.burst", "robot_thermal_performance.drives.arm"]
 
 
 def test_core_imports_with_no_site_packages_and_pulls_no_numpy():
@@ -30,5 +30,5 @@ def test_core_imports_with_no_site_packages_and_pulls_no_numpy():
 
 
 # modules added to the core later (the thermal model and observer) append themselves here
-EXTRA_CORE: list[str] = ["robot_thermal.thermal", "robot_thermal.observer", "robot_thermal.fit", "robot_thermal.sim",
-                          "robot_thermal.drives.jmc_60asm400_ad60_thermal", "robot_thermal.drives.gim4305_10_thermal"]
+EXTRA_CORE: list[str] = ["robot_thermal_performance.thermal", "robot_thermal_performance.observer", "robot_thermal_performance.fit", "robot_thermal_performance.sim",
+                          "robot_thermal_performance.drives.jmc_60asm400_ad60_thermal", "robot_thermal_performance.drives.gim4305_10_thermal"]

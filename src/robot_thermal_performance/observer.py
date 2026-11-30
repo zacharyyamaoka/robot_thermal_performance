@@ -20,11 +20,11 @@ from __future__ import annotations
 
 import math
 
-from robot_thermal import thermal as th
-from robot_thermal.observer_config import ObserverConfig
-from robot_thermal.observer_state import ObserverState
-from robot_thermal.thermal_estimate import ThermalEstimate
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance import thermal as th
+from robot_thermal_performance.observer_config import ObserverConfig
+from robot_thermal_performance.observer_state import ObserverState
+from robot_thermal_performance.thermal_estimate import ThermalEstimate
+from robot_thermal_performance.thermal_params import ThermalParams
 
 __all__ = ["ObserverConfig", "ObserverState", "estimate", "start", "update", "winding_from_resistance"]
 

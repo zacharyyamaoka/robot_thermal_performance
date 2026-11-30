@@ -11,8 +11,8 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 
-from robot_thermal import _linalg as la
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance import _linalg as la
+from robot_thermal_performance.thermal_params import ThermalParams
 
 W, H, B, A = 0, 1, 2, 3  # state indices
 NODES = ("winding", "housing", "board", "ambient")

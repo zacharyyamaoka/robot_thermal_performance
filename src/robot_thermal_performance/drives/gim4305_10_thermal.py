@@ -4,7 +4,7 @@ SteadyWin publishes no thermal data; the winding and housing are physics estimat
 mjbots' measurement of a bare c1 (11.3 K/W, 10.7 J/K, docs/mpat.html).
 """
 
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance.thermal_params import ThermalParams
 
 thermal = ThermalParams(
     name="gim4305-10 / moteus c1",

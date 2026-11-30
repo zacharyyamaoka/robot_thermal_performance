@@ -1,8 +1,8 @@
-"""Build the robot_thermal report: every number and figure recomputed from the tested code and tonight's logs.
+"""Build the robot_thermal_performance report: every number and figure recomputed from the tested code and tonight's logs.
 
-    env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal --extra test --extra report python docs/build_report.py
+    env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --extra test --extra report python docs/build_report.py
 
-Writes /home/bam/robot_thermal/reports/media/thermally-limited-servoing-2026-11-20.html (self-contained; its inline
+Writes /home/bam/robot_thermal_performance/reports/media/thermally-limited-servoing-2026-11-20.html (self-contained; its inline
 figures are over 256 KB, so it lives in the gitignored reports/media/ and is rebuilt from this script).
 """
 
@@ -30,14 +30,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import test_hidden_truth as H  # noqa: E402
 
-from robot_thermal import burst as bu  # noqa: E402
-from robot_thermal import observer as ob  # noqa: E402
-from robot_thermal import thermal as th  # noqa: E402
-from robot_thermal.drives import arm  # noqa: E402
-from robot_thermal.drives.gim4305_10 import rule as GIM_RULE  # noqa: E402
-from robot_thermal.drives.gim4305_10_thermal import thermal as GIM_T  # noqa: E402
-from robot_thermal.drives.jmc_60asm400_ad60 import rule as JMC_RULE  # noqa: E402
-from robot_thermal.drives.jmc_60asm400_ad60_thermal import thermal as JMC_T  # noqa: E402
+from robot_thermal_performance import burst as bu  # noqa: E402
+from robot_thermal_performance import observer as ob  # noqa: E402
+from robot_thermal_performance import thermal as th  # noqa: E402
+from robot_thermal_performance.drives import arm  # noqa: E402
+from robot_thermal_performance.drives.gim4305_10 import rule as GIM_RULE  # noqa: E402
+from robot_thermal_performance.drives.gim4305_10_thermal import thermal as GIM_T  # noqa: E402
+from robot_thermal_performance.drives.jmc_60asm400_ad60 import rule as JMC_RULE  # noqa: E402
+from robot_thermal_performance.drives.jmc_60asm400_ad60_thermal import thermal as JMC_T  # noqa: E402
 
 OUT = ROOT / "reports" / "media" / "thermally-limited-servoing-2026-11-20.html"
 FIT_JSON = ROOT / "reports" / "media" / "arm_boards_fit.json"
@@ -121,7 +121,7 @@ def replay_rows():
 def fig_e1(e1, fitted):
     t = [v / 60 for v in e1["times"]]
     truth = e1["truth"]
-    model = __import__("robot_thermal.fit", fromlist=["x"]).predict_board_and_winding(
+    model = __import__("robot_thermal_performance.fit", fromlist=["x"]).predict_board_and_winding(
         fitted.params, fitted.ambient_c, e1["times"], e1["currents"])
     fig, ax = plt.subplots(2, 1, figsize=(8.6, 4.6), sharex=True, height_ratios=[2.2, 1])
     ax[0].plot(t, [x[th.W] for x in truth], color=C_TRUE, lw=1.6, label="hidden truth: winding")
@@ -248,7 +248,7 @@ def timing():
 def main() -> None:
     e1 = H.make_e1()
     fitted = H.make_fit(e1)
-    blind = __import__("robot_thermal.fit", fromlist=["x"]).fit(H.PRIOR, e1["times"], e1["currents"], e1["board"],
+    blind = __import__("robot_thermal_performance.fit", fromlist=["x"]).fit(H.PRIOR, e1["times"], e1["currents"], e1["board"],
                                                                  winding=(), free=H.FREE)
     with_r = H.run_observer(fitted.params, H.ARM, 1200.0, with_resistance=True, trace=True)
     board_only = H.run_observer(fitted.params, H.ARM, 1200.0, with_resistance=False, trace=True)

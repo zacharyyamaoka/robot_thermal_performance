@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from robot_thermal.thermal_params import ThermalParams
+from robot_thermal_performance.thermal_params import ThermalParams
 
 
 @dataclass(frozen=True, kw_only=True)

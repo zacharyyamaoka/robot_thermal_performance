@@ -6,7 +6,7 @@ Every current is a torque over THAT drive's own kt, so the caps are per drive (t
 
 from dataclasses import replace
 
-from robot_thermal.drives import gim4305_10, jmc_60asm400_ad60
+from robot_thermal_performance.drives import gim4305_10, jmc_60asm400_ad60
 
 GEARBOX_MAX_NM = 18.0  # SOURCE: the AD60 10:1's maximum permissible output torque, the limit Zach kept (2026-11-20)
 GIM_NOMINAL_NM = 1.0  # SOURCE: SteadyWin GIM4305-10, GDS34 column, nominal torque
