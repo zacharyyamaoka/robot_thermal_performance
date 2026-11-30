@@ -31,4 +31,5 @@ def test_core_imports_with_no_site_packages_and_pulls_no_numpy():
 
 # modules added to the core later (the thermal model and observer) append themselves here
 EXTRA_CORE: list[str] = ["robot_thermal_performance.thermal", "robot_thermal_performance.observer", "robot_thermal_performance.fit", "robot_thermal_performance.sim",
-                          "robot_thermal_performance.drives.jmc_60asm400_ad60_thermal", "robot_thermal_performance.drives.gim4305_10_thermal"]
+                          "robot_thermal_performance.drives.jmc_60asm400_ad60_thermal", "robot_thermal_performance.drives.gim4305_10_thermal",
+                          "robot_thermal_performance.wire_thermal"]

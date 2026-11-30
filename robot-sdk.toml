@@ -5,8 +5,8 @@ schema = "robot-sdk-declaration/1"
 role = "library"
 layer = "leaf"
 one_line = "Motor and board heat tracking with burst-limit decisions"
-summary = "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Standard library at runtime."
-use_when = "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed."
+summary = "Running servo motors above their continuous rating in short bursts, safely. v1: an I²t burst budget per drive plus a hard cut on board temperature. v2: a lumped thermal network per drive, fed by logged current, with a Kalman observer. Wires: conductor I²R heating against its insulation and the free air (Churchill–Chu convection + radiation), burst pass/fail, ampacity for any ambient and bundling. Standard library at runtime."
+use_when = "Motor or board heat, burst limits, duty cycles, how hard a joint may be pushed; how hot a wire gets under a current burst."
 
 # Where to read more. github and pypi are required; the rest are what this package has.
 [links]
