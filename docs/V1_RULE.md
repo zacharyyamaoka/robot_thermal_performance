@@ -14,12 +14,17 @@ torque over that drive's own kt, so the numbers are per drive (`robot_thermal_pe
 | drive | I_cont (A) | I_peak (A) | C (A²·s) | refill at rest (s) |
 |---|---|---|---|---|
 | J1 (CAN 11) | 12.00 | 24.78 | 2,349 | 55 |
-| J2 (CAN 12) | 12.00 | 24.34 | 2,242 | 55 |
-| C1 (CAN 13) | 12.00 | 22.77 | 1,872 | 55 |
+| J2 (CAN 12) | 12.00 | 22.77 | 1,872 | 55 |
+| C1 (CAN 13) | 12.00 | 24.34 | 2,242 | 55 |
 | W1 (CAN 14) | 1.90 | 6.61 | 200 | 55 |
 | W2 (CAN 15) | 1.98 | 6.85 | 215 | 55 |
 | W3 (CAN 16) | 1.94 | 6.72 | 207 | 55 |
 | CLAW (CAN 17) | 1.94 | 6.72 | 207 | 55 |
+
+The table is the code's numbers, checked on every run (`tests/test_api.py::test_the_rule_table_in_docs_v1_rule_md_is_the_numbers_the_code_enforces`). Changed 2026-11-22: the
+reassembly put the J2 and C1 actuators on each other's joint, so their kt, phase resistance and peak current moved with
+the motors (J2 is now the 22.77 A drive, C1 the 24.34 A one; `drives/arm.py` has Zach's words). The measurements quoted
+below are from 2026-11-20, before that swap.
 
 A full burst lasts 5 s from an empty bucket on every drive, and 5 s every minute can repeat forever. At today's 2.0 A
 wrist board cap a wrist spends budget slowly: W1 could hold 2.0 A for about 9 min before folding back to 1.90 A. Lane J
@@ -27,8 +32,8 @@ uses min(board cap, rule), so the boards' own `servo.max_current_A` still binds 
 (job `1120-175952-740f`) never touches a bucket, but J2's 11.6 A peak sits just under its 12 A I_cont, so any faster
 run starts spending J2's budget.
 
-**Flux braking counts as heat.** J2 runs `servo.max_regen_power_W` 0 (the only board that does: `fivebar_test_1120/
-board_cfg.json`). So moteus burns J2's regenerated energy as d-axis current in its winding: limiter code 104, on 62 % of
+**Flux braking counts as heat.** J2 runs `servo.max_regen_power_W` 0 (the only board that did on 2026-11-20:
+`fivebar_test_1120/board_cfg.json`; since 2026-11-22 J1, C1 and W1 do too, `drives.arm.FLUX_BRAKING`). So moteus burns J2's regenerated energy as d-axis current in its winding: limiter code 104, on 62 % of
 J2's replies at 1.0.
 - **With d current logged** (lane J logs `d_A` per drive since belt_u v2): feed √(i_q² + i_d²), no extra term.
 - **Without it:** add `bus_regen_w`, the regenerated power of every drive on the shared bus, Σ max(0, −τᵢ·ωᵢ), as
@@ -46,7 +51,7 @@ measured limit, or his words. Nothing in the shipped rule is an agent-picked mar
 |---|---|---|
 | burst length, period | 5 s per 60 s | Zach, 2026-11-20 (quoted above) |
 | shoulder I_cont | 12 A | **the smaller of two cited limits.** The moteus r4.11: "Continuous phase current: 12A / 32A (w/o and w/ thermal management)" (mjbots shop page, robotparts `mjbots-moteus-r4-11`), with no cooling fitted. The JMC 60ASM400's drawing: 14.5 A RMS = 20.5 A amplitude |
-| shoulder I_peak | 18 N·m ÷ kt | the AD60 10:1's maximum permissible output torque (the limit Zach kept) over each drive's kt. kt = 10 × 8.270 / Kv, with Kv 113.834 / 111.824 / 104.607 for J1 / J2 / C1 (fivebar-bench `deployment.json`). The boards' earlier 28.1 A was 20.4-22.2 N·m by those kt (rig owner's astra check), not 18 |
+| shoulder I_peak | 18 N·m ÷ kt | the AD60 10:1's maximum permissible output torque (the limit Zach kept) over each drive's kt. kt = 10 × 8.270 / Kv, with Kv 113.834 / 104.607 / 111.824 for J1 / J2 / C1 (fivebar-bench `deployment.json`; J2 and C1 traded motors on 2026-11-22, see below). The boards' earlier 28.1 A was 20.4-22.2 N·m by those kt (rig owner's astra check), not 18 |
 | wrist I_cont | 1.0 N·m ÷ kt | SteadyWin GIM4305-10, GDS34 column: nominal torque. The fitted variant is unproven; GDS34 is the column both variants satisfy (wrist datasheet check, `zach_brain/reports/media/audits/2026-11-20-wrist-datasheet-check.md`) |
 | wrist I_peak | 3.47 N·m ÷ kt | the same column's stall torque. SteadyWin gives no duration |
 | wrist kt | 0.5252 / 0.5062 / 0.5167 (W1-W3), 0.5161 (claw) | 10 × 8.270 / the arm boards' own Kv (157.474 / 163.385 / 160.055; claw 160.251). The rig code's 0.5087 is the one-dof rack's CAN 14, a different motor |

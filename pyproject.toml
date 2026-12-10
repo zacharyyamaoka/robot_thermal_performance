@@ -22,8 +22,8 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 # WHY no runtime dependency: the burst budget and the thermal observer run inside a rig's control loop, so they are
-# standard-library only (tests/test_boundary.py proves it). robot_msgs is the `msgs` extra: only the ServoState
-# adapter needs it. numpy/scipy/matplotlib are test oracles and report tooling, never runtime imports.
+# standard-library only (tests/test_boundary.py and tests/test_api.py prove it). robot_msgs is the `msgs` extra, held
+# for a ServoState adapter that does not ship yet (not promised at v0.1). numpy/scipy/matplotlib are test oracles and report tooling, never runtime imports.
 dependencies = []
 
 [project.optional-dependencies]
