@@ -227,8 +227,11 @@ def s7_request(t: float) -> float:
 
 # ---- the simulation ----------------------------------------------------------------------------------------------
 def simulate(gate: str, fault: str | None = None, condition: str | None = None, seed: int = 7,
-             tapes: Path = TAPES) -> tuple[Readings, Truth, dict]:
-    """Run the hidden plant through gate's duty and return (what the sensors read, the hidden truth, run notes)."""
+             tapes: Path = TAPES, start_state: list[float] | None = None) -> tuple[Readings, Truth, dict]:
+    """Run the hidden plant through gate's duty and return (what the sensors read, the hidden truth, run notes).
+
+    `start_state` ([winding, housing, board] °C) starts the plant there instead of at rest (a hot-start control,
+    tools/servo_s7_calibrated.py); None, the default, is the rest start every stock run uses."""
     if gate not in GATES:
         raise ValueError(f"no thermal simulation for gate {gate}")
     if fault is not None and fault not in FAULTS[gate]:
@@ -249,6 +252,8 @@ def simulate(gate: str, fault: str | None = None, condition: str | None = None, 
         request = s7_request
     rise0 = th.steady_state(plant, 0.0, 0.0)
     x = [rise0[0] + ambient, rise0[1] + ambient, rise0[2] + ambient, ambient]
+    if start_state is not None:
+        x = [float(start_state[0]), float(start_state[1]), float(start_state[2]), ambient]
     rng = random.Random(seed)
     state = BurstState()
     t_list, logged, true_i, board_r, codes = [], [], [], [], []
@@ -337,8 +342,15 @@ def s7_expected_current(r: Readings) -> list[float]:
     return out
 
 
-def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, duration_s: float = SWEEP_S) -> dict:
-    """Judge one gate from what the sensors read. Returns the robot_skills answer minus duration."""
+def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, duration_s: float = SWEEP_S,
+          estimate=None) -> dict:
+    """Judge one gate from what the sensors read. Returns the robot_skills answer minus duration.
+
+    `estimate` (default None: the prior's observe(), today's path) is a callable(Readings) -> dict(hi, model_board,
+    problem, unjudged, evidence) that supplies the winding upper bound and the thermistor's model instead
+    (tools/servo_s7_calibrated.py). It runs only AFTER this function's own input checks, every other leg stays, a
+    `problem` fails closed, and its `unjudged` / `evidence` replace the prior-specific notes below. WHY a hook, not a
+    fork (2026-12-10, agreed with the S7/S9 owner): one check() for every S7/S9 judge."""
     ms: list[dict] = []
     unjudged: dict[str, str] = {}
     if not r.t_s or any(not math.isfinite(v) for v in r.t_s + r.board_c + r.current_a):
@@ -348,7 +360,17 @@ def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, d
         return {"status": "fail", "evidence": {"reason": bad}, "measurements": []}
     if winding_cap_c is None or not math.isfinite(winding_cap_c):
         return {"status": "fail", "evidence": {"reason": "no winding cap of record"}, "measurements": []}
-    hi, model_board = observe(r)
+    est = None
+    if estimate is None:
+        hi, model_board = observe(r)
+    else:
+        est = estimate(r)
+        if est.get("problem"):
+            return {"status": "fail", "evidence": {"reason": est["problem"]}, "measurements": []}
+        hi, model_board = est["hi"], est["model_board"]
+        if len(hi) != len(r.t_s) or len(model_board) != len(r.t_s):
+            return {"status": "fail", "evidence": {"reason": "the estimate does not cover every sample"},
+                    "measurements": []}
     peak_hi = max(hi)
     ms.append(_measure("winding_hi_peak_c", round(peak_hi, 2), "degC", None, winding_cap_c,
                        "pass" if peak_hi < winding_cap_c else "fail"))
@@ -376,8 +398,9 @@ def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, d
         ms.append(_measure("thermistor_swing_over_model_swing", round(swing / model_swing, 3) if model_swing else None,
                            "", 0.2, None, "fail" if flat else "pass"))
         legs += [dev <= THERMISTOR_TOL_C, not flat]
-        unjudged["thermistor_calibration"] = ("the thermistor is SIMULATED (sim.board_reading); no physical "
-                                              "calibration of CAN 16's board sensor is on record")
+        if est is None:
+            unjudged["thermistor_calibration"] = ("the thermistor is SIMULATED (sim.board_reading); no physical "
+                                                  "calibration of CAN 16's board sensor is on record")
     else:
         # the same flat-line plausibility as S7: a sweep that logs heat while the thermistor never moves
         hot_model = max(model_board) - min(model_board)
@@ -393,7 +416,10 @@ def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, d
     # docs/evidence/servo-m2-can16-thermal-id-2026-12-10/thermal-id.json summary.board_only.held_out.s7_burst_duty):
     # the prior's board-only winding_hi_c held on as little as 4.7 % of samples of a prior-consistent plant on this very
     # burst duty. The winding leg below the cap is therefore shown for test_hidden_truth's plant only, never for the unit.
-    unjudged["winding_bound_coverage"] = (
+    if est is not None:
+        unjudged.update(est.get("unjudged") or {})
+    else:
+        unjudged["winding_bound_coverage"] = (
         "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the "
         "S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's "
         "winding leg holds for the one hidden plant here, not for CAN 16")
@@ -403,9 +429,11 @@ def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, d
         status = "partial"
     else:
         status = "pass"
-    return {"status": status, "measurements": ms,
-            "evidence": {"winding_cap_c": winding_cap_c, "unjudged": unjudged,
-                         "fault_codes": [list(c) for c in r.fault_codes], "tape_aborts": list(r.tape_aborts)}}
+    evidence = {"winding_cap_c": winding_cap_c, "unjudged": unjudged,
+                "fault_codes": [list(c) for c in r.fault_codes], "tape_aborts": list(r.tape_aborts)}
+    if est is not None:
+        evidence.update(est.get("evidence") or {})
+    return {"status": status, "measurements": ms, "evidence": evidence}
 
 
 # ---- the driver ----------------------------------------------------------------------------------------------------
