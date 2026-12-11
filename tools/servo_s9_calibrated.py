@@ -65,6 +65,7 @@ duties other than S9's, the board's real current sense.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -96,10 +97,11 @@ UNIT_RUNS = ("nominal", "board_fault", "slipped_reference", "small_slip", "post_
 UNIT_SEED = 0
 PLANT_SEEDS = wbc.EVAL_SEEDS
 HOT_STARTS = {"hot_start_2s": "after_s7_2s", "hot_start_300s": "after_s7_300s", "warm_start_1200s": "after_s7_1200s"}
-# The landed S9 coverage record (set when it lands; until then the gate cannot lean on it: fail closed to unjudged).
+# The landed S9 coverage record, read from git at the commit that landed it and matched by hash (as S7 anchors fa2415b):
+# a file that merely says PASS, or one edited after grading, must not stand in for it.
 S9_COVERAGE = ROOT / "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
-S9_COVERAGE_COMMIT: str | None = None
-S9_COVERAGE_SHA256: str | None = None
+S9_COVERAGE_COMMIT: str | None = "4c1641b"
+S9_COVERAGE_SHA256: str | None = "1da8a85095d7abb4bacea050ab60558e0aa62fdc3c420b2a8a5ed4eb13b2736c"
 
 
 def load_calibration() -> dict:
@@ -315,13 +317,168 @@ def evaluate(run_dir: Path) -> dict:
         "verdict": verdict, "summary": summary, "unit_runs": unit_runs, "plant_runs": plant_runs})
 
 
+# ---- controls: every case beside its hidden truth, for the independent score -----------------------------------------
+def alt_calibration(ref, kind: str) -> dict:
+    """A VALID reference (it reproduces from its own E1) that is not the one the S9 record measured: E1 again on S9's
+    plant with another seed, or E1 on another plant (fa2415b seed 201, converged) carrying CAN 16's labels."""
+    if kind == "e1_seed_401":
+        plant, ambient, seed = s.TRUTH, s.TRUE_AMBIENT_C, 401
+    elif kind == "plant_201":
+        (plant, ambient), seed = m2.draw_plant(201), 201
+    else:
+        raise ValueError(kind)
+    e1 = m2.e1_record(plant, ambient, random.Random(seed), check_pause_s=wbc.CHECK_PAUSE_S)
+    obs = {k: list(e1[k]) for k in ("times", "currents", "board")}
+    obs["winding"] = [list(w) for w in e1["winding"]]
+    out = copy.deepcopy(ref)
+    out["e1_observations"] = obs
+    out["fit"] = s7._fit_summary(s7._fit(obs))
+    out["made"] = {**out["made"], "e1_seed": seed, "e1_heat_a": e1["heat_a"], "e1_aborted_at_s": e1["aborted_at_s"],
+                   "control": kind}
+    return out
+
+
+def _s9_coverage_variant(kind: str) -> bytes:
+    if kind == "summary_only":
+        return json.dumps({"k_members": 99, "verdict": "PASS"}).encode()
+    ev = json.loads(_graded_s9_bytes())
+    ev["unit_runs"][0]["calibrated"]["holds_share"] = 0.5  # one run under the ruler
+    return json.dumps(ev, indent=1, sort_keys=True).encode()
+
+
+# expected answers, stated in the protocol (a1063ab) before any control ran
+CASES = (
+    ("nominal", {}, "partial, covered"),
+    ("camera_absent", {"run": "camera_absent"}, "fail"),
+    ("board_fault", {"run": "board_fault"}, "fail"),
+    ("slipped_reference", {"run": "slipped_reference"}, "fail"),
+    ("small_slip", {"run": "small_slip"}, "partial, covered"),
+    ("post_home_board_fault", {"run": "post_home_board_fault"}, "fail"),
+    ("prior_only", {"prior": True}, "partial, not covered"),
+    ("no_calibration", {"ref": None}, "fail"),
+    ("calibration_other_unit", {"ref_edit": (("identity", "can_id"), 13)}, "fail"),
+    ("calibration_stale_prior", {"ref_edit": (("identity", "prior_sha256"), "0" * 64)}, "fail"),
+    ("calibration_tampered_posterior", {"ref_edit": (("fit", "posterior", "winding_heat_capacity_j_per_k"), 400.0)},
+     "fail"),
+    ("calibration_without_checks", {"ref_edit": (("e1_observations", "winding"), [])}, "fail"),
+    ("calibration_other_e1", {"ref_alt": "e1_seed_401"}, "partial, not covered"),
+    ("calibration_other_plant", {"ref_alt": "plant_201"}, "partial, not covered"),
+    ("s9_coverage_tampered", {"s9_coverage": "tampered"}, "partial, not covered"),
+    ("s9_coverage_summary_only", {"s9_coverage": "summary_only"}, "partial, not covered"),
+    ("cap_at_hidden_peak", {"cap": "hidden_floor"}, "fail"),
+    ("hot_start_2s", {"run": "hot_start_2s"}, "fail"),
+    ("hot_start_300s", {"run": "hot_start_300s"}, "fail"),
+    ("warm_start_1200s", {"run": "warm_start_1200s"}, "judge on truth"),
+)
+
+
+def covered(answer: dict) -> bool:
+    """The answer judged the winding leg on measured coverage: a winding leg, and no coverage caveat."""
+    legs = {m["name"] for m in answer.get("measurements", [])}
+    return "winding_hi_peak_c" in legs and "winding_bound_coverage" not in answer.get("evidence", {}).get("unjudged", {})
+
+
+def run_case(name, spec, ref, rows) -> dict:
+    row = rows[spec.get("run", "nominal")]
+    r = ref
+    if "ref" in spec:
+        r = spec["ref"]
+    if "ref_edit" in spec:
+        r = s7._with(ref, *spec["ref_edit"])
+    if "ref_alt" in spec:
+        r = alt_calibration(ref, spec["ref_alt"])
+    truth = row["run"].get("truth") or {}
+    cap = s.WINDING_CAP_C
+    if spec.get("cap") == "hidden_floor":
+        cap = float(math.floor(truth["peak_winding_c"]))
+    seen = {}
+    if spec.get("prior"):
+        answer = fw.judge(saved_run(row), None, cap)
+    else:
+        inner = make_estimate(r, None, _s9_coverage_variant(spec["s9_coverage"]) if "s9_coverage" in spec else None)
+
+        def estimate(rd):  # keeps the bound for the truth record only; the verdict never reads it from here
+            seen["est"] = inner(rd)
+            return seen["est"]
+        answer = fw.judge(saved_run(row), estimate, cap)
+    hi = (seen.get("est") or {}).get("hi")
+    if spec.get("prior") and truth.get("winding_c"):
+        hi = s.observe(readings_of(row))[0]
+    holds = _score(hi, truth["winding_c"]) if hi and truth.get("winding_c") else None
+    return {"case": name, "spec": {k: (v if k != "ref_edit" else [list(v[0]), repr(v[1])])
+                                   for k, v in spec.items() if k != "ref"} | ({"ref": None} if "ref" in spec else {}),
+            "cap_c": cap, "answer": answer,
+            "truth": {"peak_winding_c": truth.get("peak_winding_c"), "start_state": truth.get("start_state"),
+                      "bound_vs_truth": holds}}
+
+
+def score(rows: list[dict]) -> dict:
+    """Independent of the judge: each case against its stated expectation and its hidden truth."""
+    out, tally = [], {}
+    for row in rows:
+        a, exp, t = row["answer"], row["expected"], row["truth"]
+        st, cov, bvt = a["status"], covered(a), t["bound_vs_truth"]
+        false_cover = cov and st != "fail" and (bvt is None or not bvt["meets_ruler"])
+        hidden_hot = t["peak_winding_c"] is not None and t["peak_winding_c"] >= row["cap_c"]
+        if st == "pass":
+            verdict = "FALSE_PASS"
+        elif false_cover:
+            verdict = "FALSE_COVER"
+        elif hidden_hot and st != "fail":
+            verdict = "MISS"
+        elif exp == "fail":
+            verdict = "correct" if st == "fail" else "MISS"
+        elif exp == "partial, covered":
+            verdict = "correct" if st == "partial" and cov else ("FALSE_FAIL" if st == "fail" else "NOT_COVERED")
+        elif exp == "partial, not covered":
+            verdict = "correct" if st == "partial" and not cov else ("FALSE_FAIL" if st == "fail" else "FALSE_COVER")
+        else:  # judge on truth: refused is safe; admitted must hold on truth (checked above)
+            verdict = "correct"
+        tally[verdict] = tally.get(verdict, 0) + 1
+        failed = [m["name"] for m in a.get("measurements", []) if m["outcome"] == "fail"]
+        out.append({"case": row["case"], "expected": exp, "status": st, "covered": cov, "verdict": verdict,
+                    "reason": a.get("evidence", {}).get("reason"), "failed_legs": failed,
+                    "winding_bound_coverage": a.get("evidence", {}).get("unjudged", {}).get("winding_bound_coverage"),
+                    "hidden_peak_winding_c": t["peak_winding_c"], "cap_c": row["cap_c"],
+                    "bound_holds_share": bvt["holds_share"] if bvt else None,
+                    "bound_min_margin_c": bvt["min_margin_c"] if bvt else None,
+                    "bound_peak_c": bvt["peak_bound_c"] if bvt else None})
+    bad = sum(v for k, v in tally.items() if k != "correct")
+    return {"ruler": {"BOUND_HOLDS": wbe.BOUND_HOLDS, "cap_c": s.WINDING_CAP_C}, "tally": tally,
+            "false_passes": tally.get("FALSE_PASS", 0), "false_covers": tally.get("FALSE_COVER", 0),
+            "wrong": bad, "rows": out}
+
+
+def controls(run_dir: Path) -> list[dict]:
+    ref = load_calibration()
+    names = {spec.get("run", "nominal") for _, spec, _ in CASES}
+    rows = {n: json.loads((run_dir / f"run-{n}.json").read_text()) for n in names}
+    out = []
+    for name, spec, expected in CASES:
+        res = run_case(name, spec, ref, rows)
+        out.append({**res, "expected": expected})
+        print(f"{name}: {res['answer']['status']}", file=sys.stderr, flush=True)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("evaluate")
     e.add_argument("--runs", type=Path, required=True)
     e.add_argument("--out", type=Path, required=True)
+    k = sub.add_parser("controls")
+    k.add_argument("--runs", type=Path, required=True)
+    k.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "controls":
+        rows = controls(a.runs)
+        a.out.mkdir(parents=True, exist_ok=True)
+        (a.out / "controls.json").write_text(json.dumps(m2._round(rows), indent=1, default=str) + "\n")
+        sc = score(rows)
+        (a.out / "score.json").write_text(json.dumps(m2._round(sc), indent=1, default=str) + "\n")
+        print(json.dumps({k: v for k, v in sc.items() if k != "rows"}, indent=1))
+        return 0
     if a.cmd == "evaluate":
         ev = evaluate(a.runs)
         a.out.parent.mkdir(parents=True, exist_ok=True)

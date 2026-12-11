@@ -121,3 +121,14 @@ def test_scorer_goes_red_on_flipped_answers(runs):
     hidden = copy.deepcopy(runs["board_fault"])
     hidden["run"]["readings"]["fault_codes"] = []
     assert score.score_s9_firmware(hidden)["outcome"] == "MISS"
+
+
+def test_truth_keeps_the_hidden_trace_aligned_with_the_readings(runs):
+    """BOUND_HOLDS is scored per sample (tools/servo_s9_calibrated.py): the truth block carries the winding at every
+    reading, and the exact current the network was stepped with in every phase."""
+    run = runs[None]["run"]
+    t, n = run["truth"], len(run["readings"]["t_s"])
+    assert len(t["winding_c"]) == len(t["board_c"]) == n
+    assert max(t["unit_current_a"][t["sweep_first_sample"]:t["sweep_first_sample"] + n]) > 0.0
+    assert t["start_state"] == "rest" and len(t["thermal_plant_sha256"]) == 64
+    assert [round(i, 5) for i in t["unit_current_a"][t["sweep_first_sample"]:][:n]] == run["readings"]["current_a"]
