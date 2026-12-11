@@ -137,15 +137,23 @@ def _abort_time(rec):
     return min(hits) if hits else None
 
 
-def e1_record(p, ambient_c, rng):
+def e1_record(p, ambient_c, rng, check_pause_s=0.0):
     """E1 on the hidden plant: the heat current lowered on the board READING per E1's operator rule, and E1's abort
     (current off from the first reading over a limit, the log and resistance checks carrying on through the cooling).
+    `check_pause_s` > 0 pauses the current for that long before each resistance check, as E1 does ("pause the d
+    current ~1.5 s for each"); 0 (the default) keeps the M2 evidence's record unchanged.
 
     WHY the abort (2026-12-10): a first run without it let seed 7 (board loss 10x the prior) burst its board to 68.9 °C,
     a record no real E1 would hand over."""
     heat_a = E1_HEAT_START_A
     while True:
         current_fn, duration, checks = sim.e1_current(heat_a=heat_a, burst_a=BURST_A)
+        if check_pause_s > 0:
+            unpaused = current_fn
+
+            def current_fn(t, unpaused=unpaused, checks=tuple(checks)):
+                return 0.0 if any(c - check_pause_s <= t < c for c in checks) else unpaused(t)
+
         times, currents, xs = plant_run(p, ambient_c, current_fn, duration)
         sub_seed = rng.random()
         rec = log(times, currents, xs, random.Random(sub_seed), checks)
