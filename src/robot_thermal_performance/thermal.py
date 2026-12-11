@@ -16,6 +16,8 @@ from robot_thermal_performance.thermal_params import ThermalParams
 
 W, H, B, A = 0, 1, 2, 3  # state indices
 NODES = ("winding", "housing", "board", "ambient")
+# On the CAN 16 fit host 32 direct substeps were faster, while powering 128 took half the time.
+_POWER_SUBSTEPS = 128
 
 
 def matrices(p: ThermalParams, current_a: float, extra_winding_w: float = 0.0) -> tuple[la.Mat, la.Vec]:
@@ -56,6 +58,22 @@ def max_substep_s(p: ThermalParams) -> float:
     return min(1.0, 0.1 * fastest)
 
 
+def _euler_transition(a: la.Mat, b: la.Vec, dt: float, steps: int) -> la.Mat:
+    """The affine map for all constant-current substeps, evaluated by binary powering."""
+    generator = [row + [bias] for row, bias in zip(a, b)] + [[0.0] * 5]
+    # WHY power the increment D in I+D: for a stiff fit trial the slow nodes' h*A can be
+    # smaller than machine precision relative to one. Preserve it while doubling the interval.
+    increment = la.scale(generator, dt / steps)
+    total = la.zeros(5)
+    while steps:
+        if steps & 1:
+            total = la.add(la.add(total, increment), la.matmul(increment, total))
+        steps >>= 1
+        if steps:
+            increment = la.add(la.scale(increment, 2.0), la.matmul(increment, increment))
+    return la.add(la.eye(5), total)
+
+
 def step(p: ThermalParams, x: Sequence[float], current_a: float, dt: float, extra_winding_w: float = 0.0) -> list[float]:
     """x after `dt` seconds at a constant current (forward Euler in substeps of at most max_substep_s)."""
     x = list(x)
@@ -63,6 +81,8 @@ def step(p: ThermalParams, x: Sequence[float], current_a: float, dt: float, extr
         return x
     a, b = matrices(p, current_a, extra_winding_w)
     n = max(1, math.ceil(dt / max_substep_s(p)))
+    if n >= _POWER_SUBSTEPS:
+        return la.matvec(_euler_transition(a, b, dt, n), [*x, 1.0])[:4]
     h = dt / n
     for _ in range(n):
         dx = [sum(r[j] * x[j] for j in range(4)) + b[i] for i, r in enumerate(a)]
@@ -75,8 +95,22 @@ def simulate(
 ) -> list[list[float]]:
     """States at each time; the current between two times is the later sample's (zero-order hold)."""
     out, x = [list(x0)], list(x0)
+    max_step = max_substep_s(p) if len(times) > 1 else 1.0
+    previous_key = None
+    transition = None
     for k in range(1, len(times)):
-        x = step(p, x, currents[k], times[k] - times[k - 1])
+        dt, current = times[k] - times[k - 1], currents[k]
+        count = math.ceil(dt / max_step) if dt > 0 else 0
+        if count >= _POWER_SUBSTEPS:
+            # E1 dwells repeat the same current and sample interval. Keep one map per run of equal inputs.
+            key = (dt, current)
+            if transition is None or key != previous_key:
+                a, b = matrices(p, current)
+                transition = _euler_transition(a, b, dt, count)
+                previous_key = key
+            x = la.matvec(transition, [*x, 1.0])[:4]
+        else:
+            x = step(p, x, current, dt)
         out.append(x)
     return out
 
