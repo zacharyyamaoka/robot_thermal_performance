@@ -83,6 +83,10 @@ All values in °C. Both fits fix the board's own prediction. Only the resistance
   the fit on that record made held-out winding error worse (5.56 → 12.11 °C). With E1's abort enforced it improves
   (5.56 → 1.17 °C). The tool now enforces the abort; the test pins it.
 
+- **One fit stopped at the iteration cap:** plant 2's board-only fit ran the stock fit's full 40 iterations, so its numbers are where the cap left it, not
+  a converged fit. Every other fit converged in 11-38 iterations; plant 2's board + resistance fit took 14. (A peer's
+  diagnostic on the pre-abort plant 7 record found 160 iterations converge at 57; that record is superseded.)
+
 ## Not judged (left so, never guessed)
 
 - **Physical fidelity:** a simulation cannot say whether CAN 16's real network looks like these plants. The plants share
