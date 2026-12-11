@@ -431,6 +431,10 @@ def judge(r: dict, estimate=None, winding_cap_c: float = m4.WINDING_CAP_C) -> di
         unjudged["home_through_firmware"] = ("the home and the camera dwells use M2's board-PD stand-in on the same "
                                              "plant, not the firmware twin")
     unjudged["thermal_mechanical"] = "temperature does not change friction or the encoder: no law of record"
+    # WHY an unjudged leg, not only a note (Zach via the S9 coordinator, 2026-12-11): the receipt must say the current
+    # channel is not the board's own measurement, so nothing downstream reads the thermal legs as judged on q_A
+    unjudged["current_channel_proxy"] = ("the current is |firmware torque| / pessimistic output kt (1 s RMS), not the "
+                                         "board's q_A: the twin's feedback carries no current field")
     status = "fail" if thermal["status"] == "fail" or wrong_turn else "partial"
     return {"status": status, "measurements": ms,
             "evidence": {**thermal["evidence"], "unjudged": unjudged, "firmware": r["firmware"], "home": r["home"],

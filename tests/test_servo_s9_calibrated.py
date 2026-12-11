@@ -20,7 +20,7 @@ import servo_m4_s9_firmware as fw  # noqa: E402
 import servo_s9_calibrated as c  # noqa: E402
 import winding_bound_ensemble as wbe  # noqa: E402
 
-STILL_UNJUDGED = {"friction_wear", "sub_turn_drift", "thermal_mechanical"}
+STILL_UNJUDGED = {"friction_wear", "sub_turn_drift", "thermal_mechanical", "current_channel_proxy"}
 
 
 @pytest.fixture(scope="module")
@@ -98,3 +98,21 @@ def test_the_committed_controls_and_score_agree():
             assert r["answer"]["status"] == "fail", r["case"]
         if r["expected"] == "partial, not covered":
             assert r["answer"]["status"] == "partial" and not c.covered(r["answer"]), r["case"]
+
+
+RECEIPT_STAMP = "2026-12-11T09-17-11.113039Z"
+
+
+def test_the_recorded_twin_receipt_is_partial_with_the_winding_leg_judged():
+    """robot_skills' stock acceptance path (tools/record_servo_s9_calibrated.py): twin mode, can16-bench-rotor, S9
+    partial, the still-unjudged legs named, and no coverage caveat on the winding leg."""
+    rec = json.loads((EVIDENCE / "acceptance-run.json").read_text())
+    assert rec["mode"] == "twin" and rec["deployment"] == "can16-bench-rotor" and rec["stamp"] == RECEIPT_STAMP
+    assert rec["only"] == ["S9"] and rec["counts"]["pass"] == 0
+    s9 = next(g for g in rec["gates"] if g["id"] == "S9")
+    assert s9["status"] == "partial" and set(s9["evidence"]["unjudged"]) == STILL_UNJUDGED
+    assert next(m for m in s9["measurements"] if m["name"] == "winding_hi_peak_c")["outcome"] == "pass"
+    assert s9["evidence"]["coverage_commit"] == c.S9_COVERAGE_COMMIT
+    live = Path.home() / ".local/share/robot_acceptance_twin/can16-bench-rotor" / f"{RECEIPT_STAMP}.json"
+    if live.exists():  # the twin root is machine-local; where it exists, it must be the committed receipt
+        assert json.loads(live.read_text()) == rec

@@ -89,3 +89,12 @@ env -u VIRTUAL_ENV /home/bam/driver_moteus/.venv/bin/python /home/bam/robot_ther
 ```bash
 env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --frozen --extra test python tools/servo_s9_calibrated.py controls --runs docs/evidence/servo-s9-calibrated-winding-2026-12-11 --out /tmp/s9-controls
 ```
+
+## Acceptance receipt (twin)
+
+`tools/record_servo_s9_calibrated.py` records the nominal run's calibrated judgement through robot_skills'
+`run_acceptance_test` in twin mode. It is an S9-only partial run under `can16-bench-rotor`, stamp `2026-12-11T09-17-11.113039Z`,
+saved as `~/.local/share/robot_acceptance_twin/can16-bench-rotor/2026-12-11T09-17-11.113039Z.json` and copied to
+`acceptance-run.json`. S9 is **partial**. Unjudged: `friction_wear`, `sub_turn_drift`, `thermal_mechanical`,
+`current_channel_proxy`; the last is now a named leg in every S9 answer, not only a note. The winding leg passed at
+39.25 °C, below the 145 °C cap of record, with coverage anchored at `4c1641b`. No real-mode receipt was written and no gate lock was taken.

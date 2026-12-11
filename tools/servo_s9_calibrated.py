@@ -467,10 +467,28 @@ def main(argv=None) -> int:
     e = sub.add_parser("evaluate")
     e.add_argument("--runs", type=Path, required=True)
     e.add_argument("--out", type=Path, required=True)
+    g = sub.add_parser("gate", help="one saved NOMINAL run judged with the committed calibration (the recorder's call)")
+    g.add_argument("gate")
+    g.add_argument("--run", type=Path, required=True)
     k = sub.add_parser("controls")
     k.add_argument("--runs", type=Path, required=True)
     k.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "gate":
+        if a.gate.split(".")[-1] != "S9":
+            print(json.dumps({"status": "not_run", "evidence": {"reason": f"{a.gate}: this driver judges S9 only"},
+                              "measurements": [], "duration_s": 0.0}))
+            return 0
+        row = json.loads(a.run.read_text())
+        if row.get("fault") is not None or (row["run"].get("truth") or {}).get("start_state", "rest") != "rest":
+            raise SystemExit(f"{a.run}: an injected or hot-start run never goes in the acceptance root")
+        ans = judge(row, load_calibration())
+        ans["evidence"].update({"run_file": str(a.run), "backend": "driver_moteus firmware twin on sim2real M2 plant "
+                                "+ thermal twin, winding leg by tools/servo_s9_calibrated.py",
+                                "record": s.DEPLOYMENT, "coverage_commit": S9_COVERAGE_COMMIT})
+        ans["duration_s"] = row["run"].get("took_s", 0.0)
+        print(json.dumps(ans, default=str))
+        return 0
     if a.cmd == "controls":
         rows = controls(a.runs)
         a.out.mkdir(parents=True, exist_ok=True)
