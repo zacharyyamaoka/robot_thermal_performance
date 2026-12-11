@@ -1,0 +1,249 @@
+{
+ "schema": "robot_acceptance/1",
+ "deployment": "can16-bench-rotor",
+ "rung": "servo",
+ "model": "servo",
+ "stamp": "2026-12-11T05-56-56.009434Z",
+ "mode": "twin",
+ "verdict": "amber",
+ "duration_s": 0.78,
+ "budget_s": 1800.0,
+ "counts": {
+  "pass": 0,
+  "fail": 0,
+  "partial": 1,
+  "not_run": 8
+ },
+ "gates": [
+  {
+   "id": "S1",
+   "subject": "can16-bench-rotor",
+   "title": "Answers on its CAN id with the firmware of record",
+   "stage": "identity",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 10.0
+  },
+  {
+   "id": "S2",
+   "subject": "can16-bench-rotor",
+   "title": "Board config equals the config of record",
+   "stage": "identity",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 15.0
+  },
+  {
+   "id": "S3",
+   "subject": "can16-bench-rotor",
+   "title": "Encoder reads and the direction sign matches the description",
+   "stage": "bringup",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 30.0
+  },
+  {
+   "id": "S4",
+   "subject": "can16-bench-rotor",
+   "title": "Homes repeatably: spread of 5 homes within its stop allocation",
+   "stage": "bringup",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 150.0
+  },
+  {
+   "id": "S5",
+   "subject": "can16-bench-rotor",
+   "title": "Diagnostics stay clean over the run",
+   "stage": "health",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 20.0
+  },
+  {
+   "id": "S7",
+   "subject": "can16-bench-rotor",
+   "title": "Unloaded thermal burst stays under the winding cap; thermistor plausible",
+   "stage": "performance",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 900.0
+  },
+  {
+   "id": "S6",
+   "subject": "can16-bench-rotor",
+   "title": "Unit twin gates T1 T2 T5 T6 pass",
+   "stage": "performance",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 1800.0
+  },
+  {
+   "id": "S8",
+   "subject": "can16-bench-rotor",
+   "title": "Power cycle: reboot detected, re-homed to READY",
+   "stage": "lifecycle",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S9)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 120.0
+  },
+  {
+   "id": "S9",
+   "subject": "can16-bench-rotor",
+   "title": "30 min sweep: no faults, under the cap, homing drift within S4",
+   "stage": "wear_in",
+   "status": "partial",
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's winding leg holds for the one hidden plant here, not for CAN 16",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.4905736608674266,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.593
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.0003307558720454769
+    },
+    "drift": {
+     "before_frame_error_rad": -0.002029185761017821,
+     "after_frame_error_rad": -0.0020250361100176972,
+     "paired_drift_rad": 4.149651000123766e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": "82539b90570abed5629b75f9a7a8f50f366e04e3",
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware torque -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ],
+    "run_file": "/home/bam/bam_ws/src/core/robot_thermal_performance/docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-nominal.json",
+    "backend": "driver_moteus firmware twin on sim2real M2 plant + thermal twin"
+   },
+   "duration_s": 429.0,
+   "budget_s": 1800.0,
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 36.77,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ]
+  }
+ ],
+ "children": [],
+ "injected": [],
+ "unit": {
+  "firmware": null,
+  "config_hash": null,
+  "station": "bench:can16-bench-rotor (thermal twin)",
+  "serial": null
+ },
+ "verdict_reason": "1 partial; 8 not run",
+ "only": [
+  "S9"
+ ]
+}

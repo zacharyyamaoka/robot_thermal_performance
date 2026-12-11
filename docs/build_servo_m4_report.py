@@ -78,8 +78,32 @@ FW_CASES = (("nominal", "nominal"), ("board_fault", "board fault at 15 min (bus 
             ("small_slip", "small slip at 15 min (encoder origin 20 mrad at the output)"))
 
 
-def firmware_section() -> str:
-    """S9 on the firmware twin + M2 plant: one figure of the four runs' telemetry, a drift chart, the table."""
+OLD_INTRO = """<h2>S9 on the firmware twin, home through M2's stand-in (ba97e3d, kept for comparison)</h2>
+<p class=verdict>S9 stays partial. The firmware's fault stream, its temperature telemetry and the paired camera drift are now
+measured on one simulated unit, but sub-turn drift has no tolerance on record, and the unit isn't coupled end to end.</p>
+<ul><li><b>Coupled:</b> the driver_moteus firmware twin, set up from CAN 16's config of record, drives the M2 hidden plant. Its physics step
+(6 ticks = 200 µs) equals the plant's own step. The firmware's torque heats the hidden thermal network, and the simulated thermistor reading feeds back
+into the firmware, so its own 80 °C trip is live. Its fault code and mode are read every 10 ms. The motions are the five stock tapes, each played
+out and mirrored back, repeated for 30 min.</li>
+<li><b>Not coupled:</b> the home and the camera dwells move the plant with M2's own stand-in for the board's position loop, not the firmware. Temperature doesn't change
+friction or the encoder, because no such law is on record.</li>
+<li><b>Judged:</b> firmware hard faults (codes 32–50; limiter codes 96–105 are logged but aren't faults), the thermal parts, a valid reference, and a lost
+rotor turn (more than half of 36° at the output, compared without wrapping). <b>Measured but not judged:</b> sub-turn drift, because CAN 16 has no stop allocation on record.</li></ul>
+"""
+FW_HOME = ROOT / "docs/evidence/servo-m4-s9-firmware-home-2026-12-10"
+FW_HOME_CASES = FW_CASES + (("post_home_board_fault", "board fault as the AFTER dwell starts (bus over servo.max_voltage)"),)
+HEAD_HOME = """<h2>S9 on the firmware twin, home and dwells through the same firmware (one coupled unit)</h2>
+<p class=verdict>S9 is still partial. The home, both camera dwells and the sweep now run through one firmware and one plant, on one clock with one fault
+stream. Sub-turn drift has no tolerance on record, and temperature isn't coupled to the mechanics.</p>
+<ul><li><b>Newly coupled:</b> M2's stock <code>run_plan(["re_reference"])</code> and <code>camera_dwell</code>, unchanged, command the plant through the
+firmware twin at M2's 1 ms tick, with the firmware's gains of record and the 0.25 N·m host cap. The thermal clock and the fault stream run through every phase, so a fault
+during the reference measurement fails S9.</li>
+<li><b>Still not coupled:</b> temperature doesn't change friction, backlash or the encoder, because no law is on record.</li></ul>"""
+
+
+def firmware_section(folder: Path = FW, cases=FW_CASES, head: str | None = None) -> str:
+    """S9 on the firmware twin + M2 plant: one figure of the runs' telemetry, a drift chart, the table."""
+    FW, FW_CASES = folder, cases  # noqa: N806 - the body below reads these names
     rows = [(k, label, json.loads((FW / f"run-{k}.json").read_text())) for k, label in FW_CASES
             if (FW / f"run-{k}.json").exists()]
     if not rows:
@@ -88,7 +112,7 @@ def firmware_section() -> str:
     for ax, (k, label, row) in zip(axes, rows):
         rd = row["run"]["readings"]
         t = [v / 60 for v in rd["t_s"]]
-        ax.plot(t, rd["current_a"], color="#555", lw=0.6, label="phase current from firmware torque, 1 s RMS (A)")
+        ax.plot(t, rd["current_a"], color="#555", lw=0.6, label="current PROXY: |firmware torque| / pessimistic kt, 1 s RMS (A) (not q_A)")
         ax2 = ax.twinx()
         ax2.plot(t, rd["board_c"], color="#0969da", lw=1.0, label="firmware temperature telemetry (degC)")
         ax2.set_ylim(15, 85)
@@ -130,17 +154,15 @@ def firmware_section() -> str:
     sc = json.loads(fw_score.read_text()) if fw_score.exists() else None
     sc_html = "" if sc is None else "<p>Independent score of these runs: <code>" + html.escape(json.dumps(
         {r["fault"] or "nominal": r["outcome"] for r in sc["rows"] if r.get("backend")})) + "</code></p>"
-    return f"""<h2>S9 on the firmware twin (one coupled unit)</h2>
-<p class=verdict>S9 stays partial. The firmware's fault stream, its temperature telemetry and the paired camera drift are now
-measured on one simulated unit, but sub-turn drift has no tolerance on record, and the unit isn't coupled end to end.</p>
-<ul><li><b>Coupled:</b> the driver_moteus firmware twin, set up from CAN 16's config of record, drives the M2 hidden plant. Its physics step
-(6 ticks = 200 µs) equals the plant's own step. The firmware's torque heats the hidden thermal network, and the simulated thermistor reading feeds back
-into the firmware, so its own 80 °C trip is live. Its fault code and mode are read every 10 ms. The motions are the five stock tapes, each played
-out and mirrored back, repeated for 30 min.</li>
-<li><b>Not coupled:</b> the home and the camera dwells move the plant with M2's own stand-in for the board's position loop, not the firmware. Temperature doesn't change
-friction or the encoder, because no such law is on record.</li>
-<li><b>Judged:</b> firmware hard faults (codes 32–50; limiter codes 96–105 are logged but aren't faults), the thermal parts, a valid reference, and a lost
-rotor turn (more than half of 36° at the output, compared without wrapping). <b>Measured but not judged:</b> sub-turn drift, because CAN 16 has no stop allocation on record.</li></ul>
+    refused = []  # a run whose home refused has no telemetry or drift to plot; show the refusal itself
+    for f in sorted(FW.glob("run-*.json")):
+        row = json.loads(f.read_text())
+        if row["answer"]["status"] == "fail" and "readings" not in row["run"]:
+            refused.append(f"<li><b>{html.escape(str(row['fault']))}</b>: {row['answer']['status']} — "
+                           f"{html.escape(str(row['answer']['evidence'].get('reason')))}</li>")
+    if refused:
+        sc_html += "<p>Refused before any motion (no telemetry to plot):</p><ul>" + "".join(refused) + "</ul>"
+    return f"""{head or OLD_INTRO}
 <figure><img src='{tele}' alt='firmware telemetry per run'></figure>
 <figure><img src='{drift_png}' alt='paired drift measured against truth'></figure>
 <table><tr><th>run</th><th>S9</th><th>firmware fault codes</th><th>limiter samples</th><th>measured drift mrad</th><th>truth drift mrad</th>
@@ -210,6 +232,7 @@ of the record's output-side reading.</li></ul>
 <h2>Nominal measurements</h2>
 <h3>S7</h3><table><tr><th>measurement</th><th>value</th><th>unit</th><th>limit</th><th>result</th></tr>{mrows(nom['S7'])}</table>
 <h3>S9</h3><table><tr><th>measurement</th><th>value</th><th>unit</th><th>limit</th><th>result</th></tr>{mrows(nom['S9'])}</table>
+{firmware_section(FW_HOME, FW_HOME_CASES, HEAD_HOME)}
 {firmware_section()}
 <h2>Traces (thermal-only twin, S7 and the first S9)</h2>{figs_html}
 <h2>Independent score</h2>

@@ -51,7 +51,9 @@ from robot_thermal_performance import sim  # noqa: E402
 from robot_thermal_performance import thermal as th  # noqa: E402
 
 SIM2REAL = Path("/home/bam/sim2real")
-SIM2REAL_COMMIT = "01b28f56f838636c2dba74b27fa6ee7f89d1913b"  # S6/S8 landed (origin/main), per the dispatcher 2026-12-10
+# WHY 113dfa2 (2026-12-10, driver-moteus-ca): 01b28f5 + "Refuse a simulated rotor home with a missing reference reading".
+# At 01b28f5 a lost camera at the first reference raised (NaN -> int) instead of refusing; physics unchanged.
+SIM2REAL_COMMIT = "113dfa2b31d05583167e9e1061da3863f57338cf"
 M2_PATH = "src/sim2real/hardware/bench_rotor_m2.py"
 PIN_CACHE = Path.home() / ".cache" / "robot_thermal_performance" / "pinned"
 CMD_DT_S = 0.01  # the stock tapes' control_period_s (manifest.json config.control_period_s)
@@ -64,6 +66,11 @@ FAULTS = {
                          "36 deg at the output): the reference is lost",
     "small_slip": "at t = 900 s the rotor encoder origin slips 0.2 rotor rad (20 mrad at the output): REAL drift with no "
                   "tolerance of record, so it must be measured and left unjudged (partial), never passed",
+    "camera_absent": "the output-tag camera returns no frame (NaN) from t = 0: M2's home must REFUSE explicitly at the "
+                     "first reference, so S9 fails without a reference",
+    "post_home_board_fault": "the sweep is clean; the bus steps over servo.max_voltage as the AFTER dwell starts: the "
+                             "firmware faults (34) during the reference measurement itself, which only a home through "
+                             "the firmware can see",
 }
 HARD_FAULT_MODES = (1, 11)  # driver_moteus.acceptance HARD_FAULT_MODES: kFault, kPositionTimeout
 HARD_FAULT_CODES = range(32, 51)  # driver_moteus.safety.HARD_FAULT_CODES (fw/error.h v1.0.0 hard faults)
@@ -123,111 +130,217 @@ def tape_motions(tapes: Path = m4.TAPES) -> list[tuple[str, list[float], list[fl
     return out
 
 
+class Unit:
+    """ONE simulated CAN 16: the firmware twin's state, the M2 plant it pushes, the hidden thermal network its torque
+    heats, and the fault stream it reports, all on the firmware's own clock (``t_s``), whatever phase is running."""
+
+    def __init__(self, m2: Any, plant: Any, seed: int) -> None:
+        from driver_moteus.acceptance import CAN16_BENCH_ROTOR as REC
+        from driver_moteus.config import MoteusConfig, MoteusPidConfig
+        from driver_moteus.firmware_twin import initial_state, step, with_environment
+        from driver_moteus.types import MoteusCommand
+
+        self._step, self._env, self._cmd = step, with_environment, MoteusCommand
+        self.m2, self.plant, self.rec = m2, plant, REC
+        rec = REC.config_of_record
+        gains = MoteusPidConfig(kp=rec["servo.pid_position.kp"], ki=rec["servo.pid_position.ki"],
+                                kd=rec["servo.pid_position.kd"], ilimit=rec["servo.pid_position.ilimit"],
+                                iratelimit=rec["servo.pid_position.iratelimit"])
+        config = MoteusConfig(rotor_to_output_ratio=rec["motor_position.rotor_to_output_ratio"], pid=gains)
+        self.fw = initial_state(config, model=PlantJoint(plant, m2), ticks_per_step=TICKS_PER_STEP)
+        if abs(self.fw.physics_dt_s - m2.DT) > 1e-12:
+            raise RuntimeError(f"firmware physics step {self.fw.physics_dt_s} != plant DT {m2.DT}")
+        self.max_voltage = float(self.fw.board.conf_get("servo.max_voltage"))
+        self.fault_temp = float(self.fw.board.conf_get("servo.fault_temperature"))
+        tp, amb = m4.TRUTH, m4.TRUE_AMBIENT_C
+        rise0 = th.steady_state(tp, 0.0, 0.0)
+        self.x = [rise0[0] + amb, rise0[1] + amb, rise0[2] + amb, amb]
+        self.rng = random.Random(seed + 7)
+        self.fw = with_environment(self.fw, temperature_c=sim.board_reading(self.x[th.B], self.rng))
+        self.t_s, self.phase = 0.0, "start"
+        self._i2s, self._next_tick = 0.0, m4.DT_S
+        self.samples: list[dict] = []  # one per thermal second: phase, current, board telemetry, hidden truth
+        self.faults: list[tuple[float, int]] = []
+        self.fault_phases: list[str] = []
+        self.aborts: list[str] = []
+        self.limits: dict[int, int] = {}
+        self.modes: dict[int, int] = {}
+        self.phase_seconds: dict[str, float] = {}
+        self._last_fault, self._last_mode = 0, None
+
+    def command(self, position_rad: float, velocity_rad_s: float, dt_s: float):
+        """One command frame to the board, then ``dt_s`` of the unit's life. Returns the board's reply."""
+        cmd = self._cmd(position_rad=position_rad, velocity_rad_s=velocity_rad_s,
+                        maximum_torque_nm=self.rec.host_max_torque_nm)
+        self.fw, fb = self._step(self.fw, cmd, dt_s)
+        i = abs(fb.torque_nm) / m4.KT_OUTPUT_NM_PER_A
+        self._i2s += i * i * dt_s
+        self.t_s += dt_s
+        self.phase_seconds[self.phase] = self.phase_seconds.get(self.phase, 0.0) + dt_s
+        self.modes[int(fb.mode)] = self.modes.get(int(fb.mode), 0) + 1
+        t = round(self.t_s, 4)
+        if fb.fault in HARD_FAULT_CODES and fb.fault != self._last_fault:
+            self.faults.append((t, int(fb.fault)))
+            self.fault_phases.append(self.phase)
+        elif fb.fault in LIMIT_CODES:
+            self.limits[int(fb.fault)] = self.limits.get(int(fb.fault), 0) + 1
+        elif fb.fault and fb.fault != self._last_fault:
+            self.faults.append((t, int(fb.fault)))  # WHY fail closed: a code in neither table is a fault
+            self.fault_phases.append(self.phase)
+        if fb.mode in HARD_FAULT_MODES and fb.mode != self._last_mode:
+            self.aborts.append(f"t={self.t_s:.2f} s mode {int(fb.mode)} ({self.phase})")
+        self._last_fault, self._last_mode = fb.fault, fb.mode
+        while self.t_s >= self._next_tick - 1e-9:  # one thermal second on the unit's clock
+            i_rms = math.sqrt(self._i2s / m4.DT_S)
+            self._i2s = 0.0
+            self.samples.append({"phase": self.phase, "current_a": i_rms, "board_c": float(fb.temperature_c),
+                                 "truth_winding_c": self.x[th.W], "truth_board_c": self.x[th.B]})
+            self.x = th.step(m4.TRUTH, self.x, i_rms, m4.DT_S)
+            self.fw = self._env(self.fw, temperature_c=sim.board_reading(self.x[th.B], self.rng))
+            self._next_tick += m4.DT_S
+        return fb
+
+    def overvolt(self) -> None:
+        self.fw = self._env(self.fw, bus_voltage_v=self.max_voltage + 2.0)
+
+
+class FirmwareStage:
+    """What M2's stock ``run_plan`` / ``camera_dwell`` see as a plant, with the BOARD being the firmware twin: ``run``
+    commands each target through ``Unit.command`` at M2's 1 ms tick and logs the board's reply; the sensors the
+    procedure reads directly (``raw``, ``camera``, ``rotor_abs``, ``boot_stamp``) are the same plant's.
+
+    WHY M2's own ``move`` / ``hold`` (bound below, not copied): the procedure stays byte-for-byte M2's; only the loop
+    closing the motion changes, from M2's stand-in PD to the firmware (gains of record, the host's 0.25 N.m cap).
+    ``kp`` / ``kd`` / ``ff`` / ``limp`` of M2's stand-in are therefore not used and refused if set."""
+
+    def __init__(self, unit: Unit) -> None:
+        import types
+
+        self.unit, self.plant, self.m2 = unit, unit.plant, unit.m2
+        self.move = types.MethodType(self.m2.Plant.move, self)
+        self.hold = types.MethodType(self.m2.Plant.hold, self)
+
+    @property
+    def t(self) -> float:
+        return self.plant.t
+
+    def raw(self) -> float:
+        return self.plant.raw()
+
+    def camera(self) -> float:
+        return self.plant.camera()
+
+    def rotor_abs(self) -> float:
+        return self.plant.rotor_abs()
+
+    def boot_stamp(self) -> int:
+        return self.plant.boot_stamp()
+
+    def run(self, targets, *, zero: float = 0.0, ff=None, kp=None, kd=None, limp: bool = False) -> dict:
+        import numpy as np
+
+        if ff is not None or limp or kp is not None or kd is not None:
+            raise ValueError("FirmwareStage: the firmware's gains of record close the loop; no stand-in options")
+        m2, dt = self.m2, self.m2.CONTROL_DT
+        n = len(targets)
+        qd_target = np.gradient(targets, dt) if n > 1 else np.zeros(n)
+        log = {k: np.empty(n) for k in ("t", "q", "qd", "q_target", "tau", "mode")}
+        cam_t, cam = [], []
+        next_frame = self.plant.t
+        for i in range(n):
+            fb = self.unit.command(zero + float(targets[i]), float(qd_target[i]), dt)
+            log["t"][i], log["q"][i], log["qd"][i] = self.plant.t, fb.position_rad - zero, fb.velocity_rad_s
+            log["q_target"][i], log["tau"][i], log["mode"][i] = targets[i], fb.torque_nm, fb.mode
+            while self.plant.t >= next_frame:
+                cam_t.append(self.plant.t)
+                cam.append(self.plant.camera())
+                next_frame += m2.CAMERA_DT
+        log["cam_t"], log["cam"] = np.asarray(cam_t), np.asarray(cam)
+        return log
+
+
 def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S, fault_at_s: float = FAULT_AT_S,
-        tapes: Path = m4.TAPES) -> dict:
-    """One unit: home, measure, sweep on the firmware for ``sweep_s``, measure again. Returns readings, truth, evidence."""
+        tapes: Path = m4.TAPES, home_via: str = "firmware") -> dict:
+    """One unit: home, measure, sweep for ``sweep_s``, measure again.
+
+    ``home_via="firmware"`` (default since 2026-12-10, dispatcher): the home and both camera dwells run through the
+    same firmware and plant as the sweep. ``"m2_standin"``: ba97e3d's path (M2's own PD moves the plant for them)."""
     if fault is not None and fault not in FAULTS:
         raise ValueError(f"unknown fault {fault!r}; known: {sorted(FAULTS)}")
-    from driver_moteus.acceptance import CAN16_BENCH_ROTOR as REC
-    from driver_moteus.config import MoteusConfig, MoteusPidConfig
-    from driver_moteus.firmware_twin import initial_state, step, with_environment
-    from driver_moteus.types import MoteusCommand
-
+    if home_via not in ("firmware", "m2_standin"):
+        raise ValueError(f"home_via {home_via!r}")
+    if fault == "post_home_board_fault" and home_via != "firmware":
+        raise ValueError("post_home_board_fault needs the post dwell to run through the firmware")
     m2 = load_m2()
     truth_m = m2.draw_truth(seed)
     plant = m2.Plant(truth_m, seed)
     took = time.perf_counter()
+    if fault == "camera_absent":
+        plant.camera = lambda: math.nan  # the tag camera is unplugged: every frame missing
+    unit = Unit(m2, plant, seed)
+    stage = FirmwareStage(unit) if home_via == "firmware" else plant
 
     # ---- home (M2's stock procedure) and the BEFORE measurement (S4's ruler)
-    record, did = m2.run_plan(plant, ["re_reference"], None)
+    unit.phase = "home"
+    record, did = m2.run_plan(stage, ["re_reference"], None)
     if record is None:
-        return {"status": "fail", "reason": f"first home refused: {did}", "fault": fault, "seed": seed}
-    enc0, cam0 = m2.camera_dwell(plant, 0.0, record.zero, approach=+1.0)
+        return {"status": "fail", "reason": f"first home refused: {did}", "fault": fault, "seed": seed,
+                "home_via": home_via, "refused_at_unit_s": round(unit.t_s, 4), "home": did,
+                "provenance": {"sim2real": f"{SIM2REAL_COMMIT} {M2_PATH}"}}
+    unit.phase = "dwell_before"
+    enc0, cam0 = m2.camera_dwell(stage, 0.0, record.zero, approach=+1.0)
     truth0 = plant._qo - (plant.raw() - record.zero)  # noqa: SLF001 - hidden, for the scorer
 
-    # ---- the firmware twin on this plant, configured from the record (driver_moteus M1's construction)
-    rec = REC.config_of_record
-    gains = MoteusPidConfig(kp=rec["servo.pid_position.kp"], ki=rec["servo.pid_position.ki"],
-                            kd=rec["servo.pid_position.kd"], ilimit=rec["servo.pid_position.ilimit"],
-                            iratelimit=rec["servo.pid_position.iratelimit"])
-    config = MoteusConfig(rotor_to_output_ratio=rec["motor_position.rotor_to_output_ratio"], pid=gains)
-    fw = initial_state(config, model=PlantJoint(plant, m2), ticks_per_step=TICKS_PER_STEP)
-    max_voltage = float(fw.board.conf_get("servo.max_voltage"))
-    fault_temp = float(fw.board.conf_get("servo.fault_temperature"))
-    if abs(fw.physics_dt_s - m2.DT) > 1e-12:
-        raise RuntimeError(f"firmware physics step {fw.physics_dt_s} != plant DT {m2.DT}")
-
-    # ---- thermal: the hidden network from rest at its ambient, the board thermistor into the firmware
-    tp, amb = m4.TRUTH, m4.TRUE_AMBIENT_C
-    rise0 = th.steady_state(tp, 0.0, 0.0)
-    x = [rise0[0] + amb, rise0[1] + amb, rise0[2] + amb, amb]
-    rng = random.Random(seed + 7)
-    fw = with_environment(fw, temperature_c=sim.board_reading(x[th.B], rng))
-
+    # ---- the sweep: the stock tapes, out and mirrored back, at the tapes' 10 ms
     motions = tape_motions(tapes)
     n_cmd = int(round(sweep_s / CMD_DT_S))
-    per_s = int(round(m4.DT_S / CMD_DT_S))
     rest = int(round(m4.REST_BETWEEN_TAPES_S / CMD_DT_S))
     seq: list[tuple[float, float]] = []
     for _, q, qd in motions:
         seq += list(zip(q, qd)) + [(q[-1], 0.0)] * rest
-    t_s, cur, board, faults, aborts, limits = [], [], [], [], [], {}
-    modes_seen: dict[int, int] = {}
-    i2_acc, last_fault, last_mode, peak_err = 0.0, 0, None, 0.0
-    truth_w, truth_b = [], []
+    unit.phase = "sweep"
+    first_sample = len(unit.samples)
+    peak_err = 0.0
     for k in range(n_cmd):
         t = k * CMD_DT_S
         if fault and abs(t - fault_at_s) < 1e-9:
             if fault == "board_fault":
-                fw = with_environment(fw, bus_voltage_v=max_voltage + 2.0)
+                unit.overvolt()
             elif fault == "slipped_reference":
                 plant._boot_turns -= m2.TAU  # noqa: SLF001 - the turn counter glitches by one rotor turn
             elif fault == "small_slip":
                 plant._boot_turns -= 0.2  # noqa: SLF001 - the magnet slips 0.2 rotor rad
         q, qd = seq[k % len(seq)]
-        cmd = MoteusCommand(position_rad=record.zero + q, velocity_rad_s=qd,
-                            maximum_torque_nm=REC.host_max_torque_nm)
-        fw, fb = step(fw, cmd, CMD_DT_S)
-        peak_err = max(peak_err, abs((fb.position_rad - record.zero) - q)) if fb.mode == 10 else peak_err
-        i = abs(fb.torque_nm) / m4.KT_OUTPUT_NM_PER_A
-        i2_acc += i * i
-        modes_seen[int(fb.mode)] = modes_seen.get(int(fb.mode), 0) + 1
-        if fb.fault in HARD_FAULT_CODES and fb.fault != last_fault:
-            faults.append((round(t, 3), int(fb.fault)))
-        elif fb.fault in LIMIT_CODES:
-            limits[int(fb.fault)] = limits.get(int(fb.fault), 0) + 1
-        elif fb.fault and fb.fault != last_fault:
-            faults.append((round(t, 3), int(fb.fault)))  # WHY fail closed: a code in neither table is counted as a fault
-        if fb.mode in HARD_FAULT_MODES and fb.mode != last_mode:
-            aborts.append(f"t={t:.2f} s mode {int(fb.mode)}")
-        last_fault, last_mode = fb.fault, fb.mode
-        if (k + 1) % per_s == 0:  # one thermal second: the RMS of the firmware's own torque
-            i_rms = math.sqrt(i2_acc / per_s)
-            i2_acc = 0.0
-            t_s.append(float(len(t_s)) * m4.DT_S)
-            cur.append(i_rms)
-            board.append(float(fb.temperature_c))
-            truth_w.append(x[th.W])
-            truth_b.append(x[th.B])
-            x = th.step(tp, x, i_rms, m4.DT_S)
-            fw = with_environment(fw, temperature_c=sim.board_reading(x[th.B], rng))
-    fw_end = fw
+        fb = unit.command(record.zero + q, qd, CMD_DT_S)
+        if fb.mode == 10:
+            peak_err = max(peak_err, abs((fb.position_rad - record.zero) - q))
+    sweep = unit.samples[first_sample:first_sample + int(round(sweep_s / m4.DT_S))]
 
-    # ---- the AFTER measurement, same plant, same record (the board stopped: M2's stand-in moves it, as before)
-    enc1, cam1 = m2.camera_dwell(plant, 0.0, record.zero, approach=+1.0)
+    # ---- the AFTER measurement, same plant, same record, through the same board
+    if fault == "post_home_board_fault":
+        unit.overvolt()
+    unit.phase = "dwell_after"
+    enc1, cam1 = m2.camera_dwell(stage, 0.0, record.zero, approach=+1.0)
     truth1 = plant._qo - (plant.raw() - record.zero)  # noqa: SLF001
-    readings = m4.Readings(tuple(t_s), tuple(cur), tuple(board), tuple(faults), tuple(aborts))
+    # WHY every phase's faults in the gate's stream: S9 says "no faults" over the run, home and dwells included
+    readings = m4.Readings(tuple(float(k) * m4.DT_S for k in range(len(sweep))),
+                           tuple(smp["current_a"] for smp in sweep), tuple(smp["board_c"] for smp in sweep),
+                           tuple(unit.faults), tuple(unit.aborts))
     return {
-        "fault": fault, "seed": seed, "sweep_s": sweep_s, "readings": readings,
+        "fault": fault, "seed": seed, "sweep_s": sweep_s, "home_via": home_via, "readings": readings,
         "drift": {"before_frame_error_rad": cam0 - enc0, "after_frame_error_rad": cam1 - enc1,
                   "paired_drift_rad": (cam1 - enc1) - (cam0 - enc0)},
         "truth": {"output_minus_joint_before_rad": truth0, "output_minus_joint_after_rad": truth1,
-                  "drift_rad": truth1 - truth0, "peak_winding_c": max(truth_w), "peak_board_c": max(truth_b),
+                  "drift_rad": truth1 - truth0,
+                  "peak_winding_c": max(smp["truth_winding_c"] for smp in unit.samples),
+                  "peak_board_c": max(smp["truth_board_c"] for smp in unit.samples),
                   "plant": {k: float(v) for k, v in vars(truth_m).items()}},
-        "firmware": {"max_voltage_v": max_voltage, "fault_temperature_c": fault_temp, "modes_seen": modes_seen,
-                     "limiter_code_samples": limits,
-                     "peak_tracking_error_rad_in_position_mode": peak_err, "final_mode": int(fw_end.board.mode),
-                     "physics_dt_s": fw_end.physics_dt_s},
+        "firmware": {"max_voltage_v": unit.max_voltage, "fault_temperature_c": unit.fault_temp,
+                     "modes_seen": unit.modes, "limiter_code_samples": unit.limits,
+                     "fault_phases": unit.fault_phases, "phase_seconds": {k: round(v, 3) for k, v in
+                                                                          unit.phase_seconds.items()},
+                     "peak_tracking_error_rad_in_position_mode": peak_err, "final_mode": int(unit.fw.board.mode),
+                     "physics_dt_s": unit.fw.physics_dt_s, "unit_seconds": round(unit.t_s, 3)},
         "home": {k: v for k, v in did.items() if k != "plan"},
         "took_s": round(time.perf_counter() - took, 1),
         "provenance": {"sim2real": f"{SIM2REAL_COMMIT} {M2_PATH}",
@@ -260,7 +373,10 @@ def reference_problem(drift: dict | None) -> tuple[str | None, float, float, flo
 def judge(r: dict) -> dict:
     """S9 from what the unit's channels read (never the truth block)."""
     if r.get("status") == "fail" or "readings" not in r:
-        return {"status": "fail", "measurements": [], "evidence": {"reason": r.get("reason")}}
+        return {"status": "fail", "measurements": [m4._measure("reference_measurement_valid", r.get("reason"), "", None,
+                                                               None, "fail")],
+                "evidence": {"reason": r.get("reason"), "refused_at_unit_s": r.get("refused_at_unit_s"),
+                             "home": r.get("home"), "provenance": r.get("provenance")}}
     thermal = m4.check("S9", r["readings"], duration_s=r["sweep_s"])
     ms = list(thermal["measurements"])
     problem, before, after, drift = reference_problem(r.get("drift"))
@@ -281,13 +397,19 @@ def judge(r: dict) -> dict:
     unjudged.pop("homing_drift", None)
     unjudged["sub_turn_drift"] = ("measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD "
                                   "entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail")
-    unjudged["home_through_firmware"] = ("the home and the camera dwells use M2's board-PD stand-in on the same plant, "
-                                         "not the firmware twin")
+    if r.get("home_via", "m2_standin") != "firmware":
+        unjudged["home_through_firmware"] = ("the home and the camera dwells use M2's board-PD stand-in on the same "
+                                             "plant, not the firmware twin")
     unjudged["thermal_mechanical"] = "temperature does not change friction or the encoder: no law of record"
     status = "fail" if thermal["status"] == "fail" or wrong_turn else "partial"
     return {"status": status, "measurements": ms,
             "evidence": {**thermal["evidence"], "unjudged": unjudged, "firmware": r["firmware"], "home": r["home"],
                          "drift": r.get("drift"), "provenance": r["provenance"],
+                         "home_via": r.get("home_via", "m2_standin"),
+                         "current_channel": ("torque-derived PROXY: |firmware torque_nm| / pessimistic output kt "
+                                             f"{m4.KT_OUTPUT_NM_PER_A:.4f} N.m/A, 1 s RMS; not the board's q_A "
+                                             "(the twin's MoteusFeedback carries no current field; driver-moteus-ca "
+                                             "measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)"),
                          "coupled": ["firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
                                      "firmware torque -> hidden thermal network -> board thermistor -> firmware",
                                      "firmware fault stream (fault code + mode every 10 ms command)"]}}
@@ -312,6 +434,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--sweep-s", type=float, default=m4.SWEEP_S)
     p.add_argument("--fault-at-s", type=float, default=FAULT_AT_S)
+    p.add_argument("--home-via", choices=("firmware", "m2_standin"), default="firmware")
     p.add_argument("--out", type=Path)
     rj = sub.add_parser("rejudge", help="re-judge saved runs from their own channels (the run block), in place")
     rj.add_argument("files", type=Path, nargs="+")
@@ -328,7 +451,7 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(json.dumps(row, default=str) + "\n")
             print(path.name, row["answer"]["status"])
         return 0
-    r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s)
+    r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s, home_via=a.home_via)
     answer = judge(r)
     row = {"gate": "S9", "fault": a.fault, "seed": a.seed, "answer": answer, "run": _plain(r)}
     if a.out:

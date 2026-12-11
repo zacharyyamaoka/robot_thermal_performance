@@ -40,7 +40,8 @@ def _run(tmp: Path, fault: str | None) -> dict:
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("s9fw")
-    return {f: _run(tmp, f) for f in (None, "board_fault", "slipped_reference", "small_slip")}
+    return {f: _run(tmp, f) for f in (None, "board_fault", "slipped_reference", "small_slip", "post_home_board_fault",
+                                  "camera_absent")}
 
 
 def test_nominal_is_partial_never_pass(runs):
@@ -74,7 +75,43 @@ def test_small_slip_is_measured_but_left_unjudged(runs):
 def test_independent_score_has_no_false_pass_or_fail(runs):
     outcomes = {f: score.score_s9_firmware(r)["outcome"] for f, r in runs.items()}
     assert outcomes == {None: "correct_partial", "board_fault": "correct_fail", "slipped_reference": "correct_fail",
-                        "small_slip": "correct_partial"}, outcomes
+                        "small_slip": "correct_partial", "post_home_board_fault": "correct_fail",
+                        "camera_absent": "correct_fail"}, outcomes
+
+
+def test_lost_camera_at_the_first_reference_is_an_explicit_refusal(runs):
+    row = runs["camera_absent"]
+    assert row["answer"]["status"] == "fail"
+    assert row["run"]["home"]["refused"] == "missing camera or encoder reference before motion"
+    assert row["run"]["refused_at_unit_s"] == 0.0  # refused at t = 0, before any motion
+    assert row["run"]["provenance"]["sim2real"].startswith("113dfa2b31d05583167e9e1061da3863f57338cf")
+
+
+def test_home_and_dwells_run_through_the_firmware(runs):
+    fw = runs[None]["run"]["firmware"]
+    assert runs[None]["run"]["home_via"] == "firmware"
+    # the home and both dwells spent firmware time (they were commanded through the board, not M2's stand-in)
+    assert all(fw["phase_seconds"].get(p, 0) > 1.0 for p in ("home", "dwell_before", "dwell_after")), fw["phase_seconds"]
+    assert "home_through_firmware" not in runs[None]["answer"]["evidence"]["unjudged"]
+
+
+def test_a_fault_during_the_after_dwell_fails_and_is_attributed_to_it(runs):
+    row = runs["post_home_board_fault"]
+    assert row["answer"]["status"] == "fail"
+    assert row["run"]["firmware"]["fault_phases"] == ["dwell_after"]
+    assert 34 in [c for _, c in row["run"]["readings"]["fault_codes"]]
+
+
+def test_firmware_stage_refuses_standin_options():
+    import servo_m4_s9_firmware as s9
+
+    class _Unit:
+        plant, m2 = object(), type("M2", (), {"Plant": type("P", (), {"move": lambda *a, **k: None,
+                                                                         "hold": lambda *a, **k: None})})
+
+    stage = s9.FirmwareStage(_Unit())
+    with pytest.raises(ValueError):
+        stage.run([0.0], kp=5.0)
 
 
 def test_scorer_goes_red_on_flipped_answers(runs):

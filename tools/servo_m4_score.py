@@ -95,7 +95,7 @@ def score_row(row: dict) -> dict:
 
 
 SECTOR_RAD = 2 * 3.141592653589793 / 10  # one rotor turn at the output (10:1); half of it is M2's wrong-turn geometry
-EXPECTED_CODE = {"board_fault": 34}  # moteus fw/error.h kOverVoltage: what the firmware must report for that fault
+EXPECTED_CODE = {"board_fault": 34, "post_home_board_fault": 34}  # moteus fw/error.h kOverVoltage: what the firmware must report for that fault
 
 
 def score_s9_firmware(row: dict) -> dict:
@@ -106,8 +106,15 @@ def score_s9_firmware(row: dict) -> dict:
     tolerance of record (small_slip), and the nominal run (its drift tolerance is not on record either)."""
     ans, run = row["answer"], row["run"]
     truth = run.get("truth")
-    out = {"gate": "S9", "fault": row["fault"], "status": ans["status"], "backend": "firmware twin + M2 plant"}
+    out = {"gate": "S9", "fault": row["fault"], "status": ans["status"], "backend": "firmware twin + M2 plant",
+           "home_via": run.get("home_via", "m2_standin"), "sim2real": (run.get("provenance") or {}).get("sim2real")}
     if not truth:
+        # WHY: a run refused before it measured anything has no truth to replay; an injected fault alone demands fail
+        if row["fault"] in ("camera_absent",) and ans["status"] == "fail":
+            return {**out, "outcome": "correct_fail", "must_fail": True, "why": f"fault injected: {row['fault']} (refused)"}
+        if row["fault"] in ("camera_absent",):
+            return {**out, "outcome": "FALSE_PASS" if ans["status"] == "pass" else "MISS", "must_fail": True,
+                    "why": f"fault injected: {row['fault']}"}
         return {**out, "outcome": "VOID", "why": "no hidden truth saved"}
     import math
     drift = truth["drift_rad"]
@@ -118,7 +125,7 @@ def score_s9_firmware(row: dict) -> dict:
     # WHY no wrap (peer report 2026-12-10): a whole output turn off must not read as 0
     lost = abs(after_t) > SECTOR_RAD / 2 or abs(drift) > SECTOR_RAD / 2
     reasons = []
-    if row["fault"] in ("board_fault", "slipped_reference"):
+    if row["fault"] in ("board_fault", "slipped_reference", "post_home_board_fault"):
         reasons.append(f"fault injected: {row['fault']}")
     if lost:
         reasons.append(f"hidden frame off by {truth['output_minus_joint_after_rad']:.3f} rad (> half a rotor turn)")

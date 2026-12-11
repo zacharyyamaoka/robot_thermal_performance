@@ -1,0 +1,118 @@
+{
+ "schema": "servo_m4_thermal_score/1",
+ "source": [
+  "None",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-nominal.json",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-camera_absent.json",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-board_fault.json",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-slipped_reference.json",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-small_slip.json",
+  "docs/evidence/servo-m4-s9-firmware-home-2026-12-10/run-post_home_board_fault.json"
+ ],
+ "tally": {
+  "correct_partial": 2,
+  "correct_fail": 4
+ },
+ "rows": [
+  {
+   "gate": "S9",
+   "fault": null,
+   "status": "partial",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "must_fail": false,
+   "outcome": "correct_partial",
+   "why": "nothing judgeable wrong",
+   "truth_drift_mrad": -0.005,
+   "measured_drift_mrad": 0.004,
+   "measured_minus_truth_mrad": 0.009,
+   "fault_codes": [],
+   "truth_peak_winding_c": 22.49,
+   "truth_peak_board_c": 24.12
+  },
+  {
+   "gate": "S9",
+   "fault": "camera_absent",
+   "status": "fail",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "outcome": "correct_fail",
+   "must_fail": true,
+   "why": "fault injected: camera_absent (refused)"
+  },
+  {
+   "gate": "S9",
+   "fault": "board_fault",
+   "status": "fail",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "must_fail": true,
+   "outcome": "correct_fail",
+   "why": "fault injected: board_fault",
+   "truth_drift_mrad": 4.606,
+   "measured_drift_mrad": 4.125,
+   "measured_minus_truth_mrad": -0.481,
+   "fault_codes": [
+    34
+   ],
+   "truth_peak_winding_c": 22.49,
+   "truth_peak_board_c": 24.12
+  },
+  {
+   "gate": "S9",
+   "fault": "slipped_reference",
+   "status": "fail",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "must_fail": true,
+   "outcome": "correct_fail",
+   "why": "fault injected: slipped_reference; hidden frame off by -0.630 rad (> half a rotor turn)",
+   "truth_drift_mrad": -628.324,
+   "measured_drift_mrad": -628.314,
+   "measured_minus_truth_mrad": 0.009,
+   "fault_codes": [],
+   "truth_peak_winding_c": 22.49,
+   "truth_peak_board_c": 24.12
+  },
+  {
+   "gate": "S9",
+   "fault": "small_slip",
+   "status": "partial",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "must_fail": false,
+   "outcome": "correct_partial",
+   "why": "nothing judgeable wrong",
+   "truth_drift_mrad": -20.005,
+   "measured_drift_mrad": -19.996,
+   "measured_minus_truth_mrad": 0.009,
+   "fault_codes": [],
+   "truth_peak_winding_c": 22.49,
+   "truth_peak_board_c": 24.12
+  },
+  {
+   "gate": "S9",
+   "fault": "post_home_board_fault",
+   "status": "fail",
+   "backend": "firmware twin + M2 plant",
+   "home_via": "firmware",
+   "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+   "must_fail": true,
+   "outcome": "correct_fail",
+   "why": "fault injected: post_home_board_fault",
+   "truth_drift_mrad": 0.023,
+   "measured_drift_mrad": 0.02,
+   "measured_minus_truth_mrad": -0.003,
+   "fault_codes": [
+    34
+   ],
+   "truth_peak_winding_c": 22.49,
+   "truth_peak_board_c": 24.12
+  }
+ ]
+}
