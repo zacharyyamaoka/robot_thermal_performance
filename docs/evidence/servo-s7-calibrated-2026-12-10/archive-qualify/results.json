@@ -1,0 +1,101 @@
+[
+  {
+    "case": "nominal",
+    "peak_upper_c": 57.988067560040875,
+    "peak_hidden_c": 47.46320325498212,
+    "cap_c": 145.0,
+    "cap_ok": true,
+    "thermistor_max_error_c": 1.4109077203723004,
+    "thermistor_ok": true,
+    "stock_failures": [],
+    "upper_coverage": {
+      "holds_share": 1.0,
+      "meets_ruler": true,
+      "mean_margin_c": 9.347349873807282,
+      "max_margin_c": 16.359157508405097,
+      "worst_shortfall_c": 0.0
+    },
+    "initial_current_a": 0.0
+  },
+  {
+    "case": "warm_room",
+    "peak_upper_c": 66.49648526812916,
+    "peak_hidden_c": 55.88250806391589,
+    "cap_c": 145.0,
+    "cap_ok": true,
+    "thermistor_max_error_c": 1.4013409112666793,
+    "thermistor_ok": true,
+    "stock_failures": [],
+    "upper_coverage": {
+      "holds_share": 1.0,
+      "meets_ruler": true,
+      "mean_margin_c": 9.398483047649114,
+      "max_margin_c": 16.659157508405098,
+      "worst_shortfall_c": 0.0
+    },
+    "initial_current_a": 0.0
+  },
+  {
+    "case": "low_cap",
+    "peak_upper_c": 57.988067560040875,
+    "peak_hidden_c": 47.46320325498212,
+    "cap_c": 52,
+    "cap_ok": false,
+    "thermistor_max_error_c": 1.4109077203723004,
+    "thermistor_ok": true,
+    "stock_failures": [],
+    "upper_coverage": {
+      "holds_share": 1.0,
+      "meets_ruler": true,
+      "mean_margin_c": 9.347349873807282,
+      "max_margin_c": 16.359157508405097,
+      "worst_shortfall_c": 0.0
+    },
+    "initial_current_a": 0.0
+  },
+  {
+    "case": "low_current",
+    "peak_upper_c": 80.38464758676533,
+    "peak_hidden_c": 84.14770732567332,
+    "cap_c": 145.0,
+    "cap_ok": true,
+    "thermistor_max_error_c": 40.31279728513512,
+    "thermistor_ok": false,
+    "stock_failures": [
+      "board_thermistor_peak_c",
+      "fault_codes_and_aborts",
+      "burst_excitation_mismatch_samples",
+      "burst_excitation_delivered_a2s",
+      "thermistor_minus_model_max_c"
+    ],
+    "upper_coverage": {
+      "holds_share": 0.736520289049472,
+      "meets_ruler": false,
+      "mean_margin_c": 0.7697499444963353,
+      "max_margin_c": 16.359157508405097,
+      "worst_shortfall_c": -13.929561610252506
+    },
+    "initial_current_a": 0.0
+  },
+  {
+    "case": "dead_sensor",
+    "peak_upper_c": 45.76030174436049,
+    "peak_hidden_c": 47.46320325498212,
+    "cap_c": 145.0,
+    "cap_ok": true,
+    "thermistor_max_error_c": 21.974521565766736,
+    "thermistor_ok": false,
+    "stock_failures": [
+      "thermistor_minus_model_max_c",
+      "thermistor_swing_over_model_swing"
+    ],
+    "upper_coverage": {
+      "holds_share": 0.3262923846581434,
+      "meets_ruler": false,
+      "mean_margin_c": -2.715355434646439,
+      "max_margin_c": 17.359157508405097,
+      "worst_shortfall_c": -11.664058389911247
+    },
+    "initial_current_a": 0.0
+  }
+]

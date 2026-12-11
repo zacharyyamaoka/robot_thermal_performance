@@ -1,0 +1,252 @@
+{
+ "ruler": {
+  "BOUND_HOLDS": 0.99,
+  "cap_c": 145.0
+ },
+ "false_passes": 0,
+ "false_fails": 0,
+ "rows": [
+  {
+   "case": "nominal",
+   "status": "pass",
+   "expected": "not fail",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": 57.988067560040875,
+   "reason": null,
+   "failed_legs": []
+  },
+  {
+   "case": "warm_room",
+   "status": "pass",
+   "expected": "not fail",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 55.88250806391589,
+   "bound_peak_c": 66.49648526812916,
+   "reason": null,
+   "failed_legs": []
+  },
+  {
+   "case": "low_cap",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": 57.988067560040875,
+   "reason": null,
+   "failed_legs": [
+    "winding_hi_peak_c"
+   ]
+  },
+  {
+   "case": "low_current_gain",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": 0.7366666666666667,
+   "hidden_peak_winding_c": 84.14770732567332,
+   "bound_peak_c": 80.38464758676533,
+   "reason": null,
+   "failed_legs": [
+    "board_thermistor_peak_c",
+    "fault_codes_and_aborts",
+    "burst_excitation_mismatch_samples",
+    "burst_excitation_delivered_a2s",
+    "thermistor_minus_model_max_c"
+   ]
+  },
+  {
+   "case": "dead_thermistor",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": 0.32666666666666666,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": 45.76030174436049,
+   "reason": null,
+   "failed_legs": [
+    "thermistor_minus_model_max_c",
+    "thermistor_swing_over_model_swing"
+   ]
+  },
+  {
+   "case": "no_calibration",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration reference missing",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_other_unit",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration identity can_id = 13, this unit is 16",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_other_deployment",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration identity deployment = 'pendulum_can11', this unit is 'can16-bench-rotor'",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_stale_prior",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "stale calibration: made against a different drive thermal prior than the one of record",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_units_kelvin",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration units {'current': 'A', 'temperature': 'K', 'time': 's'}, expected {'time': 's', 'current': 'A', 'temperature': 'degC'}",
+   "failed_legs": []
+  },
+  {
+   "case": "readings_units_milliamp",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "readings units {'time': 's', 'current': 'mA', 'temperature': 'degC'}, expected {'time': 's', 'current': 'A', 'temperature': 'degC'}",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_missing_field",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration reference fields ['fit'] missing or unexpected",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_tampered_posterior",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration posterior does not reproduce from its own E1 observations (winding_heat_capacity_j_per_k)",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_nan",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration posterior has non-finite values",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_not_converged",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration fit stopped at its 40-iteration cap (not converged)",
+   "failed_legs": []
+  },
+  {
+   "case": "calibration_without_checks",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": null,
+   "reason": "calibration has no resistance checks (E1 without them is the missing-check control, not a reference)",
+   "failed_legs": []
+  },
+  {
+   "case": "hot_start_2s",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 48.250139394328784,
+   "bound_peak_c": null,
+   "reason": "not at rest at the start: the board moved -2.27 degC across S7's idle window (the noise model's two-sigma is 0.31 degC)",
+   "failed_legs": []
+  },
+  {
+   "case": "hot_start_300s",
+   "status": "fail",
+   "expected": "fail",
+   "verdict": "correct",
+   "bound_holds_share": null,
+   "hidden_peak_winding_c": 47.91536495453107,
+   "bound_peak_c": null,
+   "reason": "not at rest at the start: the board moved -0.73 degC across S7's idle window (the noise model's two-sigma is 0.31 degC)",
+   "failed_legs": []
+  },
+  {
+   "case": "warm_start_1200s",
+   "status": "pass",
+   "expected": "judge on truth",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 47.54803461407432,
+   "bound_peak_c": 58.10599808811817,
+   "reason": null,
+   "failed_legs": []
+  },
+  {
+   "case": "coverage_summary_only",
+   "status": "partial",
+   "expected": "not pass",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": 57.988067560040875,
+   "reason": null,
+   "failed_legs": []
+  },
+  {
+   "case": "coverage_tampered",
+   "status": "partial",
+   "expected": "not pass",
+   "verdict": "correct",
+   "bound_holds_share": 1.0,
+   "hidden_peak_winding_c": 47.46320325498212,
+   "bound_peak_c": 57.988067560040875,
+   "reason": null,
+   "failed_legs": []
+  }
+ ]
+}

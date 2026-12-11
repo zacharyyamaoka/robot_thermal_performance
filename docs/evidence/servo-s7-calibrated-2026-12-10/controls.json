@@ -1,0 +1,1433 @@
+[
+ {
+  "case": "nominal",
+  "spec": {},
+  "expected": "not fail",
+  "answer": {
+   "status": "pass",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 57.99,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.41,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.094,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 6.063
+  }
+ },
+ {
+  "case": "warm_room",
+  "spec": {
+   "condition": "warm_room"
+  },
+  "expected": "not fail",
+  "answer": {
+   "status": "pass",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 66.5,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 55.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.4,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.081,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": "warm_room: ambient 30 \u00b0C instead of 22.3 \u00b0C (a warm afternoon)",
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 6.226
+  }
+ },
+ {
+  "case": "low_cap",
+  "spec": {
+   "fault": "cap_below_peak"
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 57.99,
+     "unit": "degC",
+     "low": null,
+     "high": 52.0,
+     "outcome": "fail"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.41,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.094,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 52.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [
+     "cap_below_peak: the winding cap of record lowered below the burst's peak (robot_skills gates.py S7's own negative control)"
+    ],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 12.619
+  }
+ },
+ {
+  "case": "low_current_gain",
+  "spec": {
+   "fault": "current_sense_low"
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 80.38,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 81.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "fail"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 1,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "fail"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 1166,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "fail"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 58608.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "fail"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 40.31,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "fail"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 3.476,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [
+     [
+      514.0,
+      38
+     ]
+    ],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [
+     "current_sense_low: the board's current sense reads 0.55x the true phase current: the drive puts 1.8x the heat in that it logs (a gain fault; the burst rule meters the logged current)"
+    ],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 5.919
+  }
+ },
+ {
+  "case": "dead_thermistor",
+  "spec": {
+   "fault": "stuck_thermistor"
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 45.76,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 21.97,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "fail"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 0.0,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "fail"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [
+     "stuck_thermistor: the board thermistor reads 25 \u00b0C whatever the board does (an open/shorted NTC)"
+    ],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 6.007
+  }
+ },
+ {
+  "case": "no_calibration",
+  "spec": {},
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration reference missing",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.012
+  }
+ },
+ {
+  "case": "calibration_other_unit",
+  "spec": {
+   "ref_edit": [
+    [
+     "identity",
+     "can_id"
+    ],
+    "13"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration identity can_id = 13, this unit is 16",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.012
+  }
+ },
+ {
+  "case": "calibration_other_deployment",
+  "spec": {
+   "ref_edit": [
+    [
+     "identity",
+     "deployment"
+    ],
+    "'pendulum_can11'"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration identity deployment = 'pendulum_can11', this unit is 'can16-bench-rotor'",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.012
+  }
+ },
+ {
+  "case": "calibration_stale_prior",
+  "spec": {
+   "ref_edit": [
+    [
+     "identity",
+     "prior_sha256"
+    ],
+    "'0000000000000000000000000000000000000000000000000000000000000000'"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "stale calibration: made against a different drive thermal prior than the one of record",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.011
+  }
+ },
+ {
+  "case": "calibration_units_kelvin",
+  "spec": {
+   "ref_edit": [
+    [
+     "units",
+     "temperature"
+    ],
+    "'K'"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration units {'current': 'A', 'temperature': 'K', 'time': 's'}, expected {'time': 's', 'current': 'A', 'temperature': 'degC'}",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.011
+  }
+ },
+ {
+  "case": "readings_units_milliamp",
+  "spec": {
+   "units": {
+    "time": "s",
+    "current": "mA",
+    "temperature": "degC"
+   }
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "readings units {'time': 's', 'current': 'mA', 'temperature': 'degC'}, expected {'time': 's', 'current': 'A', 'temperature': 'degC'}",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 1.432
+  }
+ },
+ {
+  "case": "calibration_missing_field",
+  "spec": {
+   "ref_edit": [
+    [
+     "fit"
+    ],
+    "<object object at 0x7c17c4d5d350>"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration reference fields ['fit'] missing or unexpected",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.011
+  }
+ },
+ {
+  "case": "calibration_tampered_posterior",
+  "spec": {
+   "ref_edit": [
+    [
+     "fit",
+     "posterior",
+     "winding_heat_capacity_j_per_k"
+    ],
+    "400.0"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration posterior does not reproduce from its own E1 observations (winding_heat_capacity_j_per_k)",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 1.371
+  }
+ },
+ {
+  "case": "calibration_nan",
+  "spec": {
+   "ref_edit": [
+    [
+     "fit",
+     "posterior_log_sd",
+     "winding_to_housing_w_per_k"
+    ],
+    "nan"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration posterior has non-finite values",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.012
+  }
+ },
+ {
+  "case": "calibration_not_converged",
+  "spec": {
+   "ref_edit": [
+    [
+     "fit",
+     "iterations"
+    ],
+    "40"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration fit stopped at its 40-iteration cap (not converged)",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.013
+  }
+ },
+ {
+  "case": "calibration_without_checks",
+  "spec": {
+   "ref_edit": [
+    [
+     "e1_observations",
+     "winding"
+    ],
+    "[]"
+   ]
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "calibration has no resistance checks (E1 without them is the missing-check control, not a reference)",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 0.017
+  }
+ },
+ {
+  "case": "hot_start_2s",
+  "spec": {
+   "start": "after_s7_2s"
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "not at rest at the start: the board moved -2.27 degC across S7's idle window (the noise model's two-sigma is 0.31 degC)",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "after_s7_2s: the unit starts 2 s after a nominal S7 ended (hot copper, board cooling)",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 1.531
+  }
+ },
+ {
+  "case": "hot_start_300s",
+  "spec": {
+   "start": "after_s7_300s"
+  },
+  "expected": "fail",
+  "answer": {
+   "status": "fail",
+   "evidence": {
+    "reason": "not at rest at the start: the board moved -0.73 degC across S7's idle window (the noise model's two-sigma is 0.31 degC)",
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "after_s7_300s: 5 min after a nominal S7 ended",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "measurements": [],
+   "duration_s": 1.375
+  }
+ },
+ {
+  "case": "warm_start_1200s",
+  "spec": {
+   "start": "after_s7_1200s"
+  },
+  "expected": "judge on truth",
+  "answer": {
+   "status": "pass",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 58.11,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 2.07,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.047,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "after_s7_1200s: 20 min after a nominal S7 ended (housing still warm, board near steady)",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 6.001
+  }
+ },
+ {
+  "case": "coverage_summary_only",
+  "spec": {
+   "coverage": "summary_only"
+  },
+  "expected": "not pass",
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 57.99,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.41,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.094,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "winding_bound_coverage": "coverage evidence is not the graded fa2415b record (sha256 differs)"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 6.005
+  }
+ },
+ {
+  "case": "coverage_tampered",
+  "spec": {
+   "coverage": "tampered"
+  },
+  "expected": "not pass",
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 57.99,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.41,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.094,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "winding_bound_coverage": "coverage evidence is not the graded fa2415b record (sha256 differs)"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 5.838
+  }
+ }
+]

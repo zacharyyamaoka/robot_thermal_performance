@@ -1,0 +1,248 @@
+{
+ "schema": "robot_acceptance/1",
+ "deployment": "can16-bench-rotor",
+ "rung": "servo",
+ "model": "servo",
+ "stamp": "2026-12-11T06-00-05.609551Z",
+ "mode": "twin",
+ "verdict": "amber",
+ "duration_s": 7.794,
+ "budget_s": 900.0,
+ "counts": {
+  "pass": 1,
+  "fail": 0,
+  "partial": 0,
+  "not_run": 8
+ },
+ "gates": [
+  {
+   "id": "S1",
+   "subject": "can16-bench-rotor",
+   "title": "Answers on its CAN id with the firmware of record",
+   "stage": "identity",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 10.0
+  },
+  {
+   "id": "S2",
+   "subject": "can16-bench-rotor",
+   "title": "Board config equals the config of record",
+   "stage": "identity",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 15.0
+  },
+  {
+   "id": "S3",
+   "subject": "can16-bench-rotor",
+   "title": "Encoder reads and the direction sign matches the description",
+   "stage": "bringup",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 30.0
+  },
+  {
+   "id": "S4",
+   "subject": "can16-bench-rotor",
+   "title": "Homes repeatably: spread of 5 homes within its stop allocation",
+   "stage": "bringup",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 150.0
+  },
+  {
+   "id": "S5",
+   "subject": "can16-bench-rotor",
+   "title": "Diagnostics stay clean over the run",
+   "stage": "health",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 20.0
+  },
+  {
+   "id": "S7",
+   "subject": "can16-bench-rotor",
+   "title": "Unloaded thermal burst stays under the winding cap; thermistor plausible",
+   "stage": "performance",
+   "status": "pass",
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {},
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only)",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     },
+     "fit": {
+      "board_rms_c": 0.40614713204854036,
+      "iterations": 17,
+      "posterior": {
+       "board_heat_capacity_j_per_k": 13.925392105817153,
+       "board_idle_w": 0.35990598039594557,
+       "board_loss_w_per_a2": 0.019406862762793322,
+       "board_to_ambient_w_per_k": 0.08395212039487965,
+       "board_to_housing_w_per_k": 0.1373291655042565,
+       "housing_heat_capacity_j_per_k": 584.1330369282585,
+       "housing_to_ambient_w_per_k": 1.2205309386450571,
+       "winding_heat_capacity_j_per_k": 86.1114007571819,
+       "winding_to_housing_w_per_k": 1.8200694793004086
+      },
+      "winding_rms_c": 2.6699810285229377
+     }
+    },
+    "coverage_evidence": "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+    "rest_check": {
+     "idle_window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "backend": "robot_thermal_performance tools/servo_s7_calibrated.py over servo_m4_can16.check (stock legs)",
+    "record": "can16-bench-rotor",
+    "scope": "twin thermal simulation of S7: hidden plant (test_hidden_truth TRUTH), judged from a simulated board thermistor and logged current with the E1-CALIBRATED 99-member ensemble and the calibrated board model",
+    "duty": "BurstRule duty at its limits on the free rotor at standstill (d-axis, no torque)",
+    "injected": [],
+    "condition": null,
+    "start": "rest",
+    "sim_vs_physical": {
+     "simulated_sensors": [
+      "board thermistor (whole degC + 0.3 degC noise, 1 Hz)",
+      "logged phase current"
+     ],
+     "twin_scope": "a twin run judges the simulated unit; physical calibration of CAN 16's thermistor and current sense belongs to the real-mode run"
+    }
+   },
+   "duration_s": 7.644,
+   "budget_s": 900.0,
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 57.99,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 47.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_mismatch_samples",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "burst_excitation_delivered_a2s",
+     "value": 226512.4,
+     "unit": "A2s",
+     "low": 226512.4,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_minus_model_max_c",
+     "value": 1.41,
+     "unit": "degC",
+     "low": null,
+     "high": 5.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_swing_over_model_swing",
+     "value": 1.094,
+     "unit": "",
+     "low": 0.2,
+     "high": null,
+     "outcome": "pass"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "subject": "can16-bench-rotor",
+   "title": "Unit twin gates T1 T2 T5 T6 pass",
+   "stage": "performance",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 1800.0
+  },
+  {
+   "id": "S8",
+   "subject": "can16-bench-rotor",
+   "title": "Power cycle: reboot detected, re-homed to READY",
+   "stage": "lifecycle",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 120.0
+  },
+  {
+   "id": "S9",
+   "subject": "can16-bench-rotor",
+   "title": "30 min sweep: no faults, under the cap, homing drift within S4",
+   "stage": "wear_in",
+   "status": "not_run",
+   "evidence": {
+    "reason": "not selected in this partial run (only: S7)"
+   },
+   "duration_s": 0.0,
+   "budget_s": 1800.0
+  }
+ ],
+ "children": [],
+ "injected": [],
+ "unit": {
+  "firmware": null,
+  "config_hash": null,
+  "station": "bench:can16-bench-rotor (thermal twin)",
+  "serial": null
+ },
+ "verdict_reason": "8 not run",
+ "only": [
+  "S7"
+ ]
+}

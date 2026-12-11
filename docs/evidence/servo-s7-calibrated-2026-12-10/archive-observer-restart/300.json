@@ -1,0 +1,22 @@
+{
+  "seed": 300,
+  "samples": 1498,
+  "first_true_c": 37.14458904566429,
+  "first_board_c": 79.0,
+  "first_continuous_c": 74.66517787913003,
+  "first_restart_c": 92.7971443144456,
+  "continuous": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 8.893712533801395,
+    "max_margin_c": 37.52058883346574,
+    "worst_shortfall_c": 0.0
+  },
+  "restart": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 18.345395115136814,
+    "max_margin_c": 55.65255526878131,
+    "worst_shortfall_c": 0.0
+  }
+}
