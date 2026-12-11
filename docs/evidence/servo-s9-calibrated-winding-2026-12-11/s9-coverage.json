@@ -1,0 +1,973 @@
+{
+ "calibration": "docs/evidence/servo-s7-calibrated-2026-12-10/calibration.json",
+ "calibration_commit": "6a122be",
+ "calibration_sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+ "k_members": 99,
+ "plant_runs": [
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 21.4734,
+    "mean_margin_c": 8.27889,
+    "meets_ruler": true,
+    "min_margin_c": 6.10052,
+    "peak_bound_c": 41.3513,
+    "peak_truth_c": 19.879,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": true,
+   "fit_iterations": 40,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 26.4596,
+    "mean_margin_c": 14.7561,
+    "meets_ruler": true,
+    "min_margin_c": 12.039,
+    "peak_bound_c": 46.3375,
+    "peak_truth_c": 19.879,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 23.8964,
+    "mean_margin_c": 9.92938,
+    "meets_ruler": true,
+    "min_margin_c": 8.44358,
+    "peak_bound_c": 43.7743,
+    "peak_truth_c": 19.879,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 200,
+   "service_ambient_c": 19.5523
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.7228,
+    "mean_margin_c": 5.67972,
+    "meets_ruler": true,
+    "min_margin_c": 3.08871,
+    "peak_bound_c": 38.8669,
+    "peak_truth_c": 21.1449,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 11,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.1934,
+    "mean_margin_c": 6.68986,
+    "meets_ruler": true,
+    "min_margin_c": 3.98685,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 21.1449,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 15.6302,
+    "mean_margin_c": 1.91958,
+    "meets_ruler": true,
+    "min_margin_c": 0.450043,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 21.1449,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 201,
+   "service_ambient_c": 21.0458
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.3777,
+    "mean_margin_c": 3.69699,
+    "meets_ruler": true,
+    "min_margin_c": 1.35952,
+    "peak_bound_c": 41.9404,
+    "peak_truth_c": 25.5634,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 14,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7747,
+    "mean_margin_c": 5.29196,
+    "meets_ruler": true,
+    "min_margin_c": 2.65298,
+    "peak_bound_c": 42.3375,
+    "peak_truth_c": 25.5634,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.39,
+    "max_margin_c": 14.2115,
+    "mean_margin_c": 0.605904,
+    "meets_ruler": false,
+    "min_margin_c": -0.852099,
+    "peak_bound_c": 39.7743,
+    "peak_truth_c": 25.5634,
+    "samples": 1800,
+    "samples_held": 702,
+    "worst_shortfall_c": -0.852099
+   },
+   "seed": 202,
+   "service_ambient_c": 25.5293
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.4501,
+    "mean_margin_c": 5.44817,
+    "meets_ruler": true,
+    "min_margin_c": 2.61956,
+    "peak_bound_c": 44.8815,
+    "peak_truth_c": 26.4321,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 16,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 19.9061,
+    "mean_margin_c": 7.89614,
+    "meets_ruler": true,
+    "min_margin_c": 5.07628,
+    "peak_bound_c": 46.3375,
+    "peak_truth_c": 26.4321,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.3429,
+    "mean_margin_c": 2.82055,
+    "meets_ruler": true,
+    "min_margin_c": 1.35187,
+    "peak_bound_c": 43.7743,
+    "peak_truth_c": 26.4321,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 203,
+   "service_ambient_c": 26.3498
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 19.2057,
+    "mean_margin_c": 6.35135,
+    "meets_ruler": true,
+    "min_margin_c": 4.0609,
+    "peak_bound_c": 38.2745,
+    "peak_truth_c": 19.0695,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 25,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 22.2687,
+    "mean_margin_c": 10.7622,
+    "meets_ruler": true,
+    "min_margin_c": 8.09715,
+    "peak_bound_c": 41.3375,
+    "peak_truth_c": 19.0695,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 19.7055,
+    "mean_margin_c": 6.02626,
+    "meets_ruler": true,
+    "min_margin_c": 4.52233,
+    "peak_bound_c": 38.7743,
+    "peak_truth_c": 19.0695,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 204,
+   "service_ambient_c": 18.9648
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.4915,
+    "mean_margin_c": 3.07795,
+    "meets_ruler": true,
+    "min_margin_c": 2.24683,
+    "peak_bound_c": 38.8598,
+    "peak_truth_c": 21.369,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 10,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.9692,
+    "mean_margin_c": 7.54032,
+    "meets_ruler": true,
+    "min_margin_c": 4.90016,
+    "peak_bound_c": 40.3375,
+    "peak_truth_c": 21.369,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.406,
+    "mean_margin_c": 2.884,
+    "meets_ruler": true,
+    "min_margin_c": 1.38644,
+    "peak_bound_c": 37.7743,
+    "peak_truth_c": 21.369,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 205,
+   "service_ambient_c": 21.2381
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.1143,
+    "mean_margin_c": 5.27729,
+    "meets_ruler": true,
+    "min_margin_c": 2.63488,
+    "peak_bound_c": 40.5615,
+    "peak_truth_c": 22.4479,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 18,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.8902,
+    "mean_margin_c": 7.08144,
+    "meets_ruler": true,
+    "min_margin_c": 4.30073,
+    "peak_bound_c": 41.3375,
+    "peak_truth_c": 22.4479,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.327,
+    "mean_margin_c": 2.14872,
+    "meets_ruler": true,
+    "min_margin_c": 0.586797,
+    "peak_bound_c": 38.7743,
+    "peak_truth_c": 22.4479,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 206,
+   "service_ambient_c": 22.3677
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8814,
+    "mean_margin_c": 3.40079,
+    "meets_ruler": true,
+    "min_margin_c": 2.41564,
+    "peak_bound_c": 41.7491,
+    "peak_truth_c": 24.8688,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 15,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 21.4698,
+    "mean_margin_c": 10.5866,
+    "meets_ruler": true,
+    "min_margin_c": 8.03932,
+    "peak_bound_c": 46.3375,
+    "peak_truth_c": 24.8688,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.9066,
+    "mean_margin_c": 6.22299,
+    "meets_ruler": true,
+    "min_margin_c": 4.62698,
+    "peak_bound_c": 43.7743,
+    "peak_truth_c": 24.8688,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 207,
+   "service_ambient_c": 24.366
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.411,
+    "mean_margin_c": 4.00855,
+    "meets_ruler": true,
+    "min_margin_c": 2.58643,
+    "peak_bound_c": 44.1069,
+    "peak_truth_c": 26.6967,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 22,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.6416,
+    "mean_margin_c": 6.27224,
+    "meets_ruler": true,
+    "min_margin_c": 3.61245,
+    "peak_bound_c": 44.3375,
+    "peak_truth_c": 26.6967,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 15.0784,
+    "mean_margin_c": 1.58774,
+    "meets_ruler": true,
+    "min_margin_c": 0.0886816,
+    "peak_bound_c": 41.7743,
+    "peak_truth_c": 26.6967,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 208,
+   "service_ambient_c": 25.9557
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.0165,
+    "mean_margin_c": 7.21402,
+    "meets_ruler": true,
+    "min_margin_c": 4.97094,
+    "peak_bound_c": 38.0953,
+    "peak_truth_c": 21.0796,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 20,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.2587,
+    "mean_margin_c": 7.41295,
+    "meets_ruler": true,
+    "min_margin_c": 4.88095,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 21.0796,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 15.6955,
+    "mean_margin_c": 3.06925,
+    "meets_ruler": true,
+    "min_margin_c": 1.48527,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 21.0796,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 209,
+   "service_ambient_c": 20.8982
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8825,
+    "mean_margin_c": 4.06937,
+    "meets_ruler": true,
+    "min_margin_c": 1.44421,
+    "peak_bound_c": 40.9245,
+    "peak_truth_c": 24.0427,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 11,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.2954,
+    "mean_margin_c": 6.51198,
+    "meets_ruler": true,
+    "min_margin_c": 3.79949,
+    "peak_bound_c": 42.3375,
+    "peak_truth_c": 24.0427,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 15.7322,
+    "mean_margin_c": 1.62066,
+    "meets_ruler": true,
+    "min_margin_c": 0.214376,
+    "peak_bound_c": 39.7743,
+    "peak_truth_c": 24.0427,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 210,
+   "service_ambient_c": 23.958
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.6276,
+    "mean_margin_c": 5.14035,
+    "meets_ruler": true,
+    "min_margin_c": 2.28132,
+    "peak_bound_c": 42.6076,
+    "peak_truth_c": 24.981,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 19,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.3574,
+    "mean_margin_c": 6.38278,
+    "meets_ruler": true,
+    "min_margin_c": 3.61353,
+    "peak_bound_c": 43.3375,
+    "peak_truth_c": 24.981,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.638333,
+    "max_margin_c": 15.7942,
+    "mean_margin_c": 1.33321,
+    "meets_ruler": false,
+    "min_margin_c": -0.224875,
+    "peak_bound_c": 40.7743,
+    "peak_truth_c": 24.981,
+    "samples": 1800,
+    "samples_held": 1149,
+    "worst_shortfall_c": -0.224875
+   },
+   "seed": 211,
+   "service_ambient_c": 24.9241
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.4567,
+    "mean_margin_c": 4.06652,
+    "meets_ruler": true,
+    "min_margin_c": 2.62431,
+    "peak_bound_c": 40.1694,
+    "peak_truth_c": 21.7133,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 22,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 20.6248,
+    "mean_margin_c": 8.79086,
+    "meets_ruler": true,
+    "min_margin_c": 6.01885,
+    "peak_bound_c": 42.3375,
+    "peak_truth_c": 21.7133,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.0616,
+    "mean_margin_c": 3.8594,
+    "meets_ruler": true,
+    "min_margin_c": 2.44783,
+    "peak_bound_c": 39.7743,
+    "peak_truth_c": 21.7133,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 212,
+   "service_ambient_c": 21.6699
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.3156,
+    "mean_margin_c": 3.6209,
+    "meets_ruler": true,
+    "min_margin_c": 2.47787,
+    "peak_bound_c": 45.7663,
+    "peak_truth_c": 27.4514,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 11,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 20.8868,
+    "mean_margin_c": 9.28362,
+    "meets_ruler": true,
+    "min_margin_c": 6.54667,
+    "peak_bound_c": 48.3375,
+    "peak_truth_c": 27.4514,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 18.3236,
+    "mean_margin_c": 4.46966,
+    "meets_ruler": true,
+    "min_margin_c": 2.83349,
+    "peak_bound_c": 45.7743,
+    "peak_truth_c": 27.4514,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 213,
+   "service_ambient_c": 26.9272
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.9326,
+    "mean_margin_c": 2.0786,
+    "meets_ruler": true,
+    "min_margin_c": 0.986387,
+    "peak_bound_c": 39.0874,
+    "peak_truth_c": 22.1556,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 33,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 17.1826,
+    "mean_margin_c": 5.35124,
+    "meets_ruler": true,
+    "min_margin_c": 2.60026,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.1556,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.354444,
+    "max_margin_c": 14.6194,
+    "mean_margin_c": 0.417655,
+    "meets_ruler": false,
+    "min_margin_c": -1.03801,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.1556,
+    "samples": 1800,
+    "samples_held": 638,
+    "worst_shortfall_c": -1.03801
+   },
+   "seed": 214,
+   "service_ambient_c": 22.0554
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 20.1303,
+    "mean_margin_c": 6.23077,
+    "meets_ruler": true,
+    "min_margin_c": 4.79862,
+    "peak_bound_c": 44.8838,
+    "peak_truth_c": 24.7543,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fit_at_iteration_cap": false,
+   "fit_iterations": 22,
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 23.584,
+    "mean_margin_c": 12.1159,
+    "meets_ruler": true,
+    "min_margin_c": 9.42825,
+    "peak_bound_c": 48.3375,
+    "peak_truth_c": 24.7543,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 1.0,
+    "max_margin_c": 21.0208,
+    "mean_margin_c": 7.37409,
+    "meets_ruler": true,
+    "min_margin_c": 5.92348,
+    "peak_bound_c": 45.7743,
+    "peak_truth_c": 24.7543,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "seed": 215,
+   "service_ambient_c": 24.7313
+  }
+ ],
+ "plant_seeds": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215
+ ],
+ "question": "does the E1-calibrated 99-member winding bound hold on S9's own 30-minute duty?",
+ "ruler": {
+  "BOUND_HOLDS": 0.99,
+  "scored_on": "every sample the S9 judge reads (1800 per run, sample 0 included)",
+  "source": "tests/test_hidden_truth.py"
+ },
+ "same_unit": {
+  "e1_observations_equal": true,
+  "e1_seed": 400,
+  "readings_reproduce": true,
+  "readings_reproduce_per_run": {
+   "board_fault": true,
+   "nominal": true,
+   "post_home_board_fault": true,
+   "slipped_reference": true,
+   "small_slip": true
+  },
+  "runs_heat_this_plant": true,
+  "thermal_plant_sha256": "f9c4950b122c641a8e4a7e0ede9cf5f64b1774dadce759402df0853ef4e9d8b5"
+ },
+ "schema": "servo_s9_calibrated_coverage/1",
+ "summary": {
+  "calibrated": {
+   "median_mean_margin_c": 4.00855,
+   "min_holds_share": 1.0,
+   "misses": [],
+   "runs": 21,
+   "runs_meeting_ruler": 21,
+   "samples": 37800,
+   "samples_held": 37800,
+   "unit_nominal_peak_bound_c": 39.2457,
+   "unit_nominal_peak_truth_c": 22.4895,
+   "worst_max_margin_c": 21.4734,
+   "worst_min_margin_c": 0.986387
+  },
+  "prior_ensemble": {
+   "median_mean_margin_c": 6.68986,
+   "min_holds_share": 1.0,
+   "misses": [],
+   "runs": 21,
+   "runs_meeting_ruler": 21,
+   "samples": 37800,
+   "samples_held": 37800,
+   "unit_nominal_peak_bound_c": 39.3375,
+   "unit_nominal_peak_truth_c": 22.4895,
+   "worst_max_margin_c": 26.4596,
+   "worst_min_margin_c": 2.60026
+  },
+  "prior_observer": {
+   "median_mean_margin_c": 1.91958,
+   "min_holds_share": 0.354444,
+   "misses": [
+    "nominal",
+    "board_fault",
+    "slipped_reference",
+    "small_slip",
+    "post_home_board_fault",
+    202,
+    211,
+    214
+   ],
+   "runs": 21,
+   "runs_meeting_ruler": 13,
+   "samples": 37800,
+   "samples_held": 29634,
+   "unit_nominal_peak_bound_c": 36.7743,
+   "unit_nominal_peak_truth_c": 22.4895,
+   "worst_max_margin_c": 23.8964,
+   "worst_min_margin_c": -1.03801
+  }
+ },
+ "unit_runs": [
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7572,
+    "mean_margin_c": 2.29973,
+    "meets_ruler": true,
+    "min_margin_c": 1.32675,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fault": null,
+   "name": "nominal",
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8489,
+    "mean_margin_c": 5.43256,
+    "meets_ruler": true,
+    "min_margin_c": 2.74468,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.416111,
+    "max_margin_c": 14.2857,
+    "mean_margin_c": 0.74643,
+    "meets_ruler": false,
+    "min_margin_c": -0.80376,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 749,
+    "worst_shortfall_c": -0.80376
+   }
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7572,
+    "mean_margin_c": 2.2994,
+    "meets_ruler": true,
+    "min_margin_c": 1.32685,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fault": "board_fault",
+   "name": "board_fault",
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8489,
+    "mean_margin_c": 5.43291,
+    "meets_ruler": true,
+    "min_margin_c": 2.7449,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.4894,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.416111,
+    "max_margin_c": 14.2857,
+    "mean_margin_c": 0.746329,
+    "meets_ruler": false,
+    "min_margin_c": -0.803849,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4894,
+    "samples": 1800,
+    "samples_held": 749,
+    "worst_shortfall_c": -0.803849
+   }
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7572,
+    "mean_margin_c": 2.29973,
+    "meets_ruler": true,
+    "min_margin_c": 1.32675,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fault": "slipped_reference",
+   "name": "slipped_reference",
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8489,
+    "mean_margin_c": 5.43256,
+    "meets_ruler": true,
+    "min_margin_c": 2.74468,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.416111,
+    "max_margin_c": 14.2857,
+    "mean_margin_c": 0.746429,
+    "meets_ruler": false,
+    "min_margin_c": -0.80376,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 749,
+    "worst_shortfall_c": -0.80376
+   }
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7572,
+    "mean_margin_c": 2.29973,
+    "meets_ruler": true,
+    "min_margin_c": 1.32675,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fault": "small_slip",
+   "name": "small_slip",
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8489,
+    "mean_margin_c": 5.43256,
+    "meets_ruler": true,
+    "min_margin_c": 2.74468,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.416111,
+    "max_margin_c": 14.2857,
+    "mean_margin_c": 0.74643,
+    "meets_ruler": false,
+    "min_margin_c": -0.80376,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 749,
+    "worst_shortfall_c": -0.80376
+   }
+  },
+  {
+   "calibrated": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.7572,
+    "mean_margin_c": 2.29973,
+    "meets_ruler": true,
+    "min_margin_c": 1.32675,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "fault": "post_home_board_fault",
+   "name": "post_home_board_fault",
+   "prior_ensemble": {
+    "holds_share": 1.0,
+    "max_margin_c": 16.8489,
+    "mean_margin_c": 5.43256,
+    "meets_ruler": true,
+    "min_margin_c": 2.74468,
+    "peak_bound_c": 39.3375,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 1800,
+    "worst_shortfall_c": 0.0
+   },
+   "prior_observer": {
+    "holds_share": 0.416111,
+    "max_margin_c": 14.2857,
+    "mean_margin_c": 0.74643,
+    "meets_ruler": false,
+    "min_margin_c": -0.80376,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4895,
+    "samples": 1800,
+    "samples_held": 749,
+    "worst_shortfall_c": -0.80376
+   }
+  }
+ ],
+ "unit_seed": 0,
+ "verdict": "PASS"
+}
