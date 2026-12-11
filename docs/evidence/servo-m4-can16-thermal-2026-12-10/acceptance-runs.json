@@ -4,15 +4,15 @@
   "deployment": "can16-bench-rotor",
   "rung": "servo",
   "model": "servo",
-  "stamp": "2026-12-11T04-01-44.741225Z",
+  "stamp": "2026-12-11T05-07-14.814431Z",
   "mode": "twin",
   "verdict": "amber",
-  "duration_s": 3.51,
+  "duration_s": 0.892,
   "budget_s": 900.0,
   "counts": {
-   "pass": 1,
+   "pass": 0,
    "fail": 0,
-   "partial": 0,
+   "partial": 1,
    "not_run": 8
   },
   "gates": [
@@ -81,11 +81,12 @@
     "subject": "can16-bench-rotor",
     "title": "Unloaded thermal burst stays under the winding cap; thermistor plausible",
     "stage": "performance",
-    "status": "pass",
+    "status": "partial",
     "evidence": {
      "winding_cap_c": 145.0,
      "unjudged": {
-      "thermistor_calibration": "the thermistor is SIMULATED (sim.board_reading); no physical calibration of CAN 16's board sensor is on record"
+      "thermistor_calibration": "the thermistor is SIMULATED (sim.board_reading); no physical calibration of CAN 16's board sensor is on record",
+      "winding_bound_coverage": "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's winding leg holds for the one hidden plant here, not for CAN 16"
      },
      "fault_codes": [],
      "tape_aborts": [],
@@ -109,7 +110,7 @@
       "why": "Kv not on record: highest recorded 60ASM400 Kv 113.834 and rotor-side torque, both pessimistic"
      }
     },
-    "duration_s": 3.279,
+    "duration_s": 0.828,
     "budget_s": 900.0,
     "measurements": [
      {
@@ -215,7 +216,7 @@
    "station": "bench:can16-bench-rotor (thermal twin)",
    "serial": null
   },
-  "verdict_reason": "8 not run",
+  "verdict_reason": "1 partial; 8 not run",
   "only": [
    "S7"
   ]
@@ -225,10 +226,10 @@
   "deployment": "can16-bench-rotor",
   "rung": "servo",
   "model": "servo",
-  "stamp": "2026-12-11T04-01-46.713059Z",
+  "stamp": "2026-12-11T05-07-15.947903Z",
   "mode": "twin",
   "verdict": "amber",
-  "duration_s": 1.88,
+  "duration_s": 1.106,
   "budget_s": 1800.0,
   "counts": {
    "pass": 0,
@@ -344,7 +345,8 @@
      "unjudged": {
       "homing_drift": "CAN 16 has no STOP_ALLOCATION_MRAD entry (sim2real cards/servo_gates) and the tapes contain no homing: drift <= S4 is not judged",
       "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
-      "fault_channel": "MuJoCo tapes carry no firmware fault channel: only tape aborts and the emulated over-temperature trip (code 38) are counted"
+      "fault_channel": "MuJoCo tapes carry no firmware fault channel: only tape aborts and the emulated over-temperature trip (code 38) are counted",
+      "winding_bound_coverage": "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's winding leg holds for the one hidden plant here, not for CAN 16"
      },
      "fault_codes": [],
      "tape_aborts": [],
@@ -412,7 +414,7 @@
       "_loops_in_sweep": 38.91
      }
     },
-    "duration_s": 1.802,
+    "duration_s": 1.049,
     "budget_s": 1800.0,
     "measurements": [
      {

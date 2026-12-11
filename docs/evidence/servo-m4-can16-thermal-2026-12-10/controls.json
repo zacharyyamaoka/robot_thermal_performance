@@ -3,7 +3,7 @@
   "gate": "S7",
   "fault": null,
   "condition": null,
-  "status": "pass",
+  "status": "partial",
   "measurements": [
    {
     "name": "winding_hi_peak_c",
@@ -267,7 +267,7 @@
   "gate": "S7",
   "fault": null,
   "condition": "warm_room",
-  "status": "pass",
+  "status": "partial",
   "measurements": [
    {
     "name": "winding_hi_peak_c",

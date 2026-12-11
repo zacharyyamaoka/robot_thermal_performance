@@ -1,11 +1,11 @@
 # Servo M4 · S7 / S9 · can16-bench-rotor · thermal twin (2026-12-10)
 
-**S7 = pass (twin), S9 = partial (twin). Neither qualifies the real unit:** every sensor here is simulated, and there is
+**S7 = partial (twin), S9 = partial (twin). Neither qualifies the real unit:** every sensor here is simulated, and there is
 no physical calibration on record for CAN 16.
 
 | file | what |
 |---|---|
-| `acceptance-runs.json` | the two robot_skills `run_acceptance_test` results (`only=S7`, `only=S9`; mode `twin`), also saved under `~/.local/share/robot_acceptance_twin/can16-bench-rotor/` at 2026-12-11T04-01-44Z and 04-01-46Z |
+| `acceptance-runs.json` | the two robot_skills `run_acceptance_test` results (`only=S7`, `only=S9`; mode `twin`), also saved under `~/.local/share/robot_acceptance_twin/can16-bench-rotor/` at 2026-12-11T05-07-14Z and 05-07-15Z (the firmware-twin S9 receipt is recorded after these, in `../servo-m4-s9-firmware-twin-2026-12-10/`) |
 | `controls.json` | each gate, nominal, under every fault and under every benign condition: status and measurements |
 | `controls-with-truth.json` | the same rows plus the hidden plant's 1 Hz trace (gitignored, about 0.9 MB; regenerate it with the command below) |
 | `score.json` | the independent judge's verdict on every row (`tools/servo_m4_score.py`) |
@@ -43,6 +43,11 @@ no physical calibration on record for CAN 16.
    winding (84 °C). Only the thermistor-vs-model check catches this fault. The observer's bound is only as good as the logged current.
 
 ## Not judged (left open, never guessed)
+
+- **Whether the winding bound holds for CAN 16 (this is why S7 is partial, since 2026-12-10).** The prior's board-only `winding_hi_c` is not a bound for every
+  prior-consistent plant. On S7's own burst duty it held on as little as 4.7 % of samples, with a median of 92.8 % across 8 plants
+  (`../servo-m2-can16-thermal-id-2026-12-10/thermal-id.json`, `summary.board_only.held_out.s7_burst_duty`). The winding staying under the cap here is shown
+  for `test_hidden_truth`'s plant only.
 
 - **S9 homing drift.** `sim2real cards/servo_gates.STOP_ALLOCATION_MRAD` has no CAN 16 entry, and the tapes contain no homing.
 - **Friction growth over the wear-in.** The tapes' plant is fixed.

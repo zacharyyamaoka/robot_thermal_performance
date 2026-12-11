@@ -51,8 +51,12 @@ def test_stdlib_npz_reader_matches_numpy():
 
 
 @needs_tapes
-def test_nominal_s7_passes_and_s9_is_partial_never_pass(rows):
-    assert _row(rows, "S7")["answer"]["status"] == "pass"
+def test_nominal_s7_and_s9_are_partial_never_pass(rows):
+    # WHY S7 partial (2026-12-10, CAN 16 thermal-ID evidence fa8bee6): on S7's own burst duty the prior's winding bound
+    # held on as little as 4.7 % of samples of a prior-consistent plant, so a cool pass on ONE hidden plant is not a pass
+    s7 = _row(rows, "S7")["answer"]
+    assert s7["status"] == "partial"
+    assert "winding_bound_coverage" in s7["evidence"]["unjudged"]
     s9 = _row(rows, "S9")["answer"]
     assert s9["status"] == "partial"
     assert set(s9["evidence"]["unjudged"]) >= {"homing_drift", "friction_wear", "fault_channel"}

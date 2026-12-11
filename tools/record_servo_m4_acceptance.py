@@ -33,10 +33,23 @@ PY = "/usr/bin/python3"
 class Bridge:
     acceptance_mode = "twin"
 
-    def __init__(self) -> None:
+    def __init__(self, s9_firmware_run: Path | None = None) -> None:
         self._t0 = time.monotonic()
+        self.s9_firmware_run = s9_firmware_run
 
     def run_gate(self, gate_id: str) -> dict:
+        if gate_id.split(".")[-1] == "S9" and self.s9_firmware_run is not None:
+            # WHY a saved run (2026-12-10): the firmware-twin sweep takes ~9 min of wall time under driver_moteus's venv;
+            # its answer is re-derived from the run's own channels (servo_m4_s9_firmware.py rejudge) right here, so
+            # the recorded status is the current judge's, never a stale field
+            subprocess.run([PY, "-I", str(HERE / "servo_m4_s9_firmware.py"), "rejudge", str(self.s9_firmware_run)],
+                           check=True, capture_output=True, text=True, timeout=600)
+            row = json.loads(self.s9_firmware_run.read_text())
+            if row.get("fault") is not None:
+                raise ValueError(f"{self.s9_firmware_run}: an injected run never goes in the acceptance root")
+            return {**row["answer"], "duration_s": row["run"].get("took_s", 0.0),
+                    "evidence": {**row["answer"]["evidence"], "run_file": str(self.s9_firmware_run),
+                                 "backend": "driver_moteus firmware twin on sim2real M2 plant + thermal twin"}}
         out = subprocess.run([PY, "-I", str(DRIVER), "gate", gate_id.split(".")[-1]], check=True,
                              capture_output=True, text=True, timeout=600)
         return json.loads(out.stdout.strip().splitlines()[-1])
@@ -63,12 +76,22 @@ class Bridge:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--evidence-out", type=Path)
+    ap.add_argument("--s9-firmware-run", type=Path,
+                    help="record ONLY S9, from this nominal firmware-twin run (tools/servo_m4_s9_firmware.py)")
     a = ap.parse_args()
     if "robot_acceptance_twin" not in os.environ.get("ROBOT_ACCEPTANCE", ""):
         sys.exit("set ROBOT_ACCEPTANCE=~/.local/share/robot_acceptance_twin: a twin run never goes in the real root")
     from robot_skills.tasks.acceptance import run_acceptance_test
 
     runs = []
+    if a.s9_firmware_run:
+        data = run_acceptance_test(("can16-bench-rotor", "servo"), robot=Bridge(a.s9_firmware_run.resolve()),
+                                   only=("S9",)).to_json()
+        out = a.s9_firmware_run.resolve().parent / "acceptance-run.json"
+        out.write_text(json.dumps(data, indent=1, default=str) + "\n")
+        print(json.dumps({"stamp": data.get("stamp"), "mode": data["mode"],
+                          "gates": {g["id"]: g["status"] for g in data["gates"] if g["id"] == "S9"}, "saved": str(out)}))
+        return 0
     for only in (("S7",), ("S9",)):
         data = run_acceptance_test(("can16-bench-rotor", "servo"), robot=Bridge(), only=only).to_json()
         runs.append(data)

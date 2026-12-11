@@ -311,11 +311,11 @@ def observe(r: Readings, prior=PRIOR) -> tuple[list[float], list[float]]:
     return hi, model_board
 
 
-def timeline_problem(r: Readings) -> str | None:
+def timeline_problem(r: Readings, duration_s: float = SWEEP_S) -> str | None:
     """Why the stream cannot be judged, or None. WHY (peer mutation, 2026-12-10: a one-sample stream scored S7 pass):
     every gate's duty is SWEEP_S long at DT_S (its stock length), so anything shorter, out of order or ragged is
     not that duty and fails."""
-    n = int(round(SWEEP_S / DT_S))
+    n = int(round(duration_s / DT_S))
     lengths = {len(r.t_s), len(r.current_a), len(r.board_c)}
     if len(lengths) != 1:
         return f"sensor streams differ in length: time {len(r.t_s)}, current {len(r.current_a)}, board {len(r.board_c)}"
@@ -337,13 +337,13 @@ def s7_expected_current(r: Readings) -> list[float]:
     return out
 
 
-def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C) -> dict:
+def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C, duration_s: float = SWEEP_S) -> dict:
     """Judge one gate from what the sensors read. Returns the robot_skills answer minus duration."""
     ms: list[dict] = []
     unjudged: dict[str, str] = {}
     if not r.t_s or any(not math.isfinite(v) for v in r.t_s + r.board_c + r.current_a):
         return {"status": "fail", "evidence": {"reason": "missing or non-finite readings"}, "measurements": []}
-    bad = timeline_problem(r)
+    bad = timeline_problem(r, duration_s)
     if bad:
         return {"status": "fail", "evidence": {"reason": bad}, "measurements": []}
     if winding_cap_c is None or not math.isfinite(winding_cap_c):
@@ -389,9 +389,17 @@ def check(gate: str, r: Readings, winding_cap_c: float | None = WINDING_CAP_C) -
         unjudged["friction_wear"] = "the tapes' plant is fixed; friction growth over a wear-in is not modelled"
         unjudged["fault_channel"] = ("MuJoCo tapes carry no firmware fault channel: only tape aborts and the "
                                      "emulated over-temperature trip (code 38) are counted")
+    # WHY (2026-12-10, CAN 16 thermal-ID evidence, robot_thermal_performance fa8bee6
+    # docs/evidence/servo-m2-can16-thermal-id-2026-12-10/thermal-id.json summary.board_only.held_out.s7_burst_duty):
+    # the prior's board-only winding_hi_c held on as little as 4.7 % of samples of a prior-consistent plant on this very
+    # burst duty. The winding leg below the cap is therefore shown for test_hidden_truth's plant only, never for the unit.
+    unjudged["winding_bound_coverage"] = (
+        "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the "
+        "S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's "
+        "winding leg holds for the one hidden plant here, not for CAN 16")
     if not all(legs):
         status = "fail"
-    elif unjudged and gate == "S9":
+    elif unjudged:
         status = "partial"
     else:
         status = "pass"

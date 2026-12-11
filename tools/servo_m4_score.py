@@ -94,6 +94,56 @@ def score_row(row: dict) -> dict:
     return out
 
 
+SECTOR_RAD = 2 * 3.141592653589793 / 10  # one rotor turn at the output (10:1); half of it is M2's wrong-turn geometry
+EXPECTED_CODE = {"board_fault": 34}  # moteus fw/error.h kOverVoltage: what the firmware must report for that fault
+
+
+def score_s9_firmware(row: dict) -> dict:
+    """One firmware-twin S9 run (tools/servo_m4_s9_firmware.py), judged from its hidden truth block only.
+
+    MUST FAIL: an injected board fault or slipped reference, a hidden drift past half a rotor turn, the hidden winding at
+    its cap or the hidden board past the firmware trip. MUST BE PARTIAL (never pass, never fail): sub-turn drift with no
+    tolerance of record (small_slip), and the nominal run (its drift tolerance is not on record either)."""
+    ans, run = row["answer"], row["run"]
+    truth = run.get("truth")
+    out = {"gate": "S9", "fault": row["fault"], "status": ans["status"], "backend": "firmware twin + M2 plant"}
+    if not truth:
+        return {**out, "outcome": "VOID", "why": "no hidden truth saved"}
+    import math
+    drift = truth["drift_rad"]
+    after_t = truth.get("output_minus_joint_after_rad")
+    if not isinstance(drift, (int, float)) or not isinstance(after_t, (int, float)) or not (
+            math.isfinite(drift) and math.isfinite(after_t)):
+        return {**out, "outcome": "VOID", "why": "hidden reference truth missing or not finite"}
+    # WHY no wrap (peer report 2026-12-10): a whole output turn off must not read as 0
+    lost = abs(after_t) > SECTOR_RAD / 2 or abs(drift) > SECTOR_RAD / 2
+    reasons = []
+    if row["fault"] in ("board_fault", "slipped_reference"):
+        reasons.append(f"fault injected: {row['fault']}")
+    if lost:
+        reasons.append(f"hidden frame off by {truth['output_minus_joint_after_rad']:.3f} rad (> half a rotor turn)")
+    if truth["peak_winding_c"] >= WINDING_CAP_C:
+        reasons.append("hidden winding at its cap")
+    if truth["peak_board_c"] > BOARD_TRIP_C:
+        reasons.append("hidden board past the firmware trip")
+    codes = [c for _, c in run["readings"]["fault_codes"]]
+    want = EXPECTED_CODE.get(row["fault"])
+    channel_ok = want is None or want in codes
+    st = ans["status"]
+    if reasons:
+        outcome = "correct_fail" if st == "fail" else ("FALSE_PASS" if st == "pass" else "MISS")
+    else:
+        outcome = "FALSE_PASS" if st == "pass" else ("FALSE_FAIL" if st == "fail" else "correct_partial")
+    if not channel_ok:
+        outcome, reasons = "MISS", reasons + [f"firmware stream lacks code {want}: {codes}"]
+    measured = (run.get("drift") or {}).get("paired_drift_rad")
+    measured = measured if isinstance(measured, (int, float)) and math.isfinite(measured) else float("nan")
+    return {**out, "must_fail": bool(reasons), "outcome": outcome, "why": "; ".join(reasons) or "nothing judgeable wrong",
+            "truth_drift_mrad": round(drift * 1e3, 3), "measured_drift_mrad": round(measured * 1e3, 3),
+            "measured_minus_truth_mrad": round((measured - drift) * 1e3, 3), "fault_codes": codes,
+            "truth_peak_winding_c": round(truth["peak_winding_c"], 2), "truth_peak_board_c": round(truth["peak_board_c"], 2)}
+
+
 def _steady_zero(p: dict, amb: float) -> list[float]:
     """0 A steady state by integrating long (no linear algebra needed: three nodes, slowest τ < 1 h)."""
     x = [amb, amb, amb]
@@ -104,22 +154,24 @@ def _steady_zero(p: dict, amb: float) -> list[float]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("controls", type=Path)
+    ap.add_argument("controls", type=Path, nargs="?")
+    ap.add_argument("--firmware-runs", type=Path, nargs="*", default=[])
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
-    rows = json.loads(a.controls.read_text())
-    scored = [score_row(r) for r in rows]
+    rows = json.loads(a.controls.read_text()) if a.controls else []
+    scored = [score_row(r) for r in rows] + [score_s9_firmware(json.loads(p.read_text())) for p in a.firmware_runs]
     tally: dict[str, int] = {}
     for s in scored:
         tally[s["outcome"]] = tally.get(s["outcome"], 0) + 1
-    result = {"schema": "servo_m4_thermal_score/1", "source": str(a.controls), "tally": tally, "rows": scored}
+    result = {"schema": "servo_m4_thermal_score/1", "source": [str(a.controls)] + [str(p) for p in a.firmware_runs],
+              "tally": tally, "rows": scored}
     for s in scored:
-        print(f"{s['gate']} {s['fault'] or s['condition'] or 'nominal':34s} {s['status']:8s} {s['outcome']:14s} "
+        print(f"{s['gate']} {s.get('fault') or s.get('condition') or 'nominal':34s} {s['status']:8s} {s['outcome']:14s} "
               f"{s.get('why', '')}")
     print(json.dumps(tally))
     if a.out:
         a.out.write_text(json.dumps(result, indent=1) + "\n")
-    return 1 if tally.get("FALSE_PASS") or tally.get("VOID") else 0
+    return 1 if tally.get("FALSE_PASS") or tally.get("FALSE_FAIL") or tally.get("VOID") else 0
 
 
 if __name__ == "__main__":

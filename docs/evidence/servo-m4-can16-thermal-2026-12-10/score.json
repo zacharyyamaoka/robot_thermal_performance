@@ -1,10 +1,11 @@
 {
  "schema": "servo_m4_thermal_score/1",
- "source": "docs/evidence/servo-m4-can16-thermal-2026-12-10/controls-with-truth.json",
+ "source": [
+  "docs/evidence/servo-m4-can16-thermal-2026-12-10/controls-with-truth.json"
+ ],
  "tally": {
-  "correct_pass": 2,
+  "correct_partial": 4,
   "correct_fail": 6,
-  "correct_partial": 2,
   "MISS": 1
  },
  "rows": [
@@ -12,14 +13,14 @@
    "gate": "S7",
    "fault": null,
    "condition": null,
-   "status": "pass",
+   "status": "partial",
    "replay_max_err_winding_c": 0.0248,
    "replay_max_err_board_c": 0.0353,
    "rk4_peak_winding_c": 47.46,
    "rk4_peak_board_c": 46.04,
    "must_fail": false,
    "why": "nothing wrong in the hidden plant",
-   "outcome": "correct_pass"
+   "outcome": "correct_partial"
   },
   {
    "gate": "S7",
@@ -64,14 +65,14 @@
    "gate": "S7",
    "fault": null,
    "condition": "warm_room",
-   "status": "pass",
+   "status": "partial",
    "replay_max_err_winding_c": 0.0256,
    "replay_max_err_board_c": 0.0352,
    "rk4_peak_winding_c": 55.88,
    "rk4_peak_board_c": 53.99,
    "must_fail": false,
    "why": "nothing wrong in the hidden plant",
-   "outcome": "correct_pass"
+   "outcome": "correct_partial"
   },
   {
    "gate": "S9",
