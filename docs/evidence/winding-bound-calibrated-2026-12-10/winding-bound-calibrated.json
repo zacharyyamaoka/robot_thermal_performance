@@ -1,0 +1,2928 @@
+{
+ "arms": [
+  "prior",
+  "calibrated_with_R",
+  "calibrated_without_R"
+ ],
+ "eval_seeds": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215
+ ],
+ "experiment": "does E1's resistance check (calibration only) narrow the 99-member in-service winding envelope?",
+ "k_members": 99,
+ "observable": {
+  "calibration": "board 1 Hz whole \u00b0C, logged current, R-check every 60 s (1.5 s pause, 2.5 \u00b0C)",
+  "in_service": "board 1 Hz whole \u00b0C, logged current; no R-check, no truth"
+ },
+ "plants": [
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 50.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 73.9376
+   },
+   "e1_ambient_true_c": 26.3836,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.4272,
+     "iterations": 40,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.514841,
+       "posterior_log_sd": 0.191966,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.543844,
+       "posterior_log_sd": 0.210845,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.506465,
+       "posterior_log_sd": 0.191529,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.502057,
+       "posterior_log_sd": 0.19177,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.564345,
+       "posterior_log_sd": 0.223778,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0793456,
+       "posterior_log_sd": 0.121923,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0805858,
+       "posterior_log_sd": 0.127564,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0304823,
+       "posterior_log_sd": 0.166201,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.046743,
+       "posterior_log_sd": 0.0800299,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.10604
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.427282,
+     "iterations": 11,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.423426,
+       "posterior_log_sd": 0.199367,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -1.71919,
+       "posterior_log_sd": 0.685718,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.407319,
+       "posterior_log_sd": 0.199203,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.427019,
+       "posterior_log_sd": 0.202963,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.14347,
+       "posterior_log_sd": 0.345629,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.19817,
+       "posterior_log_sd": 0.294496,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.140642,
+       "posterior_log_sd": 0.263639,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0143482,
+       "posterior_log_sd": 0.495639,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.759752,
+       "posterior_log_sd": 0.348983,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.2059,
+      "max_margin_ratio_to_prior": 0.82466,
+      "mean_margin_c": 11.2992,
+      "mean_margin_ratio_to_prior": 0.583526,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 25.8368,
+      "max_margin_ratio_to_prior": 1.00475,
+      "mean_margin_c": 17.0641,
+      "mean_margin_ratio_to_prior": 0.881245,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 25.7147,
+      "mean_margin_c": 19.3637,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 30.5689
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.2059,
+      "max_margin_ratio_to_prior": 0.82466,
+      "mean_margin_c": 9.56803,
+      "mean_margin_ratio_to_prior": 0.614163,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 25.837,
+      "max_margin_ratio_to_prior": 1.00476,
+      "mean_margin_c": 15.6287,
+      "mean_margin_ratio_to_prior": 1.00319,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 25.7147,
+      "mean_margin_c": 15.579,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 11.1385
+    }
+   },
+   "seed": 200,
+   "service_ambient_true_c": 19.5523
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 54.0,
+    "heat_a": 14.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 41.4462
+   },
+   "e1_ambient_true_c": 20.6616,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.414931,
+     "iterations": 11,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0781388,
+       "posterior_log_sd": 0.194775,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.15244,
+       "posterior_log_sd": 0.371813,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0709349,
+       "posterior_log_sd": 0.194827,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0228218,
+       "posterior_log_sd": 0.192187,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.216253,
+       "posterior_log_sd": 0.252311,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.159605,
+       "posterior_log_sd": 0.144667,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.210488,
+       "posterior_log_sd": 0.140585,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.159553,
+       "posterior_log_sd": 0.323532,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.062511,
+       "posterior_log_sd": 0.117253,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.38207
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.414923,
+     "iterations": 26,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0387155,
+       "posterior_log_sd": 0.199751,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.241362,
+       "posterior_log_sd": 0.678705,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0315182,
+       "posterior_log_sd": 0.199751,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.00779729,
+       "posterior_log_sd": 0.207943,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.104674,
+       "posterior_log_sd": 0.34088,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0758426,
+       "posterior_log_sd": 0.285608,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.128287,
+       "posterior_log_sd": 0.261887,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.200667,
+       "posterior_log_sd": 0.49384,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0712915,
+       "posterior_log_sd": 0.348185,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.3078,
+      "max_margin_ratio_to_prior": 0.544804,
+      "mean_margin_c": 8.4692,
+      "mean_margin_ratio_to_prior": 0.390112,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.9557,
+      "max_margin_ratio_to_prior": 0.691109,
+      "mean_margin_c": 14.8309,
+      "mean_margin_ratio_to_prior": 0.683146,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 31.7688,
+      "mean_margin_c": 21.7097,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 21.086
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.3089,
+      "max_margin_ratio_to_prior": 0.991942,
+      "mean_margin_c": 6.62767,
+      "mean_margin_ratio_to_prior": 0.569691,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.3159,
+      "max_margin_ratio_to_prior": 0.992346,
+      "mean_margin_c": 9.91384,
+      "mean_margin_ratio_to_prior": 0.852158,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.4495,
+      "mean_margin_c": 11.6338,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 9.66324
+    }
+   },
+   "seed": 201,
+   "service_ambient_true_c": 21.0458
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 54.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 47.1826
+   },
+   "e1_ambient_true_c": 23.5895,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.405018,
+     "iterations": 14,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0768708,
+       "posterior_log_sd": 0.193529,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.218998,
+       "posterior_log_sd": 0.362739,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.0753535,
+       "posterior_log_sd": 0.193561,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0835088,
+       "posterior_log_sd": 0.191968,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.0647745,
+       "posterior_log_sd": 0.236749,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.00129675,
+       "posterior_log_sd": 0.125309,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.00417023,
+       "posterior_log_sd": 0.123433,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.5064,
+       "posterior_log_sd": 0.325039,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.180602,
+       "posterior_log_sd": 0.11261,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.55956
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.405008,
+     "iterations": 29,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.117578,
+       "posterior_log_sd": 0.198746,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.619645,
+       "posterior_log_sd": 0.680671,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.116041,
+       "posterior_log_sd": 0.198739,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0896984,
+       "posterior_log_sd": 0.202856,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.267896,
+       "posterior_log_sd": 0.341144,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.174962,
+       "posterior_log_sd": 0.293849,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.173258,
+       "posterior_log_sd": 0.264798,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.41434,
+       "posterior_log_sd": 0.494966,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.212367,
+       "posterior_log_sd": 0.3486,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.9524,
+      "max_margin_ratio_to_prior": 0.505415,
+      "mean_margin_c": 6.94516,
+      "mean_margin_ratio_to_prior": 0.333971,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.4953,
+      "max_margin_ratio_to_prior": 0.776077,
+      "mean_margin_c": 14.4806,
+      "mean_margin_ratio_to_prior": 0.696327,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 31.5629,
+      "mean_margin_c": 20.7957,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 16.6461
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.9524,
+      "max_margin_ratio_to_prior": 0.995168,
+      "mean_margin_c": 5.48684,
+      "mean_margin_ratio_to_prior": 0.513826,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.9374,
+      "max_margin_ratio_to_prior": 0.994236,
+      "mean_margin_c": 9.18305,
+      "mean_margin_ratio_to_prior": 0.859965,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.0298,
+      "mean_margin_c": 10.6784,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 9.13231
+    }
+   },
+   "seed": 202,
+   "service_ambient_true_c": 25.5293
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 49.0,
+    "heat_a": 8.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 32.1368
+   },
+   "e1_ambient_true_c": 26.0012,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.41695,
+     "iterations": 16,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0808134,
+       "posterior_log_sd": 0.192199,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.0702894,
+       "posterior_log_sd": 0.239853,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0709443,
+       "posterior_log_sd": 0.19233,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0792571,
+       "posterior_log_sd": 0.196459,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.017686,
+       "posterior_log_sd": 0.318143,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.00154967,
+       "posterior_log_sd": 0.272665,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0255187,
+       "posterior_log_sd": 0.242769,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0819543,
+       "posterior_log_sd": 0.356189,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.155226,
+       "posterior_log_sd": 0.264708,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.8562
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.416949,
+     "iterations": 29,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0812417,
+       "posterior_log_sd": 0.198544,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.0109663,
+       "posterior_log_sd": 0.678173,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0713467,
+       "posterior_log_sd": 0.198646,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.108612,
+       "posterior_log_sd": 0.205273,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.0921073,
+       "posterior_log_sd": 0.339304,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.115663,
+       "posterior_log_sd": 0.310551,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.107341,
+       "posterior_log_sd": 0.269723,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.211382,
+       "posterior_log_sd": 0.497896,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.115258,
+       "posterior_log_sd": 0.349744,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.9531,
+      "max_margin_ratio_to_prior": 0.347327,
+      "mean_margin_c": 13.4405,
+      "mean_margin_ratio_to_prior": 0.313108,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 29.2265,
+      "max_margin_ratio_to_prior": 0.423793,
+      "mean_margin_c": 17.6441,
+      "mean_margin_ratio_to_prior": 0.411032,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 68.9641,
+      "mean_margin_c": 42.9263,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 18.5581
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.968,
+      "max_margin_ratio_to_prior": 0.80779,
+      "mean_margin_c": 8.81478,
+      "mean_margin_ratio_to_prior": 0.543248,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.8013,
+      "max_margin_ratio_to_prior": 0.895067,
+      "mean_margin_c": 11.1887,
+      "mean_margin_ratio_to_prior": 0.68955,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.0055,
+      "mean_margin_c": 16.2261,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.71355
+    }
+   },
+   "seed": 203,
+   "service_ambient_true_c": 26.3498
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 36.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 44.3997
+   },
+   "e1_ambient_true_c": 18.1091,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.413459,
+     "iterations": 25,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.196088,
+       "posterior_log_sd": 0.193063,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.217826,
+       "posterior_log_sd": 0.224115,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.226838,
+       "posterior_log_sd": 0.192357,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.198107,
+       "posterior_log_sd": 0.192657,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.370241,
+       "posterior_log_sd": 0.232064,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0799777,
+       "posterior_log_sd": 0.138302,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.12259,
+       "posterior_log_sd": 0.145905,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.176662,
+       "posterior_log_sd": 0.284942,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.251619,
+       "posterior_log_sd": 0.186513,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.13472
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.413429,
+     "iterations": 39,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.240335,
+       "posterior_log_sd": 0.199652,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.433858,
+       "posterior_log_sd": 0.681161,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.271318,
+       "posterior_log_sd": 0.199438,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.255397,
+       "posterior_log_sd": 0.203702,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.512696,
+       "posterior_log_sd": 0.349452,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.25493,
+       "posterior_log_sd": 0.292258,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.167432,
+       "posterior_log_sd": 0.26363,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.522916,
+       "posterior_log_sd": 0.493278,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.194307,
+       "posterior_log_sd": 0.347964,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.8775,
+      "max_margin_ratio_to_prior": 0.677223,
+      "mean_margin_c": 8.97368,
+      "mean_margin_ratio_to_prior": 0.484663,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.8125,
+      "max_margin_ratio_to_prior": 0.939929,
+      "mean_margin_c": 16.6179,
+      "mean_margin_ratio_to_prior": 0.89752,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 26.3983,
+      "mean_margin_c": 18.5153,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 19.7396
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.8771,
+      "max_margin_ratio_to_prior": 0.877036,
+      "mean_margin_c": 7.83814,
+      "mean_margin_ratio_to_prior": 0.561194,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.2794,
+      "max_margin_ratio_to_prior": 1.08157,
+      "mean_margin_c": 13.7834,
+      "mean_margin_ratio_to_prior": 0.986858,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.5238,
+      "mean_margin_c": 13.9669,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.5622
+    }
+   },
+   "seed": 204,
+   "service_ambient_true_c": 18.9648
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 52.0,
+    "heat_a": 12.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 37.6283
+   },
+   "e1_ambient_true_c": 20.4873,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.417865,
+     "iterations": 10,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.115519,
+       "posterior_log_sd": 0.194606,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.0309549,
+       "posterior_log_sd": 0.241999,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.110563,
+       "posterior_log_sd": 0.195411,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0720947,
+       "posterior_log_sd": 0.205604,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.0956791,
+       "posterior_log_sd": 0.304993,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.271687,
+       "posterior_log_sd": 0.194933,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.127986,
+       "posterior_log_sd": 0.160653,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.00299517,
+       "posterior_log_sd": 0.305402,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0910675,
+       "posterior_log_sd": 0.225438,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.60835
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.417816,
+     "iterations": 27,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.084125,
+       "posterior_log_sd": 0.202611,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.00282294,
+       "posterior_log_sd": 0.67688,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0813332,
+       "posterior_log_sd": 0.203053,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.121071,
+       "posterior_log_sd": 0.221019,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.0578786,
+       "posterior_log_sd": 0.379454,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.111842,
+       "posterior_log_sd": 0.309753,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0104832,
+       "posterior_log_sd": 0.244617,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0349521,
+       "posterior_log_sd": 0.485812,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.304546,
+       "posterior_log_sd": 0.343921,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.9439,
+      "max_margin_ratio_to_prior": 0.481113,
+      "mean_margin_c": 10.065,
+      "mean_margin_ratio_to_prior": 0.373721,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 28.419,
+      "max_margin_ratio_to_prior": 0.761972,
+      "mean_margin_c": 15.8267,
+      "mean_margin_ratio_to_prior": 0.587655,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 37.2967,
+      "mean_margin_c": 26.9319,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 18.7554
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.921,
+      "max_margin_ratio_to_prior": 0.928483,
+      "mean_margin_c": 6.90672,
+      "mean_margin_ratio_to_prior": 0.515292,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.8362,
+      "max_margin_ratio_to_prior": 1.03358,
+      "mean_margin_c": 10.2867,
+      "mean_margin_ratio_to_prior": 0.767466,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.2243,
+      "mean_margin_c": 13.4035,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 8.3921
+    }
+   },
+   "seed": 205,
+   "service_ambient_true_c": 21.2381
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 52.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 48.9065
+   },
+   "e1_ambient_true_c": 26.6014,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.415557,
+     "iterations": 18,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.139336,
+       "posterior_log_sd": 0.193369,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.0336167,
+       "posterior_log_sd": 0.323052,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.113336,
+       "posterior_log_sd": 0.193136,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.121499,
+       "posterior_log_sd": 0.191933,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.02654,
+       "posterior_log_sd": 0.238227,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.11843,
+       "posterior_log_sd": 0.133904,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0533956,
+       "posterior_log_sd": 0.139575,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.625079,
+       "posterior_log_sd": 0.312735,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.125245,
+       "posterior_log_sd": 0.18138,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.46918
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.415525,
+     "iterations": 26,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.135834,
+       "posterior_log_sd": 0.199303,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.00759114,
+       "posterior_log_sd": 0.687494,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.112142,
+       "posterior_log_sd": 0.199275,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.135463,
+       "posterior_log_sd": 0.204261,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.00715266,
+       "posterior_log_sd": 0.343447,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.041808,
+       "posterior_log_sd": 0.289502,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.10006,
+       "posterior_log_sd": 0.263967,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.163694,
+       "posterior_log_sd": 0.497432,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.332278,
+       "posterior_log_sd": 0.349208,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.806,
+      "max_margin_ratio_to_prior": 0.541607,
+      "mean_margin_c": 7.65645,
+      "mean_margin_ratio_to_prior": 0.363709,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.401,
+      "max_margin_ratio_to_prior": 0.786372,
+      "mean_margin_c": 14.7022,
+      "mean_margin_ratio_to_prior": 0.69841,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 31.0299,
+      "mean_margin_c": 21.051,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 16.0222
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.8051,
+      "max_margin_ratio_to_prior": 0.942755,
+      "mean_margin_c": 6.55875,
+      "mean_margin_ratio_to_prior": 0.573769,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.4636,
+      "max_margin_ratio_to_prior": 1.0358,
+      "mean_margin_c": 11.0385,
+      "mean_margin_ratio_to_prior": 0.965661,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.8256,
+      "mean_margin_c": 11.431,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.04709
+    }
+   },
+   "seed": 206,
+   "service_ambient_true_c": 22.3677
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 59.0,
+    "heat_a": 14.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 59.7415
+   },
+   "e1_ambient_true_c": 25.1244,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.411616,
+     "iterations": 15,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.00428762,
+       "posterior_log_sd": 0.1946,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.20653,
+       "posterior_log_sd": 0.211133,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.00278981,
+       "posterior_log_sd": 0.194587,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.255392,
+       "posterior_log_sd": 0.195671,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.10692,
+       "posterior_log_sd": 0.212452,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.193612,
+       "posterior_log_sd": 0.0902835,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.277287,
+       "posterior_log_sd": 0.0955639,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.473323,
+       "posterior_log_sd": 0.247755,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.22245,
+       "posterior_log_sd": 0.133405,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.36031
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.41157,
+     "iterations": 17,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.143146,
+       "posterior_log_sd": 0.217607,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.727995,
+       "posterior_log_sd": 0.685592,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.145741,
+       "posterior_log_sd": 0.217434,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.235065,
+       "posterior_log_sd": 0.243335,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.201402,
+       "posterior_log_sd": 0.339804,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0477324,
+       "posterior_log_sd": 0.24295,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.100169,
+       "posterior_log_sd": 0.198808,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.192187,
+       "posterior_log_sd": 0.447328,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.446273,
+       "posterior_log_sd": 0.330983,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.2528,
+      "max_margin_ratio_to_prior": 0.72042,
+      "mean_margin_c": 9.69727,
+      "mean_margin_ratio_to_prior": 0.484281,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 25.4225,
+      "max_margin_ratio_to_prior": 1.06156,
+      "mean_margin_c": 16.3373,
+      "mean_margin_ratio_to_prior": 0.815883,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.9482,
+      "mean_margin_c": 20.0241,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 29.8651
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.2528,
+      "max_margin_ratio_to_prior": 0.79415,
+      "mean_margin_c": 6.58207,
+      "mean_margin_ratio_to_prior": 0.504498,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.781,
+      "max_margin_ratio_to_prior": 1.00258,
+      "mean_margin_c": 12.3495,
+      "mean_margin_ratio_to_prior": 0.946557,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.7248,
+      "mean_margin_c": 13.0468,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 10.6265
+    }
+   },
+   "seed": 207,
+   "service_ambient_true_c": 24.366
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 44.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 48.2529
+   },
+   "e1_ambient_true_c": 22.5854,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.415922,
+     "iterations": 22,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.266667,
+       "posterior_log_sd": 0.21564,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.00772714,
+       "posterior_log_sd": 0.414394,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.240913,
+       "posterior_log_sd": 0.214682,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.255327,
+       "posterior_log_sd": 0.204525,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.217222,
+       "posterior_log_sd": 0.264959,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.00597742,
+       "posterior_log_sd": 0.102625,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0217787,
+       "posterior_log_sd": 0.110816,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.215697,
+       "posterior_log_sd": 0.26558,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.0119737,
+       "posterior_log_sd": 0.0865727,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.65371
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.415925,
+     "iterations": 40,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.244009,
+       "posterior_log_sd": 0.229691,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.413306,
+       "posterior_log_sd": 0.694513,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.219381,
+       "posterior_log_sd": 0.22913,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.36332,
+       "posterior_log_sd": 0.251171,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.12572,
+       "posterior_log_sd": 0.347084,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0807269,
+       "posterior_log_sd": 0.195867,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.107683,
+       "posterior_log_sd": 0.20286,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.169932,
+       "posterior_log_sd": 0.435881,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.00229229,
+       "posterior_log_sd": 0.319082,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.9132,
+      "max_margin_ratio_to_prior": 0.738207,
+      "mean_margin_c": 5.47811,
+      "mean_margin_ratio_to_prior": 0.364058,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 19.3363,
+      "max_margin_ratio_to_prior": 0.796854,
+      "mean_margin_c": 12.0905,
+      "mean_margin_ratio_to_prior": 0.803497,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.2658,
+      "mean_margin_c": 15.0473,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 20.0649
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.9173,
+      "max_margin_ratio_to_prior": 0.966033,
+      "mean_margin_c": 5.14913,
+      "mean_margin_ratio_to_prior": 0.527887,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.5834,
+      "max_margin_ratio_to_prior": 1.00407,
+      "mean_margin_c": 9.32913,
+      "mean_margin_ratio_to_prior": 0.956419,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.5121,
+      "mean_margin_c": 9.75422,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 9.46252
+    }
+   },
+   "seed": 208,
+   "service_ambient_true_c": 25.9557
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 58.0,
+    "heat_a": 6.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 30.0439
+   },
+   "e1_ambient_true_c": 25.0193,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.427169,
+     "iterations": 20,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0532404,
+       "posterior_log_sd": 0.191496,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.0970698,
+       "posterior_log_sd": 0.245139,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0419317,
+       "posterior_log_sd": 0.191548,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.145285,
+       "posterior_log_sd": 0.199612,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.218049,
+       "posterior_log_sd": 0.31291,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.272123,
+       "posterior_log_sd": 0.293993,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.23553,
+       "posterior_log_sd": 0.262162,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.40293,
+       "posterior_log_sd": 0.332955,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0362917,
+       "posterior_log_sd": 0.301834,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.46148
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.427173,
+     "iterations": 21,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0674577,
+       "posterior_log_sd": 0.198247,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.214774,
+       "posterior_log_sd": 0.684276,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0561333,
+       "posterior_log_sd": 0.198319,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.129654,
+       "posterior_log_sd": 0.21187,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.119223,
+       "posterior_log_sd": 0.320671,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.17528,
+       "posterior_log_sd": 0.309905,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.129786,
+       "posterior_log_sd": 0.274618,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.296398,
+       "posterior_log_sd": 0.499115,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.0525417,
+       "posterior_log_sd": 0.34993,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.6721,
+      "max_margin_ratio_to_prior": 0.14276,
+      "mean_margin_c": 16.5867,
+      "mean_margin_ratio_to_prior": 0.215611,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 22.0546,
+      "max_margin_ratio_to_prior": 0.14528,
+      "mean_margin_c": 16.6551,
+      "mean_margin_ratio_to_prior": 0.216501,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 151.808,
+      "mean_margin_c": 76.9288,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 18.7406
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.561,
+      "max_margin_ratio_to_prior": 0.43847,
+      "mean_margin_c": 11.1529,
+      "mean_margin_ratio_to_prior": 0.46153,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 19.0012,
+      "max_margin_ratio_to_prior": 0.474428,
+      "mean_margin_c": 11.91,
+      "mean_margin_ratio_to_prior": 0.492859,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 40.0507,
+      "mean_margin_c": 24.165,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.87304
+    }
+   },
+   "seed": 209,
+   "service_ambient_true_c": 20.8982
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 50.0,
+    "heat_a": 12.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 29.8486
+   },
+   "e1_ambient_true_c": 18.5439,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.397317,
+     "iterations": 11,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.151709,
+       "posterior_log_sd": 0.192504,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.229468,
+       "posterior_log_sd": 0.268127,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.156071,
+       "posterior_log_sd": 0.19255,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.122162,
+       "posterior_log_sd": 0.192531,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.264632,
+       "posterior_log_sd": 0.262333,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.159143,
+       "posterior_log_sd": 0.175325,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.108037,
+       "posterior_log_sd": 0.167097,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.316737,
+       "posterior_log_sd": 0.344403,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.109154,
+       "posterior_log_sd": 0.20033,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.53151
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.397302,
+     "iterations": 16,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.145032,
+       "posterior_log_sd": 0.198978,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.132813,
+       "posterior_log_sd": 0.679621,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.148983,
+       "posterior_log_sd": 0.199001,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.115907,
+       "posterior_log_sd": 0.205932,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.26402,
+       "posterior_log_sd": 0.335674,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.152214,
+       "posterior_log_sd": 0.292813,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0904223,
+       "posterior_log_sd": 0.264539,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.166652,
+       "posterior_log_sd": 0.496791,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.473594,
+       "posterior_log_sd": 0.349332,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.2064,
+      "max_margin_ratio_to_prior": 0.335725,
+      "mean_margin_c": 9.5861,
+      "mean_margin_ratio_to_prior": 0.315121,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 27.4335,
+      "max_margin_ratio_to_prior": 0.605674,
+      "mean_margin_c": 16.6298,
+      "mean_margin_ratio_to_prior": 0.546666,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 45.2942,
+      "mean_margin_c": 30.4204,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 16.0949
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.2064,
+      "max_margin_ratio_to_prior": 0.893374,
+      "mean_margin_c": 6.46412,
+      "mean_margin_ratio_to_prior": 0.475796,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.1459,
+      "max_margin_ratio_to_prior": 1.00029,
+      "mean_margin_c": 10.6751,
+      "mean_margin_ratio_to_prior": 0.785744,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.1407,
+      "mean_margin_c": 13.5859,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.22144
+    }
+   },
+   "seed": 210,
+   "service_ambient_true_c": 23.958
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 49.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 49.2658
+   },
+   "e1_ambient_true_c": 18.1842,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.426083,
+     "iterations": 19,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0766296,
+       "posterior_log_sd": 0.193051,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.302526,
+       "posterior_log_sd": 0.347767,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0755657,
+       "posterior_log_sd": 0.193075,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0655128,
+       "posterior_log_sd": 0.191652,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.0951457,
+       "posterior_log_sd": 0.221389,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.00243393,
+       "posterior_log_sd": 0.0930603,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.000613506,
+       "posterior_log_sd": 0.0969621,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.45221,
+       "posterior_log_sd": 0.28536,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.275619,
+       "posterior_log_sd": 0.114437,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.67684
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.426064,
+     "iterations": 26,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0735761,
+       "posterior_log_sd": 0.199435,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.543238,
+       "posterior_log_sd": 0.677787,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.0720766,
+       "posterior_log_sd": 0.199427,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.00541222,
+       "posterior_log_sd": 0.205964,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.394912,
+       "posterior_log_sd": 0.344247,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.313679,
+       "posterior_log_sd": 0.287132,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.28377,
+       "posterior_log_sd": 0.262405,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.35601,
+       "posterior_log_sd": 0.491482,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0763887,
+       "posterior_log_sd": 0.347273,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.2383,
+      "max_margin_ratio_to_prior": 0.689811,
+      "mean_margin_c": 9.22796,
+      "mean_margin_ratio_to_prior": 0.576171,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 18.6831,
+      "max_margin_ratio_to_prior": 0.793668,
+      "mean_margin_c": 11.8494,
+      "mean_margin_ratio_to_prior": 0.739845,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.5402,
+      "mean_margin_c": 16.016,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 24.2909
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.2383,
+      "max_margin_ratio_to_prior": 0.977418,
+      "mean_margin_c": 6.64865,
+      "mean_margin_ratio_to_prior": 0.699231,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.4344,
+      "max_margin_ratio_to_prior": 0.989223,
+      "mean_margin_c": 8.28554,
+      "mean_margin_ratio_to_prior": 0.871381,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.6135,
+      "mean_margin_c": 9.50851,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 11.2547
+    }
+   },
+   "seed": 211,
+   "service_ambient_true_c": 24.9241
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 51.0,
+    "heat_a": 16.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 52.7187
+   },
+   "e1_ambient_true_c": 23.545,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.41807,
+     "iterations": 22,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.386314,
+       "posterior_log_sd": 0.191613,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.488813,
+       "posterior_log_sd": 0.228057,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.382767,
+       "posterior_log_sd": 0.191588,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.395619,
+       "posterior_log_sd": 0.191454,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.327318,
+       "posterior_log_sd": 0.220925,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.0596424,
+       "posterior_log_sd": 0.112336,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.101975,
+       "posterior_log_sd": 0.098556,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.352,
+       "posterior_log_sd": 0.309226,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": 0.072203,
+       "posterior_log_sd": 0.147221,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.67652
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.417859,
+     "iterations": 34,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.422393,
+       "posterior_log_sd": 0.19878,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.039995,
+       "posterior_log_sd": 0.681922,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.421606,
+       "posterior_log_sd": 0.19872,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.417377,
+       "posterior_log_sd": 0.202188,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.507184,
+       "posterior_log_sd": 0.346416,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0104635,
+       "posterior_log_sd": 0.305401,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.0513795,
+       "posterior_log_sd": 0.262026,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.223106,
+       "posterior_log_sd": 0.493804,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0683287,
+       "posterior_log_sd": 0.348079,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 16.5252,
+      "max_margin_ratio_to_prior": 0.557191,
+      "mean_margin_c": 7.61175,
+      "mean_margin_ratio_to_prior": 0.351391,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.64,
+      "max_margin_ratio_to_prior": 0.830804,
+      "mean_margin_c": 15.1279,
+      "mean_margin_ratio_to_prior": 0.698366,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 29.658,
+      "mean_margin_c": 21.6618,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 18.7581
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.5242,
+      "max_margin_ratio_to_prior": 0.881544,
+      "mean_margin_c": 6.14705,
+      "mean_margin_ratio_to_prior": 0.478438,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 21.1317,
+      "max_margin_ratio_to_prior": 1.06302,
+      "mean_margin_c": 11.211,
+      "mean_margin_ratio_to_prior": 0.872574,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 19.879,
+      "mean_margin_c": 12.8481,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 7.65847
+    }
+   },
+   "seed": 212,
+   "service_ambient_true_c": 21.6699
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 55.0,
+    "heat_a": 10.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 37.2451
+   },
+   "e1_ambient_true_c": 27.0539,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.404255,
+     "iterations": 11,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.311863,
+       "posterior_log_sd": 0.201706,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.327141,
+       "posterior_log_sd": 0.214462,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.329271,
+       "posterior_log_sd": 0.201715,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.258893,
+       "posterior_log_sd": 0.22739,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.376235,
+       "posterior_log_sd": 0.293034,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.123066,
+       "posterior_log_sd": 0.205657,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0473708,
+       "posterior_log_sd": 0.199267,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.0458331,
+       "posterior_log_sd": 0.322736,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0453704,
+       "posterior_log_sd": 0.196445,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.52195
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.404262,
+     "iterations": 11,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.320289,
+       "posterior_log_sd": 0.204079,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -1.12951,
+       "posterior_log_sd": 0.68939,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.337502,
+       "posterior_log_sd": 0.20409,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.0277797,
+       "posterior_log_sd": 0.225905,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.638807,
+       "posterior_log_sd": 0.327134,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.431292,
+       "posterior_log_sd": 0.271121,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.331658,
+       "posterior_log_sd": 0.246825,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.133648,
+       "posterior_log_sd": 0.495555,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.0463231,
+       "posterior_log_sd": 0.348481,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 22.3808,
+      "max_margin_ratio_to_prior": 0.347886,
+      "mean_margin_c": 10.5363,
+      "mean_margin_ratio_to_prior": 0.276453,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 30.9774,
+      "max_margin_ratio_to_prior": 0.481511,
+      "mean_margin_c": 17.6294,
+      "mean_margin_ratio_to_prior": 0.462562,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 64.3338,
+      "mean_margin_c": 38.1125,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 18.2122
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 17.539,
+      "max_margin_ratio_to_prior": 0.738348,
+      "mean_margin_c": 7.64558,
+      "mean_margin_ratio_to_prior": 0.486033,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 20.3892,
+      "max_margin_ratio_to_prior": 0.858335,
+      "mean_margin_c": 13.0054,
+      "mean_margin_ratio_to_prior": 0.826756,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.7544,
+      "mean_margin_c": 15.7306,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 8.47217
+    }
+   },
+   "seed": 213,
+   "service_ambient_true_c": 26.9272
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 55.0,
+    "heat_a": 8.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 33.2523
+   },
+   "e1_ambient_true_c": 25.8821,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.418296,
+     "iterations": 33,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.331473,
+       "posterior_log_sd": 0.194518,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.152792,
+       "posterior_log_sd": 0.336198,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.335501,
+       "posterior_log_sd": 0.194648,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.12565,
+       "posterior_log_sd": 0.213529,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.519706,
+       "posterior_log_sd": 0.264931,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.357944,
+       "posterior_log_sd": 0.241497,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.299968,
+       "posterior_log_sd": 0.201555,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.180799,
+       "posterior_log_sd": 0.314456,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.282757,
+       "posterior_log_sd": 0.282504,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.21547
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.418271,
+     "iterations": 30,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.381643,
+       "posterior_log_sd": 0.200313,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.377314,
+       "posterior_log_sd": 0.683709,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": -0.385337,
+       "posterior_log_sd": 0.200396,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": -0.152882,
+       "posterior_log_sd": 0.233615,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": -0.590573,
+       "posterior_log_sd": 0.296836,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": -0.41486,
+       "posterior_log_sd": 0.298664,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": -0.348075,
+       "posterior_log_sd": 0.240425,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.116505,
+       "posterior_log_sd": 0.48817,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.30293,
+       "posterior_log_sd": 0.347224,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 45.8217,
+      "max_margin_ratio_to_prior": 0.445315,
+      "mean_margin_c": 19.6591,
+      "mean_margin_ratio_to_prior": 0.323483,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 45.1287,
+      "max_margin_ratio_to_prior": 0.43858,
+      "mean_margin_c": 20.0428,
+      "mean_margin_ratio_to_prior": 0.329797,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 102.897,
+      "mean_margin_c": 60.7732,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 19.1042
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.548,
+      "max_margin_ratio_to_prior": 0.64921,
+      "mean_margin_c": 11.5653,
+      "mean_margin_ratio_to_prior": 0.678039,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 15.3937,
+      "max_margin_ratio_to_prior": 0.642767,
+      "mean_margin_c": 11.6441,
+      "mean_margin_ratio_to_prior": 0.682654,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 23.9491,
+      "mean_margin_c": 17.057,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 8.67167
+    }
+   },
+   "seed": 214,
+   "service_ambient_true_c": 22.0554
+  },
+  {
+   "e1": {
+    "aborted_at_s": null,
+    "board_max_reading_c": 48.0,
+    "heat_a": 10.0,
+    "resistance_checks": 37,
+    "winding_max_true_c": 32.5567
+   },
+   "e1_ambient_true_c": 20.0296,
+   "fits": {
+    "calibrated_with_R": {
+     "board_rms_c": 0.440956,
+     "iterations": 22,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.209929,
+       "posterior_log_sd": 0.191584,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": 0.157073,
+       "posterior_log_sd": 0.209697,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.200923,
+       "posterior_log_sd": 0.191413,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.175998,
+       "posterior_log_sd": 0.192347,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.800485,
+       "posterior_log_sd": 0.403509,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.433168,
+       "posterior_log_sd": 0.33116,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.286532,
+       "posterior_log_sd": 0.228226,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.305425,
+       "posterior_log_sd": 0.283865,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.596229,
+       "posterior_log_sd": 0.213802,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": 2.43028
+    },
+    "calibrated_without_R": {
+     "board_rms_c": 0.440943,
+     "iterations": 21,
+     "spread": {
+      "board_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.27696,
+       "posterior_log_sd": 0.198765,
+       "prior_log_sd": 0.3
+      },
+      "board_idle_w": {
+       "posterior_log_error": -0.61388,
+       "posterior_log_sd": 0.680001,
+       "prior_log_sd": 0.7
+      },
+      "board_loss_w_per_a2": {
+       "posterior_log_error": 0.266398,
+       "posterior_log_sd": 0.19864,
+       "prior_log_sd": 0.7
+      },
+      "board_to_ambient_w_per_k": {
+       "posterior_log_error": 0.239039,
+       "posterior_log_sd": 0.200183,
+       "prior_log_sd": 0.3
+      },
+      "board_to_housing_w_per_k": {
+       "posterior_log_error": 0.797543,
+       "posterior_log_sd": 0.412781,
+       "prior_log_sd": 1.0
+      },
+      "housing_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.965689,
+       "posterior_log_sd": 0.386185,
+       "prior_log_sd": 0.5
+      },
+      "housing_to_ambient_w_per_k": {
+       "posterior_log_error": 0.112543,
+       "posterior_log_sd": 0.29969,
+       "prior_log_sd": 0.35
+      },
+      "winding_heat_capacity_j_per_k": {
+       "posterior_log_error": 0.58301,
+       "posterior_log_sd": 0.498956,
+       "prior_log_sd": 0.5
+      },
+      "winding_to_housing_w_per_k": {
+       "posterior_log_error": -0.271289,
+       "posterior_log_sd": 0.349904,
+       "prior_log_sd": 0.35
+      }
+     },
+     "winding_rms_c": null
+    }
+   },
+   "runs": {
+    "heat_cool_12a": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 24.4928,
+      "max_margin_ratio_to_prior": 0.470912,
+      "mean_margin_c": 14.762,
+      "mean_margin_ratio_to_prior": 0.400006,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 29.9708,
+      "max_margin_ratio_to_prior": 0.576235,
+      "mean_margin_c": 21.3946,
+      "mean_margin_ratio_to_prior": 0.579727,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 52.0114,
+      "mean_margin_c": 36.9045,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 2760,
+     "true_rise_c": 21.2387
+    },
+    "s7_burst_duty": {
+     "calibrated_with_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 19.4495,
+      "max_margin_ratio_to_prior": 0.851625,
+      "mean_margin_c": 10.3403,
+      "mean_margin_ratio_to_prior": 0.573143,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "calibrated_without_R": {
+      "holds_share": 1.0,
+      "max_margin_c": 22.7702,
+      "max_margin_ratio_to_prior": 0.997028,
+      "mean_margin_c": 14.8862,
+      "mean_margin_ratio_to_prior": 0.825108,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "prior": {
+      "holds_share": 1.0,
+      "max_margin_c": 22.8381,
+      "mean_margin_c": 18.0415,
+      "meets_ruler": true,
+      "worst_shortfall_c": 0.0
+     },
+     "samples": 1830,
+     "true_rise_c": 10.5953
+    }
+   },
+   "seed": 215,
+   "service_ambient_true_c": 24.7313
+  }
+ ],
+ "ruler": {
+  "BOUND_HOLDS": 0.99,
+  "source": "tests/test_hidden_truth.py"
+ },
+ "summary": {
+  "calibrated_with_R": {
+   "best_mean_margin_ratio_to_prior": 0.215611,
+   "median_max_margin_c": 17.3084,
+   "median_max_margin_ratio_to_prior": 0.729313,
+   "median_mean_margin_c": 8.64199,
+   "median_mean_margin_ratio_to_prior": 0.484472,
+   "min_holds_share": 1.0,
+   "misses": [],
+   "runs": 32,
+   "runs_meeting_ruler": 32,
+   "verdict": "PASS",
+   "worst_max_margin_c": 45.8217,
+   "worst_mean_margin_ratio_to_prior": 0.699231,
+   "worst_shortfall_c": 0.0
+  },
+  "calibrated_without_R": {
+   "best_mean_margin_ratio_to_prior": 0.216501,
+   "median_max_margin_c": 22.0052,
+   "median_max_margin_ratio_to_prior": 0.876701,
+   "median_mean_margin_c": 14.132,
+   "median_mean_margin_ratio_to_prior": 0.776605,
+   "min_holds_share": 1.0,
+   "misses": [],
+   "runs": 32,
+   "runs_meeting_ruler": 32,
+   "verdict": "PASS",
+   "worst_max_margin_c": 45.1287,
+   "worst_mean_margin_ratio_to_prior": 1.00319,
+   "worst_shortfall_c": 0.0
+  },
+  "prior": {
+   "median_max_margin_c": 24.1075,
+   "median_mean_margin_c": 17.5493,
+   "min_holds_share": 1.0,
+   "misses": [],
+   "runs": 32,
+   "runs_meeting_ruler": 32,
+   "verdict": "PASS",
+   "worst_max_margin_c": 151.808,
+   "worst_shortfall_c": 0.0
+  }
+ }
+}
