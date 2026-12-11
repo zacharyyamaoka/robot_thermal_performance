@@ -132,3 +132,52 @@ def test_truth_keeps_the_hidden_trace_aligned_with_the_readings(runs):
     assert max(t["unit_current_a"][t["sweep_first_sample"]:t["sweep_first_sample"] + n]) > 0.0
     assert t["start_state"] == "rest" and len(t["thermal_plant_sha256"]) == 64
     assert [round(i, 5) for i in t["unit_current_a"][t["sweep_first_sample"]:][:n]] == run["readings"]["current_a"]
+
+
+# ---- the q_A thermal input (docs/evidence/servo-s9-q-current-2026-12-11/PROTOCOL.md) ---------------------------------
+# WHY its own interpreter: q_current_a needs a driver_moteus that carries it; S9_DRIVER_PY points at one (a lane's venv)
+# when /home/bam/driver_moteus's checkout does not, and the q_a tests skip, never fake, when none does.
+Q_PY = Path(os.environ.get("S9_DRIVER_PY", str(PY)))
+
+
+def _has_q_current(py: Path) -> bool:
+    if not py.exists():
+        return False
+    probe = "import dataclasses, driver_moteus.types as t; print('q_current_a' in {f.name for f in dataclasses.fields(t.MoteusFeedback)})"
+    env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
+    return subprocess.run([str(py), "-c", probe], capture_output=True, text=True, env=env).stdout.strip() == "True"
+
+
+needs_q = pytest.mark.skipif(not _has_q_current(Q_PY), reason="no driver_moteus with MoteusFeedback.q_current_a")
+
+
+def _run_q(tmp: Path, *extra: str) -> subprocess.CompletedProcess:
+    env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
+    return subprocess.run([str(Q_PY), str(TOOL), "run", "--sweep-s", "20", "--current-input", "q_a", *extra],
+                          capture_output=True, text=True, env=env, timeout=600)
+
+
+@needs_q
+def test_q_a_input_heats_from_the_reply_and_names_its_source(tmp_path):
+    out = tmp_path / "q.json"
+    assert _run_q(tmp_path, "--out", str(out)).returncode == 0
+    row = json.loads(out.read_text())
+    run, ev = row["run"], row["answer"]["evidence"]
+    assert row["answer"]["status"] == "partial"
+    assert run["current_input"] == "q_a" and run["current_source"].endswith("not ADC)")
+    assert ev["current_source"] == run["current_source"]
+    assert {"friction_wear", "sub_turn_drift", "thermal_mechanical", "current_channel_proxy"} <= set(ev["unjudged"])
+    n = len(run["readings"]["t_s"])
+    assert max(run["readings"]["current_a"]) > 0.0
+    assert [round(i, 5) for i in run["truth"]["unit_current_a"][run["truth"]["sweep_first_sample"]:][:n]] == \
+        run["readings"]["current_a"]
+
+
+@needs_q
+def test_q_a_input_refuses_a_missing_channel(tmp_path):
+    out = tmp_path / "refused.json"
+    done = _run_q(tmp_path, "--drop-current-channel", "--out", str(out))
+    assert done.returncode == 3
+    row = json.loads(out.read_text())
+    assert row["answer"]["status"] == "refused" and row["answer"]["refusal"] == "MissingCurrentChannel"
+    assert row["answer"]["measurements"] == [] and "run" not in row  # nothing judged, no proxy fallback

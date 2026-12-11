@@ -75,6 +75,17 @@ FAULTS = {
 HARD_FAULT_MODES = (1, 11)  # driver_moteus.acceptance HARD_FAULT_MODES: kFault, kPositionTimeout
 HARD_FAULT_CODES = range(32, 51)  # driver_moteus.safety.HARD_FAULT_CODES (fw/error.h v1.0.0 hard faults)
 LIMIT_CODES = range(96, 106)  # driver_moteus.safety: a code a mode shows while something limits it; not a fault
+# The unit's thermal current input (docs/evidence/servo-s9-q-current-2026-12-11/PROTOCOL.md, fixed before any run):
+# "proxy" (default, so every committed run reproduces bit for bit) = |firmware torque| / pessimistic output kt;
+# "q_a" = MoteusFeedback.q_current_a at command receipt. Either way: 1 s RMS, one value steps the hidden network AND is
+# the current reading the judge sees.
+CURRENT_INPUTS = ("proxy", "q_a")
+PROXY_CURRENT_SOURCE = "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)"
+
+
+class MissingCurrentChannel(RuntimeError):
+    """The q_a input was asked for and a reply carries no q_current_a. WHY a refusal (Zach, 2026-12-11): a missing
+    channel must never fall back to the torque proxy, nor be read as 0 A."""
 
 
 def load_m2(commit: str = SIM2REAL_COMMIT):
@@ -134,12 +145,21 @@ class Unit:
     """ONE simulated CAN 16: the firmware twin's state, the M2 plant it pushes, the hidden thermal network its torque
     heats, and the fault stream it reports, all on the firmware's own clock (``t_s``), whatever phase is running."""
 
-    def __init__(self, m2: Any, plant: Any, seed: int, start_state: list[float] | None = None) -> None:
+    def __init__(self, m2: Any, plant: Any, seed: int, start_state: list[float] | None = None,
+                 current_input: str = "proxy", drop_current_channel: bool = False) -> None:
         from driver_moteus.acceptance import CAN16_BENCH_ROTOR as REC
         from driver_moteus.config import MoteusConfig, MoteusPidConfig
         from driver_moteus.firmware_twin import initial_state, step, with_environment
         from driver_moteus.types import MoteusCommand
 
+        if current_input not in CURRENT_INPUTS:
+            raise ValueError(f"current_input {current_input!r}; known: {CURRENT_INPUTS}")
+        self.current_input = current_input
+        if drop_current_channel:  # the missing-channel control: a board/driver whose replies lack q_current_a
+            def step_without_current(state, command, dt_s, _step=step):
+                state, fb = _step(state, command, dt_s)
+                return state, replace(fb, q_current_a=None)
+            step = step_without_current
         self._step, self._env, self._cmd = step, with_environment, MoteusCommand
         self.m2, self.plant, self.rec = m2, plant, REC
         rec = REC.config_of_record
@@ -175,7 +195,15 @@ class Unit:
         cmd = self._cmd(position_rad=position_rad, velocity_rad_s=velocity_rad_s,
                         maximum_torque_nm=self.rec.host_max_torque_nm)
         self.fw, fb = self._step(self.fw, cmd, dt_s)
-        i = abs(fb.torque_nm) / m4.KT_OUTPUT_NM_PER_A
+        if self.current_input == "q_a":
+            # WHY the reply's value, not a tick RMS: the host sees only what the board reports at receipt
+            q_a = getattr(fb, "q_current_a", None)
+            if q_a is None:
+                raise MissingCurrentChannel(f"t={self.t_s:.3f} s ({self.phase}): the reply carries no q_current_a; "
+                                            "S9 refuses rather than fall back to the torque proxy")
+            i = abs(q_a)
+        else:
+            i = abs(fb.torque_nm) / m4.KT_OUTPUT_NM_PER_A
         self._i2s += i * i * dt_s
         self.t_s += dt_s
         self.phase_seconds[self.phase] = self.phase_seconds.get(self.phase, 0.0) + dt_s
@@ -272,13 +300,38 @@ def thermal_plant_sha256(p=None) -> str:
     return hashlib.sha256(body.encode()).hexdigest()
 
 
+def current_source(current_input: str) -> str:
+    """The label every run and answer carries: what the thermal current IS (never a measured ADC current on the twin)."""
+    if current_input == "q_a":
+        from driver_moteus.types import TWIN_CURRENT_SOURCE
+
+        return TWIN_CURRENT_SOURCE
+    return PROXY_CURRENT_SOURCE
+
+
+def driver_provenance() -> dict:
+    """The driver_moteus actually imported (its checkout's HEAD and whether it is clean), not a fixed path's HEAD."""
+    import driver_moteus
+
+    src = Path(driver_moteus.__file__).resolve().parent
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(src), *args], capture_output=True, text=True).stdout.strip()
+    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", ".")),
+            "path": str(src)}
+
+
 def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S, fault_at_s: float = FAULT_AT_S,
-        tapes: Path = m4.TAPES, home_via: str = "firmware", start_state: list[float] | None = None) -> dict:
+        tapes: Path = m4.TAPES, home_via: str = "firmware", start_state: list[float] | None = None,
+        current_input: str = "proxy", drop_current_channel: bool = False) -> dict:
     """One unit: home, measure, sweep for ``sweep_s``, measure again.
 
     ``home_via="firmware"`` (default since 2026-12-10, dispatcher): the home and both camera dwells run through the
     same firmware and plant as the sweep. ``"m2_standin"``: ba97e3d's path (M2's own PD moves the plant for them).
     ``start_state`` (default None: the unit at rest at power-on): a hot [winding, housing, board] start, controls only.
+    ``current_input`` ("proxy" default, or "q_a": the board's q_current_a at receipt; CURRENT_INPUTS) is the unit's
+    thermal current; with "q_a" a reply without the channel raises MissingCurrentChannel. ``drop_current_channel`` is the
+    control that strips it from every reply.
 
     The truth block keeps the hidden per-second trace (WHY, 2026-12-11: BOUND_HOLDS is scored per sample, and a 1 Hz
     replay of the rounded logged current is not what the plant integrated): ``winding_c`` / ``board_c`` aligned with
@@ -295,7 +348,7 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
     took = time.perf_counter()
     if fault == "camera_absent":
         plant.camera = lambda: math.nan  # the tag camera is unplugged: every frame missing
-    unit = Unit(m2, plant, seed, start_state)
+    unit = Unit(m2, plant, seed, start_state, current_input, drop_current_channel)
     stage = FirmwareStage(unit) if home_via == "firmware" else plant
 
     # ---- home (M2's stock procedure) and the BEFORE measurement (S4's ruler)
@@ -304,7 +357,8 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
     if record is None:
         return {"status": "fail", "reason": f"first home refused: {did}", "fault": fault, "seed": seed,
                 "home_via": home_via, "refused_at_unit_s": round(unit.t_s, 4), "home": did,
-                "provenance": {"sim2real": f"{SIM2REAL_COMMIT} {M2_PATH}"}}
+                "current_input": current_input, "current_source": current_source(current_input),
+                "provenance": {"sim2real": f"{SIM2REAL_COMMIT} {M2_PATH}", "driver_moteus": driver_provenance()}}
     unit.phase = "dwell_before"
     enc0, cam0 = m2.camera_dwell(stage, 0.0, record.zero, approach=+1.0)
     truth0 = plant._qo - (plant.raw() - record.zero)  # noqa: SLF001 - hidden, for the scorer
@@ -346,6 +400,7 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
                            tuple(unit.faults), tuple(unit.aborts))
     return {
         "fault": fault, "seed": seed, "sweep_s": sweep_s, "home_via": home_via, "readings": readings,
+        "current_input": current_input, "current_source": current_source(current_input),
         "drift": {"before_frame_error_rad": cam0 - enc0, "after_frame_error_rad": cam1 - enc1,
                   "paired_drift_rad": (cam1 - enc1) - (cam0 - enc0)},
         "truth": {"output_minus_joint_before_rad": truth0, "output_minus_joint_after_rad": truth1,
@@ -369,8 +424,7 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
         "home": {k: v for k, v in did.items() if k != "plan"},
         "took_s": round(time.perf_counter() - took, 1),
         "provenance": {"sim2real": f"{SIM2REAL_COMMIT} {M2_PATH}",
-                       "driver_moteus": subprocess.run(["git", "-C", "/home/bam/driver_moteus", "rev-parse", "HEAD"],
-                                                       capture_output=True, text=True).stdout.strip(),
+                       "driver_moteus": driver_provenance(),
                        "tapes": str(tapes)},
     }
 
@@ -432,20 +486,36 @@ def judge(r: dict, estimate=None, winding_cap_c: float = m4.WINDING_CAP_C) -> di
                                              "plant, not the firmware twin")
     unjudged["thermal_mechanical"] = "temperature does not change friction or the encoder: no law of record"
     # WHY an unjudged leg, not only a note (Zach via the S9 coordinator, 2026-12-11): the receipt must say the current
-    # channel is not the board's own measurement, so nothing downstream reads the thermal legs as judged on q_A
-    unjudged["current_channel_proxy"] = ("the current is |firmware torque| / pessimistic output kt (1 s RMS), not the "
-                                         "board's q_A: the twin's feedback carries no current field")
+    # channel is not the board's own measurement, so nothing downstream reads the thermal legs as judged on q_A.
+    # WHY it stays unjudged with the q_a input too (Zach, 2026-12-11): the twin's q_A is controller state under an
+    # ideal current loop, not a measured phase current; no real ADC or fault validation exists.
+    current_input = r.get("current_input", "proxy")
+    if current_input == "q_a":
+        unjudged["current_channel_proxy"] = (
+            "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): "
+            "firmware controller state under an ideal current loop, compared against the torque proxy "
+            "(docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault "
+            "validation of the board's current exists")
+        channel = ("twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller "
+                   "state under an ideal current loop, NOT a measured ADC phase current")
+    else:
+        unjudged["current_channel_proxy"] = (
+            "the current is |firmware torque| / pessimistic output kt (1 s RMS), not the board's q_A; a twin q_A "
+            "controller-state channel (MoteusFeedback.q_current_a, ideal current loop, not ADC) now exists and was "
+            "compared (docs/evidence/servo-s9-q-current-2026-12-11), but no real ADC or fault validation exists")
+        channel = ("torque-derived PROXY: |firmware torque_nm| / pessimistic output kt "
+                   f"{m4.KT_OUTPUT_NM_PER_A:.4f} N.m/A, 1 s RMS; not the board's q_A "
+                   "(driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)")
     status = "fail" if thermal["status"] == "fail" or wrong_turn else "partial"
     return {"status": status, "measurements": ms,
             "evidence": {**thermal["evidence"], "unjudged": unjudged, "firmware": r["firmware"], "home": r["home"],
                          "drift": r.get("drift"), "provenance": r["provenance"],
                          "home_via": r.get("home_via", "m2_standin"),
-                         "current_channel": ("torque-derived PROXY: |firmware torque_nm| / pessimistic output kt "
-                                             f"{m4.KT_OUTPUT_NM_PER_A:.4f} N.m/A, 1 s RMS; not the board's q_A "
-                                             "(the twin's MoteusFeedback carries no current field; driver-moteus-ca "
-                                             "measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)"),
+                         "current_channel": channel, "current_input": current_input,
+                         "current_source": r.get("current_source", PROXY_CURRENT_SOURCE),
                          "coupled": ["firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
-                                     "firmware torque -> hidden thermal network -> board thermistor -> firmware",
+                                     ("firmware q_A at receipt" if current_input == "q_a" else "firmware torque")
+                                     + " -> hidden thermal network -> board thermistor -> firmware",
                                      "firmware fault stream (fault code + mode every 10 ms command)"]}}
 
 
@@ -470,6 +540,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fault-at-s", type=float, default=FAULT_AT_S)
     p.add_argument("--home-via", choices=("firmware", "m2_standin"), default="firmware")
     p.add_argument("--start-state", type=Path, help="JSON [winding, housing, board] degC: a hot start (controls)")
+    p.add_argument("--current-input", choices=CURRENT_INPUTS, default="proxy",
+                   help="the unit's thermal current: the torque proxy (default) or the board's q_current_a at receipt")
+    p.add_argument("--drop-current-channel", action="store_true",
+                   help="control: strip q_current_a from every reply (with --current-input q_a it must refuse)")
     p.add_argument("--out", type=Path)
     rj = sub.add_parser("rejudge", help="re-judge saved runs from their own channels (the run block), in place")
     rj.add_argument("files", type=Path, nargs="+")
@@ -487,7 +561,18 @@ def main(argv: list[str] | None = None) -> int:
             print(path.name, row["answer"]["status"])
         return 0
     start = json.loads(a.start_state.read_text()) if a.start_state else None
-    r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s, home_via=a.home_via, start_state=start)
+    try:
+        r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s, home_via=a.home_via,
+                start_state=start, current_input=a.current_input, drop_current_channel=a.drop_current_channel)
+    except MissingCurrentChannel as refusal:
+        row = {"gate": "S9", "fault": a.fault, "seed": a.seed, "current_input": a.current_input,
+               "answer": {"status": "refused", "refusal": "MissingCurrentChannel", "reason": str(refusal),
+                          "measurements": []}}
+        if a.out:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(json.dumps(row, default=str) + "\n")
+        print(json.dumps(row))
+        return 3
     answer = judge(r)
     row = {"gate": "S9", "fault": a.fault, "seed": a.seed, "answer": answer, "run": _plain(r)}
     if a.out:

@@ -72,3 +72,29 @@ def test_scorer_voids_non_finite_truth_and_fails_a_whole_turn():
 
 def test_s9_lists_winding_bound_coverage_as_unjudged():
     assert "winding_bound_coverage" in s9.judge(_run())["evidence"]["unjudged"]
+
+
+# ---- the current channel (docs/evidence/servo-s9-q-current-2026-12-11/PROTOCOL.md) ----------------------------------
+KEPT_UNJUDGED = {"friction_wear", "sub_turn_drift", "thermal_mechanical", "current_channel_proxy"}
+
+
+@pytest.mark.parametrize("current_input", [None, "proxy", "q_a"])
+def test_current_channel_stays_unjudged_and_never_claims_an_adc(current_input):
+    r = _run()
+    if current_input:
+        r["current_input"] = current_input
+    ans = s9.judge(r)
+    unjudged = ans["evidence"]["unjudged"]
+    assert ans["status"] == "partial"
+    assert KEPT_UNJUDGED <= set(unjudged)
+    text = unjudged["current_channel_proxy"]
+    assert "no real ADC or fault validation" in text and "controller-state" in text.replace(" state", "-state")
+    assert ans["evidence"]["current_input"] == (current_input or "proxy")
+
+
+def test_q_a_answer_names_the_twin_source():
+    r = _run()
+    r["current_input"], r["current_source"] = "q_a", "twin_firmware_q_a (controller state, ideal current loop; not ADC)"
+    ev = s9.judge(r)["evidence"]
+    assert ev["current_source"].endswith("not ADC)")
+    assert "NOT a measured ADC" in ev["current_channel"]
