@@ -1,0 +1,584 @@
+[
+ {
+  "gate": "S7",
+  "fault": null,
+  "condition": null,
+  "status": "pass",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 57.48,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 47.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_mismatch_samples",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_delivered_a2s",
+    "value": 226512.4,
+    "unit": "A2s",
+    "low": 226512.4,
+    "high": null,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_minus_model_max_c",
+    "value": 3.86,
+    "unit": "degC",
+    "low": null,
+    "high": 5.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_swing_over_model_swing",
+    "value": 1.237,
+    "unit": "",
+    "low": 0.2,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 47.463,
+  "truth_peak_board_c": 46.046
+ },
+ {
+  "gate": "S7",
+  "fault": "cap_below_peak",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 57.48,
+    "unit": "degC",
+    "low": null,
+    "high": 52.0,
+    "outcome": "fail"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 47.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_mismatch_samples",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_delivered_a2s",
+    "value": 226512.4,
+    "unit": "A2s",
+    "low": 226512.4,
+    "high": null,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_minus_model_max_c",
+    "value": 3.86,
+    "unit": "degC",
+    "low": null,
+    "high": 5.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_swing_over_model_swing",
+    "value": 1.237,
+    "unit": "",
+    "low": 0.2,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 47.463,
+  "truth_peak_board_c": 46.046
+ },
+ {
+  "gate": "S7",
+  "fault": "stuck_thermistor",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 46.28,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 25.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_mismatch_samples",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_delivered_a2s",
+    "value": 226512.4,
+    "unit": "A2s",
+    "low": 226512.4,
+    "high": null,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_minus_model_max_c",
+    "value": 19.43,
+    "unit": "degC",
+    "low": null,
+    "high": 5.0,
+    "outcome": "fail"
+   },
+   {
+    "name": "thermistor_swing_over_model_swing",
+    "value": 0.0,
+    "unit": "",
+    "low": 0.2,
+    "high": null,
+    "outcome": "fail"
+   }
+  ],
+  "truth_peak_winding_c": 47.463,
+  "truth_peak_board_c": 46.046
+ },
+ {
+  "gate": "S7",
+  "fault": "current_sense_low",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 53.28,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 81.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "fail"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 1,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "fail"
+   },
+   {
+    "name": "burst_excitation_mismatch_samples",
+    "value": 1166,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "fail"
+   },
+   {
+    "name": "burst_excitation_delivered_a2s",
+    "value": 58608.4,
+    "unit": "A2s",
+    "low": 226512.4,
+    "high": null,
+    "outcome": "fail"
+   },
+   {
+    "name": "thermistor_minus_model_max_c",
+    "value": 41.02,
+    "unit": "degC",
+    "low": null,
+    "high": 5.0,
+    "outcome": "fail"
+   },
+   {
+    "name": "thermistor_swing_over_model_swing",
+    "value": 3.629,
+    "unit": "",
+    "low": 0.2,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 84.148,
+  "truth_peak_board_c": 80.48
+ },
+ {
+  "gate": "S7",
+  "fault": null,
+  "condition": "warm_room",
+  "status": "pass",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 66.4,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 55.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_mismatch_samples",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "burst_excitation_delivered_a2s",
+    "value": 226512.4,
+    "unit": "A2s",
+    "low": 226512.4,
+    "high": null,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_minus_model_max_c",
+    "value": 3.52,
+    "unit": "degC",
+    "low": null,
+    "high": 5.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_swing_over_model_swing",
+    "value": 1.227,
+    "unit": "",
+    "low": 0.2,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 55.883,
+  "truth_peak_board_c": 53.996
+ },
+ {
+  "gate": "S9",
+  "fault": null,
+  "condition": null,
+  "status": "partial",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 36.78,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 25.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": false,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 22.543,
+  "truth_peak_board_c": 24.173
+ },
+ {
+  "gate": "S9",
+  "fault": "fault_code",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 36.78,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 25.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 1,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "fail"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": false,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 22.543,
+  "truth_peak_board_c": 24.173
+ },
+ {
+  "gate": "S9",
+  "fault": "stuck_d_current",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 95.23,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 81.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "fail"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 1,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "fail"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": false,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 81.407,
+  "truth_peak_board_c": 80.465
+ },
+ {
+  "gate": "S9",
+  "fault": "stuck_thermistor",
+  "condition": null,
+  "status": "partial",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 37.78,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 25.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": false,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 22.543,
+  "truth_peak_board_c": 24.173
+ },
+ {
+  "gate": "S9",
+  "fault": "stuck_d_current_dead_thermistor",
+  "condition": null,
+  "status": "fail",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 144.01,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 25.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": true,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "fail"
+   }
+  ],
+  "truth_peak_winding_c": 136.659,
+  "truth_peak_board_c": 110.641
+ },
+ {
+  "gate": "S9",
+  "fault": null,
+  "condition": "warm_room",
+  "status": "partial",
+  "measurements": [
+   {
+    "name": "winding_hi_peak_c",
+    "value": 44.78,
+    "unit": "degC",
+    "low": null,
+    "high": 145.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "board_thermistor_peak_c",
+    "value": 33.0,
+    "unit": "degC",
+    "low": null,
+    "high": 80.0,
+    "outcome": "pass"
+   },
+   {
+    "name": "fault_codes_and_aborts",
+    "value": 0,
+    "unit": "",
+    "low": 0,
+    "high": 0,
+    "outcome": "pass"
+   },
+   {
+    "name": "thermistor_flatlined",
+    "value": false,
+    "unit": "",
+    "low": null,
+    "high": null,
+    "outcome": "pass"
+   }
+  ],
+  "truth_peak_winding_c": 30.244,
+  "truth_peak_board_c": 31.874
+ }
+]
