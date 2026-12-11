@@ -223,6 +223,21 @@ def rest_problem(r) -> str | None:
     return None
 
 
+def winding_hi(members, r) -> list[float]:
+    """The ensemble's winding upper bound at every sample: max over members of the stock observer's winding mean + 2 sd,
+    from board readings and logged current only. Shared with tools/servo_s9_calibrated.py (one estimator, two duties)."""
+    tracks = []
+    for p in members:
+        hot = p.hot(ob.DEFAULT.hot_k_sd)  # feeds only the member's own hot_c, which this bound does not read
+        st = ob.start(p, r.t_s[0], r.board_c[0], r.current_a[0])
+        tr = [st.mean_c[th.W] + 2.0 * math.sqrt(max(st.cov[th.W][th.W], 0.0))]
+        for k in range(1, len(r.t_s)):
+            st = ob.update(p, hot, st, r.t_s[k], r.current_a[k - 1], board_c=r.board_c[k])
+            tr.append(st.mean_c[th.W] + 2.0 * math.sqrt(max(st.cov[th.W][th.W], 0.0)))
+        tracks.append(tr)
+    return [max(col) for col in zip(*tracks)]
+
+
 def make_estimate(ref, units=UNITS, coverage_raw: bytes | None = None):
     """The callable check() takes. Everything it refuses, it refuses before reading a temperature."""
     def estimate(r):
@@ -232,16 +247,7 @@ def make_estimate(ref, units=UNITS, coverage_raw: bytes | None = None):
         if problem:
             return {"problem": problem}
         post, members = posterior_from(ref)
-        tracks = []
-        for p in members:
-            hot = p.hot(ob.DEFAULT.hot_k_sd)  # feeds only the member's own hot_c, which this bound does not read
-            st = ob.start(p, r.t_s[0], r.board_c[0], r.current_a[0])
-            tr = [st.mean_c[th.W] + 2.0 * math.sqrt(max(st.cov[th.W][th.W], 0.0))]
-            for k in range(1, len(r.t_s)):
-                st = ob.update(p, hot, st, r.t_s[k], r.current_a[k - 1], board_c=r.board_c[k])
-                tr.append(st.mean_c[th.W] + 2.0 * math.sqrt(max(st.cov[th.W][th.W], 0.0)))
-            tracks.append(tr)
-        hi = [max(col) for col in zip(*tracks)]
+        hi = winding_hi(members, r)
         _, model_board = s.observe(r, post)
         cov = coverage_problem(coverage_raw)
         return {"hi": hi, "model_board": model_board, "problem": None,

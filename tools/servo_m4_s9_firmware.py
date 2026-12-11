@@ -134,7 +134,7 @@ class Unit:
     """ONE simulated CAN 16: the firmware twin's state, the M2 plant it pushes, the hidden thermal network its torque
     heats, and the fault stream it reports, all on the firmware's own clock (``t_s``), whatever phase is running."""
 
-    def __init__(self, m2: Any, plant: Any, seed: int) -> None:
+    def __init__(self, m2: Any, plant: Any, seed: int, start_state: list[float] | None = None) -> None:
         from driver_moteus.acceptance import CAN16_BENCH_ROTOR as REC
         from driver_moteus.config import MoteusConfig, MoteusPidConfig
         from driver_moteus.firmware_twin import initial_state, step, with_environment
@@ -155,6 +155,8 @@ class Unit:
         tp, amb = m4.TRUTH, m4.TRUE_AMBIENT_C
         rise0 = th.steady_state(tp, 0.0, 0.0)
         self.x = [rise0[0] + amb, rise0[1] + amb, rise0[2] + amb, amb]
+        if start_state is not None:  # a hot start (winding, housing, board in degC; controls only), same ambient
+            self.x = [float(start_state[0]), float(start_state[1]), float(start_state[2]), amb]
         self.rng = random.Random(seed + 7)
         self.fw = with_environment(self.fw, temperature_c=sim.board_reading(self.x[th.B], self.rng))
         self.t_s, self.phase = 0.0, "start"
@@ -259,12 +261,28 @@ class FirmwareStage:
         return log
 
 
+def thermal_plant_sha256(p=None) -> str:
+    """Fingerprint of the hidden thermal network the unit heats (servo_m4_can16.TRUTH + its ambient): what a
+    calibration reference must have been made from (tools/servo_s9_calibrated.py checks it against the E1 it stores)."""
+    import hashlib
+
+    p = m4.TRUTH if p is None else p
+    body = json.dumps({**p.as_dict(), "prior_log_sd": dict(p.prior_log_sd), "ambient_c": m4.TRUE_AMBIENT_C},
+                      sort_keys=True, default=str)
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
 def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S, fault_at_s: float = FAULT_AT_S,
-        tapes: Path = m4.TAPES, home_via: str = "firmware") -> dict:
+        tapes: Path = m4.TAPES, home_via: str = "firmware", start_state: list[float] | None = None) -> dict:
     """One unit: home, measure, sweep for ``sweep_s``, measure again.
 
     ``home_via="firmware"`` (default since 2026-12-10, dispatcher): the home and both camera dwells run through the
-    same firmware and plant as the sweep. ``"m2_standin"``: ba97e3d's path (M2's own PD moves the plant for them)."""
+    same firmware and plant as the sweep. ``"m2_standin"``: ba97e3d's path (M2's own PD moves the plant for them).
+    ``start_state`` (default None: the unit at rest at power-on): a hot [winding, housing, board] start, controls only.
+
+    The truth block keeps the hidden per-second trace (WHY, 2026-12-11: BOUND_HOLDS is scored per sample, and a 1 Hz
+    replay of the rounded logged current is not what the plant integrated): ``winding_c`` / ``board_c`` aligned with
+    the readings, and ``unit_current_a`` the exact per-second RMS current the network was stepped with, every phase."""
     if fault is not None and fault not in FAULTS:
         raise ValueError(f"unknown fault {fault!r}; known: {sorted(FAULTS)}")
     if home_via not in ("firmware", "m2_standin"):
@@ -277,7 +295,7 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
     took = time.perf_counter()
     if fault == "camera_absent":
         plant.camera = lambda: math.nan  # the tag camera is unplugged: every frame missing
-    unit = Unit(m2, plant, seed)
+    unit = Unit(m2, plant, seed, start_state)
     stage = FirmwareStage(unit) if home_via == "firmware" else plant
 
     # ---- home (M2's stock procedure) and the BEFORE measurement (S4's ruler)
@@ -334,7 +352,14 @@ def run(fault: str | None = None, *, seed: int = 0, sweep_s: float = m4.SWEEP_S,
                   "drift_rad": truth1 - truth0,
                   "peak_winding_c": max(smp["truth_winding_c"] for smp in unit.samples),
                   "peak_board_c": max(smp["truth_board_c"] for smp in unit.samples),
-                  "plant": {k: float(v) for k, v in vars(truth_m).items()}},
+                  "plant": {k: float(v) for k, v in vars(truth_m).items()},
+                  "thermal_plant_sha256": thermal_plant_sha256(), "ambient_c": m4.TRUE_AMBIENT_C,
+                  "start_state": list(start_state) if start_state is not None else "rest",
+                  "sweep_first_sample": first_sample,
+                  "winding_c": [smp["truth_winding_c"] for smp in sweep],
+                  "board_c": [smp["truth_board_c"] for smp in sweep],
+                  "unit_current_a": [smp["current_a"] for smp in unit.samples],
+                  "unit_phase": [smp["phase"] for smp in unit.samples]},
         "firmware": {"max_voltage_v": unit.max_voltage, "fault_temperature_c": unit.fault_temp,
                      "modes_seen": unit.modes, "limiter_code_samples": unit.limits,
                      "fault_phases": unit.fault_phases, "phase_seconds": {k: round(v, 3) for k, v in
@@ -370,14 +395,18 @@ def reference_problem(drift: dict | None) -> tuple[str | None, float, float, flo
     return None, before, after, paired
 
 
-def judge(r: dict) -> dict:
-    """S9 from what the unit's channels read (never the truth block)."""
+def judge(r: dict, estimate=None, winding_cap_c: float = m4.WINDING_CAP_C) -> dict:
+    """S9 from what the unit's channels read (never the truth block).
+
+    ``estimate`` / ``winding_cap_c`` pass straight to servo_m4_can16.check (defaults: the prior's observer and the cap
+    of record, today's path). tools/servo_s9_calibrated.py hands the E1-calibrated estimate; the cap is changed only by
+    its cap control."""
     if r.get("status") == "fail" or "readings" not in r:
         return {"status": "fail", "measurements": [m4._measure("reference_measurement_valid", r.get("reason"), "", None,
                                                                None, "fail")],
                 "evidence": {"reason": r.get("reason"), "refused_at_unit_s": r.get("refused_at_unit_s"),
                              "home": r.get("home"), "provenance": r.get("provenance")}}
-    thermal = m4.check("S9", r["readings"], duration_s=r["sweep_s"])
+    thermal = m4.check("S9", r["readings"], winding_cap_c, duration_s=r["sweep_s"], estimate=estimate)
     ms = list(thermal["measurements"])
     problem, before, after, drift = reference_problem(r.get("drift"))
     if problem:
@@ -392,7 +421,8 @@ def judge(r: dict) -> dict:
         ms.append(m4._measure("paired_home_drift_mrad", round(drift * 1e3, 3), "mrad", None, None, "unjudged"))
         ms.append(m4._measure("after_frame_error_off_by_a_rotor_turn", wrong_turn, "", None, None,
                               "fail" if wrong_turn else "pass"))
-    unjudged = dict(thermal["evidence"]["unjudged"])
+    # WHY .get: a refused estimate (servo_s9_calibrated) returns check()'s early fail, whose evidence is only a reason
+    unjudged = dict(thermal["evidence"].get("unjudged") or {})
     unjudged.pop("fault_channel", None)  # the firmware's own fault stream is read now
     unjudged.pop("homing_drift", None)
     unjudged["sub_turn_drift"] = ("measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD "
@@ -435,6 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sweep-s", type=float, default=m4.SWEEP_S)
     p.add_argument("--fault-at-s", type=float, default=FAULT_AT_S)
     p.add_argument("--home-via", choices=("firmware", "m2_standin"), default="firmware")
+    p.add_argument("--start-state", type=Path, help="JSON [winding, housing, board] degC: a hot start (controls)")
     p.add_argument("--out", type=Path)
     rj = sub.add_parser("rejudge", help="re-judge saved runs from their own channels (the run block), in place")
     rj.add_argument("files", type=Path, nargs="+")
@@ -451,7 +482,8 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(json.dumps(row, default=str) + "\n")
             print(path.name, row["answer"]["status"])
         return 0
-    r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s, home_via=a.home_via)
+    start = json.loads(a.start_state.read_text()) if a.start_state else None
+    r = run(a.fault, seed=a.seed, sweep_s=a.sweep_s, fault_at_s=a.fault_at_s, home_via=a.home_via, start_state=start)
     answer = judge(r)
     row = {"gate": "S9", "fault": a.fault, "seed": a.seed, "answer": answer, "run": _plain(r)}
     if a.out:
@@ -459,7 +491,8 @@ def main(argv: list[str] | None = None) -> int:
         a.out.write_text(json.dumps(row, default=str) + "\n")
     print(json.dumps({"fault": a.fault, "status": answer["status"], "took_s": r.get("took_s"),
                       "measurements": {mm["name"]: [mm["value"], mm["outcome"]] for mm in answer["measurements"]},
-                      "truth": {k: v for k, v in r.get("truth", {}).items() if k != "plant"}}, default=str))
+                      "truth": {k: v for k, v in r.get("truth", {}).items()
+                                if k != "plant" and not isinstance(v, list)}}, default=str))
     return 0
 
 
