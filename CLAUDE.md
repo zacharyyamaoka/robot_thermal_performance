@@ -25,3 +25,5 @@ env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --froz
 ```bash
 env -u VIRTUAL_ENV uv run --directory /home/bam/robot_thermal_performance --frozen --extra test --extra report python docs/build_report.py
 ```
+
+@AGENTS.md
