@@ -158,12 +158,13 @@ def estimate(
     x, cov = s.mean_c, s.cov
     sd = [math.sqrt(max(cov[i][i], 0.0)) for i in range(4)]
     i = s.current_a if current_a is None else abs(current_a)
-    hot_state = [s.hot_c[0], s.hot_c[1], x[th.B] + 2.0 * sd[th.B], x[th.A]]
+    winding_hi_c = max(x[th.W] + 2.0 * sd[th.W], s.hot_c[0])
+    hot_state = [winding_hi_c, s.hot_c[1], x[th.B] + 2.0 * sd[th.B], x[th.A]]
     ttl, which = th.time_to_limit_s(hot, hot_state, i, horizon_s=horizon_s)
     return ThermalEstimate(
         winding_c=x[th.W],
         winding_sd_c=sd[th.W],
-        winding_hi_c=max(x[th.W] + 2.0 * sd[th.W], s.hot_c[0]),
+        winding_hi_c=winding_hi_c,
         housing_c=x[th.H],
         housing_sd_c=sd[th.H],
         board_c=x[th.B],

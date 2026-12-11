@@ -291,6 +291,16 @@ def test_the_observer_follows_the_measured_board_and_gives_protection_a_winding_
     assert pushed.limit == "winding" and 0.0 < pushed.time_to_limit_s < 3600.0
 
 
+def test_forecast_starts_at_the_reported_winding_upper_bound():
+    hot = DRIVE.hot()
+    # A startup with an uncertain winding can reach its limit while the board is still cool.
+    config = dataclasses.replace(observer.DEFAULT, initial_sd_c=(40.0, 2.0, 1.0, 1.0))
+    state = observer.start(DRIVE, 0.0, board_c=25.2, config=config)
+    estimate = observer.estimate(DRIVE, hot, state)
+    assert state.hot_c[0] < DRIVE.winding_limit_c <= estimate.winding_hi_c
+    assert (estimate.time_to_limit_s, estimate.limit) == (0.0, "winding")
+
+
 def test_a_measured_winding_temperature_pulls_the_estimate_and_its_bound_to_the_measurement():
     hot = DRIVE.hot()
     real = dataclasses.replace(DRIVE, copper_alpha_per_k=0.00393)  # DRIVE's α = 0 carries no temperature in R
