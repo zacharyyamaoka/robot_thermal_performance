@@ -1,0 +1,1 @@
+{"gate": "S9", "fault": null, "seed": 0, "current_input": "q_a", "answer": {"status": "refused", "refusal": "MissingCurrentChannel", "reason": "t=0.000 s (home): the reply carries no q_current_a; S9 refuses rather than fall back to the torque proxy", "measurements": []}}

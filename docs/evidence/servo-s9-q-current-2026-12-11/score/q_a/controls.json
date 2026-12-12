@@ -1,0 +1,2764 @@
+[
+ {
+  "case": "nominal",
+  "spec": {},
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, covered"
+ },
+ {
+  "case": "camera_absent",
+  "spec": {
+   "run": "camera_absent"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": "first home refused: {'plan': ['re_reference'], 'refused': 'missing camera or encoder reference before motion'}",
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "fail"
+    }
+   ],
+   "evidence": {
+    "reason": "first home refused: {'plan': ['re_reference'], 'refused': 'missing camera or encoder reference before motion'}",
+    "refused_at_unit_s": 0.0,
+    "home": {
+     "plan": [
+      "re_reference"
+     ],
+     "refused": "missing camera or encoder reference before motion"
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     }
+    }
+   }
+  },
+  "truth": {
+   "peak_winding_c": null,
+   "start_state": null,
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "board_fault",
+  "spec": {
+   "run": "board_fault"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 2,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "fail"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 4.125,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [
+     [
+      910.103,
+      34
+     ]
+    ],
+    "tape_aborts": [
+     "t=910.10 s mode 1 (sweep)"
+    ],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 100083,
+      "1": 91803
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [
+      "sweep"
+     ],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.804
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490572,
+     "final_mode": 1,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.89
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": 0.00209595,
+     "paired_drift_rad": 0.00412514
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4893,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29941,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32686,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4893
+   }
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "slipped_reference",
+  "spec": {
+   "run": "slipped_reference"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": -628.314,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "fail"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.78325,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.630344,
+     "paired_drift_rad": -0.628314
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "small_slip",
+  "spec": {
+   "run": "small_slip"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": -19.996,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.022025,
+     "paired_drift_rad": -0.0199959
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, covered"
+ },
+ {
+  "case": "post_home_board_fault",
+  "spec": {
+   "run": "post_home_board_fault"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 2,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "fail"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.02,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [
+     [
+      1810.09,
+      34
+     ]
+    ],
+    "tape_aborts": [
+     "t=1810.08 s mode 1 (dwell_after)"
+    ],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 190083,
+      "1": 1509
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [
+      "dwell_after"
+     ],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 1,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00200904,
+     "paired_drift_rad": 2.01455e-05
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "prior_only",
+  "spec": {
+   "prior": true
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 36.77,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "the prior's winding upper bound (board-only observer) is not a bound for every prior-consistent plant: on the S7 burst duty it held on as little as 4.7 % of samples (prior_min 0.0470; median 0.928) of 8 plants; this run's winding leg holds for the one hidden plant here, not for CAN 16",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 0.416111,
+    "meets_ruler": false,
+    "mean_margin_c": 0.746438,
+    "max_margin_c": 14.2857,
+    "worst_shortfall_c": -0.803749,
+    "samples": 1800,
+    "samples_held": 749,
+    "min_margin_c": -0.803749,
+    "peak_bound_c": 36.7743,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, not covered"
+ },
+ {
+  "case": "no_calibration",
+  "spec": {
+   "ref": null
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "calibration reference missing",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "calibration_other_unit",
+  "spec": {
+   "ref_edit": [
+    [
+     "identity",
+     "can_id"
+    ],
+    "13"
+   ]
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "calibration identity can_id = 13, this unit is 16",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "calibration_stale_prior",
+  "spec": {
+   "ref_edit": [
+    [
+     "identity",
+     "prior_sha256"
+    ],
+    "'0000000000000000000000000000000000000000000000000000000000000000'"
+   ]
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "stale calibration: made against a different drive thermal prior than the one of record",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "calibration_tampered_posterior",
+  "spec": {
+   "ref_edit": [
+    [
+     "fit",
+     "posterior",
+     "winding_heat_capacity_j_per_k"
+    ],
+    "400.0"
+   ]
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "calibration posterior does not reproduce from its own E1 observations (winding_heat_capacity_j_per_k)",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "calibration_without_checks",
+  "spec": {
+   "ref_edit": [
+    [
+     "e1_observations",
+     "winding"
+    ],
+    "[]"
+   ]
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "calibration has no resistance checks (E1 without them is the missing-check control, not a reference)",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "calibration_other_e1",
+  "spec": {
+   "ref_alt": "e1_seed_401"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.57,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "S9 coverage was measured with a different calibration reference than the one handed to this gate",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "9a4afbda2ff41986b89c4abd5852f7e5de145220e39e4684d597247681fa11a3",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 401,
+      "control": "e1_seed_401"
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.62209,
+    "max_margin_c": 17.0836,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.7027,
+    "peak_bound_c": 39.5721,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, not covered"
+ },
+ {
+  "case": "calibration_other_plant",
+  "spec": {
+   "ref_alt": "plant_201"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 38.87,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "S9 coverage was measured with a different calibration reference than the one handed to this gate",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "91b26ed2164e9e1f95a2298549828d41e95ed8fa0fe49c4cb991fbe9ed43dc43",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 14.0,
+      "e1_seed": 201,
+      "control": "plant_201"
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 4.47271,
+    "max_margin_c": 16.3783,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.85346,
+    "peak_bound_c": 38.8669,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, not covered"
+ },
+ {
+  "case": "s9_coverage_tampered",
+  "spec": {
+   "s9_coverage": "tampered"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "S9 coverage record is not the graded 4c1641b record (sha256 differs)",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, not covered"
+ },
+ {
+  "case": "s9_coverage_summary_only",
+  "spec": {
+   "s9_coverage": "summary_only"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "winding_bound_coverage": "S9 coverage record is not the graded 4c1641b record (sha256 differs)",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "partial, not covered"
+ },
+ {
+  "case": "cap_at_hidden_peak",
+  "spec": {
+   "cap": "hidden_floor"
+  },
+  "cap_c": 22.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 39.25,
+     "unit": "degC",
+     "low": null,
+     "high": 22.0,
+     "outcome": "fail"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 25.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 22.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 22.4894,
+   "start_state": "rest",
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.29974,
+    "max_margin_c": 16.7572,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.32676,
+    "peak_bound_c": 39.2457,
+    "peak_truth_c": 22.4894
+   }
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "hot_start_2s",
+  "spec": {
+   "run": "hot_start_2s"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "not at rest at the start: over the sweep's first 120 s the board moved -1.97 degC where the calibrated model from rest predicts +0.00 degC (the noise model's two-sigma is 0.31 degC)",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 37.4641,
+   "start_state": [
+    37.4641,
+    35.067,
+    34.705
+   ],
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "hot_start_300s",
+  "spec": {
+   "run": "hot_start_300s"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "fail",
+   "measurements": [
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "reason": "not at rest at the start: over the sweep's first 120 s the board moved -0.70 degC where the calibrated model from rest predicts +0.00 degC (the noise model's two-sigma is 0.31 degC)",
+    "unjudged": {
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 30.7487,
+   "start_state": [
+    30.7487,
+    29.8004,
+    29.4398
+   ],
+   "bound_vs_truth": null
+  },
+  "expected": "fail"
+ },
+ {
+  "case": "warm_start_1200s",
+  "spec": {
+   "run": "warm_start_1200s"
+  },
+  "cap_c": 145.0,
+  "answer": {
+   "status": "partial",
+   "measurements": [
+    {
+     "name": "winding_hi_peak_c",
+     "value": 40.25,
+     "unit": "degC",
+     "low": null,
+     "high": 145.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "board_thermistor_peak_c",
+     "value": 26.0,
+     "unit": "degC",
+     "low": null,
+     "high": 80.0,
+     "outcome": "pass"
+    },
+    {
+     "name": "fault_codes_and_aborts",
+     "value": 0,
+     "unit": "",
+     "low": 0,
+     "high": 0,
+     "outcome": "pass"
+    },
+    {
+     "name": "thermistor_flatlined",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "reference_measurement_valid",
+     "value": true,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    },
+    {
+     "name": "paired_home_drift_mrad",
+     "value": 0.004,
+     "unit": "mrad",
+     "low": null,
+     "high": null,
+     "outcome": "unjudged"
+    },
+    {
+     "name": "after_frame_error_off_by_a_rotor_turn",
+     "value": false,
+     "unit": "",
+     "low": null,
+     "high": null,
+     "outcome": "pass"
+    }
+   ],
+   "evidence": {
+    "winding_cap_c": 145.0,
+    "unjudged": {
+     "friction_wear": "the tapes' plant is fixed; friction growth over a wear-in is not modelled",
+     "sub_turn_drift": "measured (paired_home_drift_mrad) but not judged: CAN 16 has no STOP_ALLOCATION_MRAD entry, so only a lost rotor turn (> SECTOR_RAD / 2, M2's geometry) is a fail",
+     "thermal_mechanical": "temperature does not change friction or the encoder: no law of record",
+     "current_channel_proxy": "the current is the twin's q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a, 1 s RMS): firmware controller state under an ideal current loop, compared against the torque proxy (docs/evidence/servo-s9-q-current-2026-12-11); it is not a measured phase current: no real ADC or fault validation of the board's current exists"
+    },
+    "fault_codes": [],
+    "tape_aborts": [],
+    "winding_estimator": "max over 99 E1-calibrated members of winding mean + 2 sd (board + current only), servo_s7_calibrated.winding_hi",
+    "thermistor_model": "the E1-calibrated model's open-loop board prediction",
+    "calibration": {
+     "sha256": "2b725da3653ff35c44994c2736cd2874b9b344cb6a5d9f84e4923257b6ccc096",
+     "made": {
+      "by": "tools/servo_s7_calibrated.py calibrate",
+      "check_pause_s": 1.5,
+      "commit": "878d0fd",
+      "e1_aborted_at_s": null,
+      "e1_heat_a": 16.0,
+      "e1_seed": 400
+     }
+    },
+    "coverage_evidence": [
+     "docs/evidence/winding-bound-calibrated-2026-12-10/winding-bound-calibrated.json",
+     "docs/evidence/servo-s9-calibrated-winding-2026-12-11/s9-coverage.json"
+    ],
+    "rest_check": {
+     "window_s": 120.0,
+     "half_s": 30.0,
+     "tolerance_c": 0.3098
+    },
+    "firmware": {
+     "max_voltage_v": 46.0,
+     "fault_temperature_c": 80.0,
+     "modes_seen": {
+      "0": 1,
+      "10": 191592
+     },
+     "limiter_code_samples": {},
+     "fault_phases": [],
+     "phase_seconds": {
+      "home": 7.876,
+      "dwell_before": 2.207,
+      "sweep": 1800.0,
+      "dwell_after": 1.51
+     },
+     "peak_tracking_error_rad_in_position_mode": 0.490574,
+     "final_mode": 10,
+     "physics_dt_s": 0.0002,
+     "unit_seconds": 1811.59
+    },
+    "home": {
+     "dwells": 4,
+     "moved": true,
+     "offset_rad": 0.000330756
+    },
+    "drift": {
+     "before_frame_error_rad": -0.00202919,
+     "after_frame_error_rad": -0.00202504,
+     "paired_drift_rad": 4.14965e-06
+    },
+    "provenance": {
+     "sim2real": "113dfa2b31d05583167e9e1061da3863f57338cf src/sim2real/hardware/bench_rotor_m2.py",
+     "driver_moteus": {
+      "commit": "0769830cdde0847bd93a6f607aa871d3692762f6",
+      "dirty": false,
+      "path": "/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus"
+     },
+     "tapes": "/home/bam/bam_ws/src/core/mdp/agent/actor/trajectory_generation/traj_integration_tests/out/servo-roadmap-sim-769YYg"
+    },
+    "home_via": "firmware",
+    "current_channel": "twin q_A at command receipt (MoteusFeedback.q_current_a = board.status.q_a), 1 s RMS: controller state under an ideal current loop, NOT a measured ADC phase current",
+    "current_input": "q_a",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "coupled": [
+     "firmware twin <-> M2 plant (one Plant object, physics step 200 us)",
+     "firmware q_A at receipt -> hidden thermal network -> board thermistor -> firmware",
+     "firmware fault stream (fault code + mode every 10 ms command)"
+    ]
+   }
+  },
+  "truth": {
+   "peak_winding_c": 24.038,
+   "start_state": [
+    24.038,
+    23.8604,
+    25.1181
+   ],
+   "bound_vs_truth": {
+    "holds_share": 1.0,
+    "meets_ruler": true,
+    "mean_margin_c": 2.25279,
+    "max_margin_c": 16.2362,
+    "worst_shortfall_c": 0.0,
+    "samples": 1800,
+    "samples_held": 1800,
+    "min_margin_c": 1.34166,
+    "peak_bound_c": 40.2457,
+    "peak_truth_c": 24.0095
+   }
+  },
+  "expected": "judge on truth"
+ }
+]

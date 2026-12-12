@@ -1,0 +1,1233 @@
+{
+ "reproduction": {
+  "nominal": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "521.8 vs 811.5"
+    ]
+   ]
+  },
+  "board_fault": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "457.1 vs 750.0"
+    ]
+   ]
+  },
+  "slipped_reference": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "509.8 vs 810.9"
+    ]
+   ]
+  },
+  "small_slip": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs 'ca6875a52a2ad4407199ab0c26005b889a48674d'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs 'ca6875a52a2ad4407199ab0c26005b889a48674d'"
+    ],
+    [
+     ".run.took_s",
+     "516.0 vs 732.4"
+    ]
+   ]
+  },
+  "post_home_board_fault": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs 'ca6875a52a2ad4407199ab0c26005b889a48674d'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs 'ca6875a52a2ad4407199ab0c26005b889a48674d'"
+    ],
+    [
+     ".run.took_s",
+     "484.5 vs 730.3"
+    ]
+   ]
+  },
+  "camera_absent": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "only in new"
+    ]
+   ]
+  },
+  "hot_start_2s": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "477.4 vs 866.7"
+    ]
+   ]
+  },
+  "hot_start_300s": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "469.7 vs 878.0"
+    ]
+   ]
+  },
+  "warm_start_1200s": {
+   "identical": false,
+   "differences": [
+    [
+     ".answer.evidence.current_channel",
+     "\"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\" vs \"torque-derived PROXY: |firmware torque_nm| / pessimistic output kt 0.7265 N.m/A, 1 s RMS; not the board's q_A (the twin's MoteusFeedback carries no current field; driver-moteus-ca measured q_A RMS 0.05222 A vs this proxy 0.05252 A on one stock tape)\""
+    ],
+    [
+     ".answer.evidence.current_input",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.current_source",
+     "only in new"
+    ],
+    [
+     ".answer.evidence.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".answer.evidence.unjudged.current_channel_proxy",
+     "only in new"
+    ],
+    [
+     ".run.current_input",
+     "only in new"
+    ],
+    [
+     ".run.current_source",
+     "only in new"
+    ],
+    [
+     ".run.provenance.driver_moteus",
+     "{'commit': '0769830cdde0847bd93a6f607aa871d3692762f6', 'dirty': False, 'path': '/home/bam/driver_moteus/.claude/worktrees/q-current-feedback/src/driver_moteus'} vs '53888b55235eb52cb3d7c3414d6e182ab9b8ece3'"
+    ],
+    [
+     ".run.took_s",
+     "468.3 vs 882.6"
+    ]
+   ]
+  }
+ },
+ "runs": [
+  {
+   "case": "nominal",
+   "proxy": {
+    "status": "partial",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455790155681392,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   },
+   "q_a": {
+    "status": "partial",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07403922752163207,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32676
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   }
+  },
+  {
+   "case": "board_fault",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.05261564043820261,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32685
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.05224962453347286,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4893,
+    "min_margin_c": 1.32686
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32685
+   }
+  },
+  {
+   "case": "slipped_reference",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07458961641840267,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07407069034862726,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32676
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   }
+  },
+  {
+   "case": "small_slip",
+   "proxy": {
+    "status": "partial",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455847073047212,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   },
+   "q_a": {
+    "status": "partial",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.0740397880174347,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32676
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   }
+  },
+  {
+   "case": "post_home_board_fault",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455790155681392,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07403922752163207,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4894,
+    "min_margin_c": 1.32676
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 39.2457,
+    "hidden_peak_c": 22.4895,
+    "min_margin_c": 1.32675
+   }
+  },
+  {
+   "case": "camera_absent",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": null,
+    "peak_1s_rms_a": null,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": null,
+    "peak_1s_rms_a": null,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   }
+  },
+  {
+   "case": "hot_start_2s",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455790155681392,
+    "peak_1s_rms_a": 0.13516,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07403922752163207,
+    "peak_1s_rms_a": 0.13424,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   }
+  },
+  {
+   "case": "hot_start_300s",
+   "proxy": {
+    "status": "fail",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455790155681392,
+    "peak_1s_rms_a": 0.13516,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "q_a": {
+    "status": "fail",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07403922752163207,
+    "peak_1s_rms_a": 0.13424,
+    "samples": null,
+    "samples_held": null,
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": null,
+    "hidden_peak_c": null,
+    "min_margin_c": null
+   }
+  },
+  {
+   "case": "warm_start_1200s",
+   "proxy": {
+    "status": "partial",
+    "current_source": "torque_proxy (|firmware torque_nm| / pessimistic output kt; not a current reading)",
+    "sweep_rms_a": 0.07455790155681392,
+    "peak_1s_rms_a": 0.13516,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 40.2457,
+    "hidden_peak_c": 24.0095,
+    "min_margin_c": 1.34165
+   },
+   "q_a": {
+    "status": "partial",
+    "current_source": "twin_firmware_q_a (controller state, ideal current loop; not ADC)",
+    "sweep_rms_a": 0.07403922752163207,
+    "peak_1s_rms_a": 0.13424,
+    "samples": 1800,
+    "samples_held": 1800,
+    "peak_bound_c": 40.2457,
+    "hidden_peak_c": 24.0095,
+    "min_margin_c": 1.34166
+   },
+   "committed_proxy_25af9c7": {
+    "peak_bound_c": 40.2457,
+    "hidden_peak_c": 24.0095,
+    "min_margin_c": 1.34165
+   }
+  }
+ ],
+ "controls": {
+  "proxy": {
+   "ruler": {
+    "BOUND_HOLDS": 0.99,
+    "cap_c": 145.0
+   },
+   "tally": {
+    "correct": 20
+   },
+   "false_passes": 0,
+   "false_covers": 0,
+   "wrong": 0
+  },
+  "q_a": {
+   "ruler": {
+    "BOUND_HOLDS": 0.99,
+    "cap_c": 145.0
+   },
+   "tally": {
+    "correct": 20
+   },
+   "false_passes": 0,
+   "false_covers": 0,
+   "wrong": 0
+  }
+ },
+ "coverage": {
+  "proxy": {
+   "verdict": "PASS",
+   "same_unit": {
+    "e1_observations_equal": true,
+    "e1_seed": 400,
+    "readings_reproduce": true,
+    "readings_reproduce_per_run": {
+     "board_fault": true,
+     "nominal": true,
+     "post_home_board_fault": true,
+     "slipped_reference": true,
+     "small_slip": true
+    },
+    "runs_heat_this_plant": true,
+    "thermal_plant_sha256": "f9c4950b122c641a8e4a7e0ede9cf5f64b1774dadce759402df0853ef4e9d8b5"
+   },
+   "calibrated": {
+    "median_mean_margin_c": 4.00855,
+    "min_holds_share": 1.0,
+    "misses": [],
+    "runs": 21,
+    "runs_meeting_ruler": 21,
+    "samples": 37800,
+    "samples_held": 37800,
+    "unit_nominal_peak_bound_c": 39.2457,
+    "unit_nominal_peak_truth_c": 22.4895,
+    "worst_max_margin_c": 21.4734,
+    "worst_min_margin_c": 0.986387
+   },
+   "per_run": {
+    "nominal": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29973,
+     "meets_ruler": true,
+     "min_margin_c": 1.32675,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4895,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "board_fault": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.2994,
+     "meets_ruler": true,
+     "min_margin_c": 1.32685,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4894,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "slipped_reference": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29973,
+     "meets_ruler": true,
+     "min_margin_c": 1.32675,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4895,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "small_slip": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29973,
+     "meets_ruler": true,
+     "min_margin_c": 1.32675,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4895,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "post_home_board_fault": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29973,
+     "meets_ruler": true,
+     "min_margin_c": 1.32675,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4895,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "200": {
+     "holds_share": 1.0,
+     "max_margin_c": 21.4734,
+     "mean_margin_c": 8.27889,
+     "meets_ruler": true,
+     "min_margin_c": 6.10052,
+     "peak_bound_c": 41.3513,
+     "peak_truth_c": 19.879,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "201": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.7228,
+     "mean_margin_c": 5.67972,
+     "meets_ruler": true,
+     "min_margin_c": 3.08871,
+     "peak_bound_c": 38.8669,
+     "peak_truth_c": 21.1449,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "202": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.3777,
+     "mean_margin_c": 3.69699,
+     "meets_ruler": true,
+     "min_margin_c": 1.35952,
+     "peak_bound_c": 41.9404,
+     "peak_truth_c": 25.5634,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "203": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.4501,
+     "mean_margin_c": 5.44817,
+     "meets_ruler": true,
+     "min_margin_c": 2.61956,
+     "peak_bound_c": 44.8815,
+     "peak_truth_c": 26.4321,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "204": {
+     "holds_share": 1.0,
+     "max_margin_c": 19.2057,
+     "mean_margin_c": 6.35135,
+     "meets_ruler": true,
+     "min_margin_c": 4.0609,
+     "peak_bound_c": 38.2745,
+     "peak_truth_c": 19.0695,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "205": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.4915,
+     "mean_margin_c": 3.07795,
+     "meets_ruler": true,
+     "min_margin_c": 2.24683,
+     "peak_bound_c": 38.8598,
+     "peak_truth_c": 21.369,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "206": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.1143,
+     "mean_margin_c": 5.27729,
+     "meets_ruler": true,
+     "min_margin_c": 2.63488,
+     "peak_bound_c": 40.5615,
+     "peak_truth_c": 22.4479,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "207": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.8814,
+     "mean_margin_c": 3.40079,
+     "meets_ruler": true,
+     "min_margin_c": 2.41564,
+     "peak_bound_c": 41.7491,
+     "peak_truth_c": 24.8688,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "208": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.411,
+     "mean_margin_c": 4.00855,
+     "meets_ruler": true,
+     "min_margin_c": 2.58643,
+     "peak_bound_c": 44.1069,
+     "peak_truth_c": 26.6967,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "209": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.0165,
+     "mean_margin_c": 7.21402,
+     "meets_ruler": true,
+     "min_margin_c": 4.97094,
+     "peak_bound_c": 38.0953,
+     "peak_truth_c": 21.0796,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "210": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.8825,
+     "mean_margin_c": 4.06937,
+     "meets_ruler": true,
+     "min_margin_c": 1.44421,
+     "peak_bound_c": 40.9245,
+     "peak_truth_c": 24.0427,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "211": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.6276,
+     "mean_margin_c": 5.14035,
+     "meets_ruler": true,
+     "min_margin_c": 2.28132,
+     "peak_bound_c": 42.6076,
+     "peak_truth_c": 24.981,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "212": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.4567,
+     "mean_margin_c": 4.06652,
+     "meets_ruler": true,
+     "min_margin_c": 2.62431,
+     "peak_bound_c": 40.1694,
+     "peak_truth_c": 21.7133,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "213": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.3156,
+     "mean_margin_c": 3.6209,
+     "meets_ruler": true,
+     "min_margin_c": 2.47787,
+     "peak_bound_c": 45.7663,
+     "peak_truth_c": 27.4514,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "214": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.9326,
+     "mean_margin_c": 2.0786,
+     "meets_ruler": true,
+     "min_margin_c": 0.986387,
+     "peak_bound_c": 39.0874,
+     "peak_truth_c": 22.1556,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "215": {
+     "holds_share": 1.0,
+     "max_margin_c": 20.1303,
+     "mean_margin_c": 6.23077,
+     "meets_ruler": true,
+     "min_margin_c": 4.79862,
+     "peak_bound_c": 44.8838,
+     "peak_truth_c": 24.7543,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    }
+   }
+  },
+  "q_a": {
+   "verdict": "FAIL",
+   "same_unit": {
+    "e1_observations_equal": true,
+    "e1_seed": 400,
+    "readings_reproduce": false,
+    "readings_reproduce_per_run": {
+     "board_fault": false,
+     "nominal": false,
+     "post_home_board_fault": false,
+     "slipped_reference": false,
+     "small_slip": false
+    },
+    "runs_heat_this_plant": true,
+    "thermal_plant_sha256": "f9c4950b122c641a8e4a7e0ede9cf5f64b1774dadce759402df0853ef4e9d8b5"
+   },
+   "calibrated": {
+    "median_mean_margin_c": 4.00855,
+    "min_holds_share": 1.0,
+    "misses": [],
+    "runs": 21,
+    "runs_meeting_ruler": 21,
+    "samples": 37800,
+    "samples_held": 37800,
+    "unit_nominal_peak_bound_c": 39.2457,
+    "unit_nominal_peak_truth_c": 22.4894,
+    "worst_max_margin_c": 21.4734,
+    "worst_min_margin_c": 0.986425
+   },
+   "per_run": {
+    "nominal": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29974,
+     "meets_ruler": true,
+     "min_margin_c": 1.32676,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4894,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "board_fault": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29941,
+     "meets_ruler": true,
+     "min_margin_c": 1.32686,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4893,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "slipped_reference": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29974,
+     "meets_ruler": true,
+     "min_margin_c": 1.32676,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4894,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "small_slip": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29974,
+     "meets_ruler": true,
+     "min_margin_c": 1.32676,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4894,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "post_home_board_fault": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.7572,
+     "mean_margin_c": 2.29974,
+     "meets_ruler": true,
+     "min_margin_c": 1.32676,
+     "peak_bound_c": 39.2457,
+     "peak_truth_c": 22.4894,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "200": {
+     "holds_share": 1.0,
+     "max_margin_c": 21.4734,
+     "mean_margin_c": 8.27889,
+     "meets_ruler": true,
+     "min_margin_c": 6.10052,
+     "peak_bound_c": 41.3513,
+     "peak_truth_c": 19.879,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "201": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.7228,
+     "mean_margin_c": 5.67973,
+     "meets_ruler": true,
+     "min_margin_c": 3.08872,
+     "peak_bound_c": 38.8669,
+     "peak_truth_c": 21.1449,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "202": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.3777,
+     "mean_margin_c": 3.69699,
+     "meets_ruler": true,
+     "min_margin_c": 1.35953,
+     "peak_bound_c": 41.9404,
+     "peak_truth_c": 25.5634,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "203": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.4501,
+     "mean_margin_c": 5.44866,
+     "meets_ruler": true,
+     "min_margin_c": 2.61958,
+     "peak_bound_c": 44.8815,
+     "peak_truth_c": 26.4321,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "204": {
+     "holds_share": 1.0,
+     "max_margin_c": 19.2057,
+     "mean_margin_c": 6.35135,
+     "meets_ruler": true,
+     "min_margin_c": 4.0609,
+     "peak_bound_c": 38.2745,
+     "peak_truth_c": 19.0695,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "205": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.4915,
+     "mean_margin_c": 3.07796,
+     "meets_ruler": true,
+     "min_margin_c": 2.24684,
+     "peak_bound_c": 38.8598,
+     "peak_truth_c": 21.3689,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "206": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.1143,
+     "mean_margin_c": 5.2773,
+     "meets_ruler": true,
+     "min_margin_c": 2.63488,
+     "peak_bound_c": 40.5615,
+     "peak_truth_c": 22.4479,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "207": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.8814,
+     "mean_margin_c": 3.4008,
+     "meets_ruler": true,
+     "min_margin_c": 2.41565,
+     "peak_bound_c": 41.7491,
+     "peak_truth_c": 24.8688,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "208": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.411,
+     "mean_margin_c": 4.00855,
+     "meets_ruler": true,
+     "min_margin_c": 2.58643,
+     "peak_bound_c": 44.1069,
+     "peak_truth_c": 26.6967,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "209": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.0165,
+     "mean_margin_c": 7.21403,
+     "meets_ruler": true,
+     "min_margin_c": 4.97095,
+     "peak_bound_c": 38.0953,
+     "peak_truth_c": 21.0796,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "210": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.8825,
+     "mean_margin_c": 4.06937,
+     "meets_ruler": true,
+     "min_margin_c": 1.44422,
+     "peak_bound_c": 40.9245,
+     "peak_truth_c": 24.0427,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "211": {
+     "holds_share": 1.0,
+     "max_margin_c": 17.6276,
+     "mean_margin_c": 5.14036,
+     "meets_ruler": true,
+     "min_margin_c": 2.28132,
+     "peak_bound_c": 42.6076,
+     "peak_truth_c": 24.981,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "212": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.4567,
+     "mean_margin_c": 4.06652,
+     "meets_ruler": true,
+     "min_margin_c": 2.62431,
+     "peak_bound_c": 40.1694,
+     "peak_truth_c": 21.7133,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "213": {
+     "holds_share": 1.0,
+     "max_margin_c": 18.3156,
+     "mean_margin_c": 3.62091,
+     "meets_ruler": true,
+     "min_margin_c": 2.47789,
+     "peak_bound_c": 45.7663,
+     "peak_truth_c": 27.4514,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "214": {
+     "holds_share": 1.0,
+     "max_margin_c": 16.9326,
+     "mean_margin_c": 2.07863,
+     "meets_ruler": true,
+     "min_margin_c": 0.986425,
+     "peak_bound_c": 39.0875,
+     "peak_truth_c": 22.1556,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    },
+    "215": {
+     "holds_share": 1.0,
+     "max_margin_c": 20.1303,
+     "mean_margin_c": 6.23077,
+     "meets_ruler": true,
+     "min_margin_c": 4.79863,
+     "peak_bound_c": 44.8838,
+     "peak_truth_c": 24.7543,
+     "samples": 1800,
+     "samples_held": 1800,
+     "worst_shortfall_c": 0.0
+    }
+   }
+  }
+ },
+ "missing_current_channel": {
+  "gate": "S9",
+  "fault": null,
+  "seed": 0,
+  "current_input": "q_a",
+  "answer": {
+   "status": "refused",
+   "refusal": "MissingCurrentChannel",
+   "reason": "t=0.000 s (home): the reply carries no q_current_a; S9 refuses rather than fall back to the torque proxy",
+   "measurements": []
+  }
+ }
+}
